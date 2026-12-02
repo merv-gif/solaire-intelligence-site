@@ -33,6 +33,7 @@ PAGES = {
     "sunsynk-deye-home-assistant": {"path": "/sunsynk-deye-home-assistant",
                                     "image": SITE + "/assets/products/si-gateway-device-v2.png",
                                     "faq_from_page": True},
+    "videos": {"path": "/videos", "image": SITE + "/assets/videos/gateway-explainer.jpg"},
     "shelly": {"path": "/shelly", "image": SITE + "/assets/videos/si-shelly-poster.jpg", "faq_from_page": True},
     "sunsynk-wifi-dongle-alternative": {"path": "/sunsynk-wifi-dongle-alternative",
                                         "image": SITE + "/assets/products/si-gateway-device-v2.png",
