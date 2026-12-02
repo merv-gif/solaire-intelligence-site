@@ -18,3 +18,6 @@
 
 # Short, permanent brochure links to send to clients. Repoint here when a new rev ships.
 /brochure/si-water    /docs/SI-Water_Brochure_v3.pdf    302
+
+# Quick start guide short link (printed on box labels). Repoint here when a new rev ships.
+/quickstart/si-gateway    /docs/SI-Gateway_QuickStart_v3.pdf    302
