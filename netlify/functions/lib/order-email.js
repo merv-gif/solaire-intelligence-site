@@ -89,8 +89,8 @@ export function pendingPaymentEmail({ name, items, total, resumeUrl = `${SITE}/c
   const first = String(name || "").trim().split(/\s+/)[0] || "there";
   // Subject uses a short product label: "SI Gateway (Sunsynk/Deye 16kW) \u00d71" -> "SI Gateway"
   const short = String(items || "order").split(/\s*[(\u00d7,]/)[0].trim() || "order";
-  // Free delivery is the SI Gateway launch promo only — Switch, Water and Pool pay R160.
-  const freeDelivery = /SI Gateway/i.test(items || "") && !/SI (Switch|Water|Pool)/i.test(items || "");
+  // Free delivery: SI Gateway launch promo and the SI Smart Pack — Switch, Water and Pool pay R160.
+  const freeDelivery = /SI (Gateway|Smart Pack)/i.test(items || "") && !/SI (Switch|Water|Pool)/i.test(items || "");
 
   const body = [
     p(`Hi ${esc(first)},`),

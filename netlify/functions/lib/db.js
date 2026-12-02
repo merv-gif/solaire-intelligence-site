@@ -118,6 +118,7 @@ export async function markReminded(id) {
 /** Which page should "Complete your payment" send them back to. */
 export function resumeUrlFor(items) {
   const site = "https://solaire-intelligence.co.za";
+  if (/SI Smart Pack/i.test(items || "")) return `${site}/smart-pack#buy`;
   const hits = ["SI Gateway", "SI Switch", "SI Water", "SI Pool"].filter((p) =>
     new RegExp(p, "i").test(items || ""));
   if (hits.length !== 1) return `${site}/cart`;
