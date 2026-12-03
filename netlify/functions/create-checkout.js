@@ -1,4 +1,16 @@
 import { recordCheckout, resumeUrlFor } from "./lib/db.js";
+import { unitsFor, checkAvailability } from "./lib/stock-store.js";
+
+// Refuse an order the shelf can't fill. Backorder items (Shellys) pass with a lead time.
+function soldOut(shortfall) {
+  const msg = shortfall.map(({ item, have }) =>
+    have > 0 ? `Only ${have} ${item}${have === 1 ? "" : "s"} left in stock.` : `${item} is sold out.`).join(" ");
+  return {
+    statusCode: 409,
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ error: `${msg} Please reduce the quantity or email sales@solairesa.co.za.` }),
+  };
+}
 
 export async function handler(event) {
   if (event.httpMethod !== 'POST') {
@@ -81,6 +93,11 @@ export async function handler(event) {
       return `${i.product}${variantStr} ×${i.qty}`;
     }).join(', ');
 
+    const units = unitsFor(items);
+    const avail = await checkAvailability(units);
+    if (!avail.ok) return soldOut(avail.shortfall);
+    const backorder = avail.backordered.map((b) => `${b.item}: ${b.lead_time}`).join('; ');
+
     const origin = 'https://solaire-intelligence.co.za';
 
     // Submit to Netlify Forms (non-fatal)
@@ -114,7 +131,7 @@ export async function handler(event) {
           currency: 'ZAR',
           successUrl: `${origin}/thank-you?v=${amount}`,
           cancelUrl:  `${origin}/cart`,
-          metadata: { items: itemSummary, name, email, phone, address, city, province, postal_code },
+          metadata: { items: itemSummary, units: JSON.stringify(units), backorder, name, email, phone, address, city, province, postal_code },
         }),
       });
 
@@ -149,6 +166,11 @@ export async function handler(event) {
     return { statusCode: 400, body: JSON.stringify({ error: 'Unknown product' }) };
   }
   const amount = productPrice + (SHIPPING_BY_PRODUCT[product] ?? DEFAULT_SHIPPING);
+
+  const units = unitsFor([{ product, qty: 1 }]);
+  const avail = await checkAvailability(units);
+  if (!avail.ok) return soldOut(avail.shortfall);
+  const backorder = avail.backordered.map((b) => `${b.item}: ${b.lead_time}`).join('; ');
 
   const origin = 'https://solaire-intelligence.co.za';
   const formName =
@@ -190,7 +212,7 @@ export async function handler(event) {
           'SI Water':   `${origin}/si-water#buy`,
           'SI Pool':    `${origin}/si-pool#buy`,
         }[product] || `${origin}/`,
-        metadata: { product, variant: variant || '', name, email, phone, address, city, province, postal_code },
+        metadata: { product, variant: variant || '', units: JSON.stringify(units), backorder, name, email, phone, address, city, province, postal_code },
       }),
     });
 

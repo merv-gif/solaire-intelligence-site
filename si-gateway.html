@@ -1129,7 +1129,7 @@
         low: 'background:rgba(251,191,36,0.15);border:1px solid rgba(251,191,36,0.3);color:#fbbf24;',
         out: 'background:rgba(248,113,113,0.12);border:1px solid rgba(248,113,113,0.3);color:#f87171;',
       };
-      const labels = { in: '✓ In Stock', low: '⚡ Low Stock', out: '⏳ Available to order' };
+      const labels = { in: `✓ ${s.stock} in stock`, low: `⚡ Only ${s.stock} left`, out: 'Sold out — email to reserve' };
       badge.style.cssText += styles[s.status] || styles.in;
       badge.textContent = labels[s.status] || labels.in;
       badge.style.display = 'inline-block';

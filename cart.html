@@ -319,18 +319,22 @@
       const lineTotal = item.price * item.qty;
       // Base product name for stock lookup (strip variant suffix if present)
       const baseProduct = k.includes('::') ? k.split('::')[0] : k;
-      const s = stockData[baseProduct];
+      const s = stockFor(baseProduct, item.qty);
       let stockBadge = '';
       let leadLine = '';
       if (s) {
-        if (s.status === 'out') {
+        if (s.status === 'order') {
+          stockBadge = `<span style="background:rgba(47,181,255,0.14);color:#2fb5ff;font-size:11px;font-weight:700;padding:2px 8px;border-radius:20px;margin-left:8px;">Ordered in</span>`;
+        } else if (s.status === 'out') {
           stockBadge = `<span style="background:rgba(248,113,113,0.15);color:#f87171;font-size:11px;font-weight:700;padding:2px 8px;border-radius:20px;margin-left:8px;">Out of Stock</span>`;
         } else if (s.status === 'low') {
           stockBadge = `<span style="background:rgba(251,191,36,0.15);color:#fbbf24;font-size:11px;font-weight:700;padding:2px 8px;border-radius:20px;margin-left:8px;">Low Stock</span>`;
         } else {
           stockBadge = `<span style="background:rgba(74,222,128,0.12);color:#4ade80;font-size:11px;font-weight:700;padding:2px 8px;border-radius:20px;margin-left:8px;">In Stock</span>`;
         }
-        leadLine = `<div style="font-size:11px;color:var(--muted);margin-top:3px;">🚚 Ships in ${s.lead_time || '3–5 business days'}</div>`;
+        leadLine = s.status === 'out'
+          ? `<div style="font-size:11px;color:#f87171;margin-top:3px;">${s.have > 0 ? `Only ${s.have} left — reduce the quantity to check out` : 'Sold out — email sales@solairesa.co.za to reserve one'}</div>`
+          : `<div style="font-size:11px;color:var(--muted);margin-top:3px;">🚚 ${s.status === 'order' ? 'Ordered in for you · ' : ''}${/^\d/.test(s.lead_time || '') ? 'Ships in ' + s.lead_time : (s.lead_time || 'Ships in 1–2 business days')}</div>`;
       }
       const variantLine = item.variant
         ? `<div style="font-size:12px;color:var(--muted);font-weight:500;margin-top:2px;">📡 ${item.variant}</div>`
@@ -370,6 +374,7 @@
         : fmtPrice(SHIPPING);
     }
     document.getElementById('summaryTotal').textContent = fmtPrice(total + SHIPPING);
+    if (Object.keys(stockData).length) checkStockForCheckout();
   }
 
   function showCheckout() {
@@ -448,12 +453,45 @@
     } catch { /* non-fatal, badges just won't show */ }
   }
 
+  // Physical units behind a cart line — a Smart Pack is one SI Gateway plus N Shellys.
+  function unitsOf(product, qty) {
+    const pack = /^SI Smart Pack \((\d+) Shelly/.exec(product);
+    if (pack) return { 'SI Gateway': qty, 'Shelly 1PM Gen4': Number(pack[1]) * qty };
+    if (product === 'Shelly Temp Add-on') return { 'Shelly Add-on': qty };
+    return { [product]: qty };
+  }
+
+  // Worst stock state across the units a line needs: out > order > low > in.
+  function stockFor(product, qty) {
+    const cart = getCart();
+    const need = {};
+    for (const k of Object.keys(cart)) {
+      const base = k.includes('::') ? k.split('::')[0] : k;
+      for (const [u, n] of Object.entries(unitsOf(base, cart[k].qty))) need[u] = (need[u] || 0) + n;
+    }
+    let worst = null;
+    const rank = { in: 0, low: 1, order: 2, out: 3 };
+    for (const u of Object.keys(unitsOf(product, qty))) {
+      const s = stockData[u];
+      if (!s) continue;
+      let st = s.status;
+      if (!s.backorder && s.stock < need[u]) st = 'out';
+      else if (s.backorder && s.stock < need[u]) st = 'order';
+      const cand = { ...s, status: st, have: Math.max(0, s.stock) };
+      if (!worst || rank[st] > rank[worst.status]) worst = cand;
+    }
+    return worst;
+  }
+
   function checkStockForCheckout() {
     const cart = getCart();
     const outItems = Object.keys(cart).filter(k => {
       const base = k.includes('::') ? k.split('::')[0] : k;
-      return stockData[base] && stockData[base].status === 'out';
+      const s = stockFor(base, cart[k].qty);
+      return s && s.status === 'out';
     });
+    const btn = document.getElementById('checkoutBtn');
+    if (btn) { btn.disabled = outItems.length > 0; btn.style.opacity = outItems.length ? '0.5' : ''; }
     let warning = document.getElementById('stockWarning');
     if (!warning) {
       warning = document.createElement('p');
@@ -462,7 +500,7 @@
       document.getElementById('checkoutBtn').after(warning);
     }
     if (outItems.length > 0) {
-      warning.textContent = '⚠ One or more items may have an extended lead time. We\'ll confirm your delivery estimate by email.';
+      warning.textContent = '⚠ We don\'t have enough stock for this cart. Reduce the quantity, or email sales@solairesa.co.za and we\'ll reserve one for you.';
       warning.style.display = 'block';
     } else {
       warning.style.display = 'none';
