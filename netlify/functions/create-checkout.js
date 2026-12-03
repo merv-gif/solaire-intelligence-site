@@ -1,5 +1,6 @@
 import { recordCheckout, resumeUrlFor } from "./lib/db.js";
 import { unitsFor, checkAvailability } from "./lib/stock-store.js";
+import { newRef, saveOrder } from "./lib/orders.js";
 
 // Refuse an order the shelf can't fill. Backorder items (Shellys) pass with a lead time.
 function soldOut(shortfall) {
@@ -97,6 +98,7 @@ export async function handler(event) {
     const avail = await checkAvailability(units);
     if (!avail.ok) return soldOut(avail.shortfall);
     const backorder = avail.backordered.map((b) => `${b.item}: ${b.lead_time}`).join('; ');
+    const ref = newRef();
 
     const origin = 'https://solaire-intelligence.co.za';
 
@@ -124,14 +126,14 @@ export async function handler(event) {
         headers: {
           'Authorization': `Bearer ${process.env.YOCO_SECRET_KEY}`,
           'Content-Type': 'application/json',
-          'Idempotency-Key': `${Date.now()}-${email}`,
+          'Idempotency-Key': ref,
         },
         body: JSON.stringify({
           amount,
           currency: 'ZAR',
-          successUrl: `${origin}/thank-you?v=${amount}`,
+          successUrl: `${origin}/thank-you?ref=${ref}&v=${amount}`,
           cancelUrl:  `${origin}/cart`,
-          metadata: { items: itemSummary, units: JSON.stringify(units), backorder, name, email, phone, address, city, province, postal_code },
+          metadata: { ref, items: itemSummary, units: JSON.stringify(units), backorder, name, email, phone, address, city, province, postal_code },
         }),
       });
 
@@ -146,6 +148,11 @@ export async function handler(event) {
         checkout_id: data.id, items: itemSummary, amount_cents: amount,
         customer_name: name, email, phone, address, city, province, postal_code,
         resume_url: resumeUrlFor(itemSummary),
+      });
+      if (!IS_LOCAL) await saveOrder({
+        ref, checkoutId: data.id, status: 'started', createdAt: new Date().toISOString(),
+        items: itemSummary, units: JSON.stringify(units), backorder, amount,
+        name, email, phone, address, city, province, postal_code,
       });
 
       return {
@@ -171,6 +178,7 @@ export async function handler(event) {
   const avail = await checkAvailability(units);
   if (!avail.ok) return soldOut(avail.shortfall);
   const backorder = avail.backordered.map((b) => `${b.item}: ${b.lead_time}`).join('; ');
+    const ref = newRef();
 
   const origin = 'https://solaire-intelligence.co.za';
   const formName =
@@ -200,19 +208,19 @@ export async function handler(event) {
       headers: {
         'Authorization': `Bearer ${process.env.YOCO_SECRET_KEY}`,
         'Content-Type': 'application/json',
-        'Idempotency-Key': `${Date.now()}-${email}`,
+        'Idempotency-Key': ref,
       },
       body: JSON.stringify({
         amount,
         currency: 'ZAR',
-        successUrl: `${origin}/thank-you?v=${amount}`,
+        successUrl: `${origin}/thank-you?ref=${ref}&v=${amount}`,
         cancelUrl: {
           'SI Gateway': `${origin}/si-gateway#buy`,
           'SI Switch':  `${origin}/si-switch#buy`,
           'SI Water':   `${origin}/si-water#buy`,
           'SI Pool':    `${origin}/si-pool#buy`,
         }[product] || `${origin}/`,
-        metadata: { product, variant: variant || '', units: JSON.stringify(units), backorder, name, email, phone, address, city, province, postal_code },
+        metadata: { ref, product, variant: variant || '', units: JSON.stringify(units), backorder, name, email, phone, address, city, province, postal_code },
       }),
     });
 
@@ -227,6 +235,11 @@ export async function handler(event) {
       checkout_id: data.id, items: itemSummary, amount_cents: amount,
       customer_name: name, email, phone, address, city, province, postal_code,
       resume_url: resumeUrlFor(product),
+    });
+    if (!IS_LOCAL) await saveOrder({
+      ref, checkoutId: data.id, status: 'started', createdAt: new Date().toISOString(),
+      items: itemSummary, units: JSON.stringify(units), backorder, amount,
+      name, email, phone, address, city, province, postal_code,
     });
 
     return {

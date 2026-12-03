@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+  <meta name="robots" content="noindex" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Stock Admin — Solaire Intelligence</title>
   <link rel="stylesheet" href="style.css" />
@@ -23,6 +24,19 @@
     .stock-badge.low { background: rgba(251,191,36,0.15); color: #fbbf24; }
     .stock-badge.out { background: rgba(248,113,113,0.15); color: #f87171; }
     .stock-badge.order { background: rgba(47,181,255,0.15); color: #2fb5ff; }
+    .sec-h { font-size: 1.1rem; margin: 34px 0 14px; color: var(--text); }
+    .pay-card { display:flex; gap:16px; align-items:center; justify-content:space-between; border:1px solid var(--line); background:var(--panel); border-radius:12px; padding:16px 18px; }
+    .pay-card.ok { border-color: rgba(74,222,128,0.45); }
+    .pay-card.bad { border-color: rgba(248,113,113,0.55); }
+    .pay-title { font-weight:700; color:var(--text); margin-bottom:4px; }
+    .pay-sub { font-size:13px; color:var(--muted); line-height:1.5; }
+    .pay-btn { flex-shrink:0; background:linear-gradient(135deg,var(--accent),var(--accent-2)); color:#041425; font-weight:700; border:0; border-radius:8px; padding:10px 16px; cursor:pointer; }
+    .order-row { display:flex; justify-content:space-between; gap:14px; border:1px solid var(--line); background:var(--panel); border-radius:10px; padding:12px 14px; margin-bottom:8px; }
+    .order-ref { font-size:12px; color:var(--muted); margin-left:6px; }
+    .order-items { font-size:14px; color:var(--text); margin-top:3px; }
+    .order-meta { font-size:12px; color:var(--muted); margin-top:3px; }
+    .order-side { text-align:right; flex-shrink:0; }
+    .order-amt { font-weight:700; color:var(--text); margin-top:6px; }
 
     .form-row { display: grid; grid-template-columns: 1fr 1fr 2fr; gap: 12px; }
     @media (max-width: 540px) {
@@ -74,8 +88,8 @@
 </nav>
 
 <div class="admin-wrap">
-  <h1>Stock Admin</h1>
-  <p>Update stock levels and lead times. Changes go live immediately — no deploy needed.</p>
+  <h1>Store Admin</h1>
+  <p>Payments, orders and stock. Changes go live immediately — no deploy needed.</p>
 
   <!-- Login -->
   <div id="loginSection">
@@ -87,11 +101,23 @@
     </div>
   </div>
 
-  <!-- Stock editor (hidden until logged in) -->
+  <!-- Everything below is hidden until the password checks out -->
   <div id="stockSection" style="display:none;">
+    <div class="pay-card" id="payCard">
+      <div>
+        <div class="pay-title">Yoco payment confirmations</div>
+        <div class="pay-sub" id="payStatus">Checking…</div>
+      </div>
+      <button class="pay-btn" id="payBtn" onclick="connectYoco()" style="display:none;">Connect Yoco</button>
+    </div>
+
+    <h2 class="sec-h">Stock</h2>
     <div id="productCards">
       <p style="color:var(--muted);font-size:14px;">Loading stock…</p>
     </div>
+
+    <h2 class="sec-h">Recent orders</h2>
+    <div id="orderList"><p style="color:var(--muted);font-size:14px;">Loading orders…</p></div>
   </div>
 </div>
 
@@ -110,14 +136,86 @@
   let adminPw = '';
   let stockData = {};
 
-  function login() {
+  async function api(action) {
+    const res = await fetch('/.netlify/functions/admin-api', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ password: adminPw, action }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (res.status === 401) { const e = new Error('Wrong password'); e.auth = true; throw e; }
+    if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+    return data;
+  }
+
+  async function login() {
     const pw = document.getElementById('pwField').value.trim();
     if (!pw) return;
     adminPw = pw;
-    // Show the panel immediately — password is verified server-side on first Save
+    let st;
+    try { st = await api('status'); }
+    catch (err) {
+      if (err.auth) { document.getElementById('loginErr').style.display = 'block'; return; }
+      st = { error: err.message };
+    }
     document.getElementById('loginSection').style.display = 'none';
     document.getElementById('stockSection').style.display = 'block';
+    renderPay(st);
     loadStock();
+    loadOrders();
+  }
+
+  function renderPay(st) {
+    const el = document.getElementById('payStatus');
+    const btn = document.getElementById('payBtn');
+    const card = document.getElementById('payCard');
+    if (st.connected) {
+      card.className = 'pay-card ok';
+      el.textContent = `Connected (${st.keyMode} key). You and the customer are emailed the moment a payment clears.`;
+      btn.style.display = 'inline-block'; btn.textContent = 'Reconnect';
+    } else {
+      card.className = 'pay-card bad';
+      el.textContent = st.error
+        ? `Couldn't reach Yoco: ${st.error}`
+        : `Not connected${st.registered ? ' (registered, but the signing secret is missing)' : ''}. Payments still confirm when the customer lands on the thank-you page, but a customer who closes the tab early won't be confirmed until you connect.`;
+      btn.style.display = 'inline-block'; btn.textContent = 'Connect Yoco';
+    }
+  }
+
+  async function connectYoco() {
+    const btn = document.getElementById('payBtn');
+    btn.disabled = true; btn.textContent = 'Connecting…';
+    try { renderPay(await api('connect')); showToast('✓ Yoco connected'); }
+    catch (err) { showToast('❌ ' + err.message, true); btn.textContent = 'Try again'; }
+    btn.disabled = false;
+  }
+
+  const rands = (c) => 'R' + (c / 100).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  const escH = (v) => String(v ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+  async function loadOrders() {
+    const box = document.getElementById('orderList');
+    try {
+      const { orders } = await api('orders');
+      if (!orders.length) { box.innerHTML = '<p style="color:var(--muted);font-size:14px;">No orders yet. New checkouts appear here as they start.</p>'; return; }
+      box.innerHTML = orders.map((o) => {
+        const when = new Date(o.paidAt || o.createdAt).toLocaleString('en-ZA', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+        const paid = o.status === 'paid';
+        return `<div class="order-row">
+          <div class="order-main">
+            <div><strong>${escH(o.name || '—')}</strong> <span class="order-ref">${escH(o.ref)}</span></div>
+            <div class="order-items">${escH(o.items)}</div>
+            <div class="order-meta">${escH(o.email || '')}${o.phone ? ' · ' + escH(o.phone) : ''}${o.city ? ' · ' + escH(o.city) : ''}${o.backorder ? ' · Backorder: ' + escH(o.backorder) : ''}</div>
+          </div>
+          <div class="order-side">
+            <span class="stock-badge ${paid ? 'in' : 'low'}">${paid ? 'Paid' : 'Not paid'}</span>
+            <div class="order-amt">${rands(o.amount || 0)}</div>
+            <div class="order-meta">${when}</div>
+          </div>
+        </div>`;
+      }).join('');
+    } catch (err) {
+      box.innerHTML = `<p style="color:#f87171;font-size:14px;">Couldn't load orders: ${escH(err.message)}</p>`;
+    }
   }
 
   document.getElementById('pwField').addEventListener('keydown', e => { if (e.key === 'Enter') login(); });

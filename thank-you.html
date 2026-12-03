@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Order Received — Solaire Intelligence</title>
+  <title>Thank you — Solaire Intelligence</title>
   <link rel="stylesheet" href="style.css" />
   <style>
     .ty-wrap {
@@ -133,6 +133,21 @@
       color: var(--muted);
     }
     .ty-contact a { color: var(--accent); }
+    .ty-order {
+      background: var(--panel-2);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin: 0 0 24px;
+      text-align: left;
+    }
+    .ty-order-head { display:flex; justify-content:space-between; font-size:11px; letter-spacing:.8px; text-transform:uppercase; color:var(--muted); font-weight:700; margin-bottom:8px; }
+    .ty-order-items { font-size:15px; color:var(--text); font-weight:600; line-height:1.5; }
+    .ty-order-total { display:flex; justify-content:space-between; margin-top:12px; padding-top:12px; border-top:1px solid var(--line); font-size:15px; color:var(--muted); }
+    .ty-order-total strong { color:var(--text); }
+    .ty-icon.pending { border-color: var(--line); animation: tyPulse 1.4s ease-in-out infinite; }
+    @keyframes tyPulse { 50% { opacity: .45; } }
+    .ty-step-text a { color: var(--accent); }
   </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=AW-17542095019"></script>
@@ -188,33 +203,36 @@
 
 <div class="ty-wrap">
   <div class="ty-card">
-    <div class="ty-icon">✓</div>
-    <h1>Order Received!</h1>
-    <p class="subtitle">
-      Thank you for your purchase. Your payment has been confirmed and your order is now with us.
-      We'll take it from here.
-    </p>
+    <div class="ty-icon" id="tyIcon">✓</div>
+    <h1 id="tyTitle">Thank you for your order</h1>
+    <p class="subtitle" id="tySub">Confirming your payment with Yoco…</p>
+
+    <div class="ty-order" id="tyOrder" style="display:none;">
+      <div class="ty-order-head"><span>Your order</span><span id="tyRef"></span></div>
+      <div class="ty-order-items" id="tyItems"></div>
+      <div class="ty-order-total"><span>Paid</span><strong id="tyTotal"></strong></div>
+    </div>
 
     <div class="ty-steps">
       <div class="ty-step">
         <div class="ty-step-num">1</div>
         <div class="ty-step-text">
-          <strong>Order confirmed</strong>
-          <span>You'll receive a payment receipt from Yoco shortly. Keep it for your records.</span>
+          <strong>Confirmation email</strong>
+          <span id="tyStep1">We email your order confirmation as soon as the payment clears, and Yoco sends its own receipt.</span>
         </div>
       </div>
       <div class="ty-step">
         <div class="ty-step-num">2</div>
         <div class="ty-step-text">
-          <strong>We'll prepare your shipment</strong>
-          <span>Your device will be packed and handed to our courier. Most orders ship within 1–2 business days.</span>
+          <strong>We pack and ship</strong>
+          <span id="tyStep2">Most orders ship within 1–2 business days. Delivery is by courier, door to door.</span>
         </div>
       </div>
       <div class="ty-step">
         <div class="ty-step-num">3</div>
         <div class="ty-step-text">
-          <strong>Tracking details on the way</strong>
-          <span>Once your order is dispatched we'll send your tracking number so you can follow it to your door.</span>
+          <strong>Tracking on the way</strong>
+          <span>Once it's dispatched we send your tracking number. While you wait, the <a href="/quickstart/si-gateway">quick-start guide</a> and <a href="/videos">install video</a> show you what's involved.</span>
         </div>
       </div>
     </div>
@@ -299,7 +317,7 @@
     if (!cents || cents <= 0 || typeof gtag !== 'function') return;
 
     var value = cents / 100;
-    var txnId = 'si-' + new Date().toISOString().slice(0, 10) + '-' + cents;
+    var txnId = new URLSearchParams(location.search).get('ref') || ('si-' + new Date().toISOString().slice(0, 10) + '-' + cents);
     try {
       if (localStorage.getItem('si-purchase-' + txnId)) return; // already counted
       localStorage.setItem('si-purchase-' + txnId, '1');
@@ -326,5 +344,48 @@
   })();
 </script>
 
+
+<script>
+  // Real order status. order-status checks Yoco directly if the webhook hasn't landed yet,
+  // and that same check sends the confirmation email, so this page never claims more than we know.
+  (function () {
+    var ref = new URLSearchParams(location.search).get('ref');
+    var $ = function (id) { return document.getElementById(id); };
+    var rands = function (c) { return 'R' + (c / 100).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','); };
+    if (!ref) { $('tySub').textContent = 'Your order is with us. We\'ll email you as soon as the payment is confirmed.'; return; }
+    $('tyIcon').classList.add('pending'); $('tyIcon').textContent = '…';
+    var tries = 0;
+    function show(d) {
+      $('tyRef').textContent = d.ref;
+      $('tyItems').textContent = d.items || '';
+      $('tyTotal').textContent = d.amount ? rands(d.amount) : '';
+      $('tyOrder').style.display = 'block';
+    }
+    function poll() {
+      tries++;
+      fetch('/.netlify/functions/order-status?ref=' + encodeURIComponent(ref))
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+          if (d.status === 'paid') {
+            $('tyIcon').classList.remove('pending'); $('tyIcon').textContent = '✓';
+            $('tyTitle').textContent = 'Payment received' + (d.firstName ? ', ' + d.firstName : '');
+            $('tySub').textContent = 'Your order is confirmed. A confirmation email is on its way to ' + d.email + '.';
+            $('tyStep1').textContent = 'Sent to ' + d.email + '. Check your spam folder if it isn\'t there in a few minutes. Yoco sends its own receipt too.';
+            if (d.backorder) $('tyStep2').textContent = 'Part of your order is ordered in for you (' + d.backorder + '). It ships as soon as that stock lands.';
+            show(d);
+            return;
+          }
+          if (d.ref) show(d);
+          if (tries < 10) return setTimeout(poll, 3000);
+          $('tyIcon').classList.remove('pending'); $('tyIcon').textContent = '✓';
+          $('tyTitle').textContent = 'Thank you for your order';
+          $('tySub').textContent = 'Yoco is still finalising your payment. Your confirmation email will follow shortly. If you were charged and nothing arrives within the hour, reply to sales@solairesa.co.za and quote ' + ref + '.';
+          $('tyTotal').previousElementSibling.textContent = 'Total';
+        })
+        .catch(function () { if (tries < 10) setTimeout(poll, 3000); });
+    }
+    poll();
+  })();
+</script>
 </body>
 </html>

@@ -59,11 +59,11 @@ function shell({ preheader, badge, badgeColour, heading, body }) {
 
 const p = (t) => `<p style="margin:0 0 14px;font-size:15px;line-height:1.65;color:${BRAND.text};">${t}</p>`;
 
-function summary({ items, total }) {
+function summary({ items, total, ref = "" }) {
   return `
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${BRAND.panel2};border:1px solid ${BRAND.line};border-radius:10px;margin:4px 0 22px;">
     <tr><td style="padding:16px 18px;">
-      <div style="font-size:11px;letter-spacing:0.8px;text-transform:uppercase;color:${BRAND.muted};font-weight:700;margin-bottom:8px;">Your order</div>
+      <div style="font-size:11px;letter-spacing:0.8px;text-transform:uppercase;color:${BRAND.muted};font-weight:700;margin-bottom:8px;">Your order${ref ? ` · ${esc(ref)}` : ""}</div>
       <div style="font-size:15px;color:${BRAND.text};font-weight:600;line-height:1.5;">${esc(items)}</div>
       <div style="margin-top:12px;padding-top:12px;border-top:1px solid ${BRAND.line};font-size:15px;color:${BRAND.text};">
         <span style="color:${BRAND.muted};">Total</span>
@@ -118,7 +118,7 @@ export function pendingPaymentEmail({ name, items, total, resumeUrl = `${SITE}/c
  * "Payment received" — sent to the customer the moment the payment provider confirms it.
  * backorder: optional text naming items that are ordered in, with their lead time.
  */
-export function paidEmail({ name, items, total, backorder = "" }) {
+export function paidEmail({ name, items, total, backorder = "", ref = "" }) {
   const first = String(name || "").trim().split(/\s+/)[0] || "there";
   const short = String(items || "order").split(/\s*[(\u00d7,]/)[0].trim() || "order";
 
@@ -129,14 +129,16 @@ export function paidEmail({ name, items, total, backorder = "" }) {
   const body = [
     p(`Hi ${esc(first)},`),
     p(`Thanks for your order. Your payment has come through and your order is confirmed.`),
-    summary({ items, total }),
+    summary({ items, total, ref }),
     shipping,
-    p(`Your SI Gateway comes with a quick-start guide, and setup takes a few minutes in the SI app. If you'd like a hand, just reply to this email.`),
+    /SI (Gateway|Smart Pack)/i.test(items || "")
+      ? p(`Your SI Gateway comes with a printed quick-start guide, and setup takes a few minutes in the SI app. You can read the guide now at <a href="${SITE}/quickstart/si-gateway" style="color:${BRAND.accent};">solaire-intelligence.co.za/quickstart/si-gateway</a>. If you'd like a hand, just reply to this email.`)
+      : p(`If you'd like a hand with setup, just reply to this email.`),
     p(`<span style="color:${BRAND.muted};font-size:14px;">Merv<br>Solaire Intelligence</span>`),
   ].join("");
 
   return {
-    subject: `Payment received — your ${short} order is confirmed`,
+    subject: `Payment received — your ${short} order is confirmed${ref ? ` (${ref})` : ""}`,
     html: shell({
       preheader: "Your payment came through and your order is confirmed.",
       badge: "Payment received",
