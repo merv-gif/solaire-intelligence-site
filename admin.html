@@ -22,6 +22,7 @@
     .stock-badge.in  { background: rgba(74,222,128,0.15); color: #4ade80; }
     .stock-badge.low { background: rgba(251,191,36,0.15); color: #fbbf24; }
     .stock-badge.out { background: rgba(248,113,113,0.15); color: #f87171; }
+    .stock-badge.order { background: rgba(47,181,255,0.15); color: #2fb5ff; }
 
     .form-row { display: grid; grid-template-columns: 1fr 1fr 2fr; gap: 12px; }
     @media (max-width: 540px) {
@@ -102,6 +103,8 @@
     { id: 'SI Switch',  color: 'var(--switch)'  },
     { id: 'SI Water',   color: 'var(--water)'   },
     { id: 'SI Pool',    color: 'var(--pool)'    },
+    { id: 'Shelly 1PM Gen4', color: '#2fb5ff' },
+    { id: 'Shelly Add-on',   color: '#2fb5ff' },
   ];
 
   let adminPw = '';
@@ -131,6 +134,7 @@
   }
 
   function statusLabel(status) {
+    if (status === 'order') return 'Ordered in (lead time)';
     if (status === 'out') return 'Out of Stock';
     if (status === 'low') return 'Low Stock';
     return 'In Stock';
@@ -138,7 +142,7 @@
 
   function renderCards() {
     document.getElementById('productCards').innerHTML = PRODUCTS.map(p => {
-      const FALLBACKS = { 'SI Gateway': 10, 'SI Switch': 10, 'SI Water': 5, 'SI Pool': 5 };
+      const FALLBACKS = { 'SI Gateway': 9, 'SI Switch': 10, 'SI Water': 5, 'SI Pool': 5, 'Shelly 1PM Gen4': 0, 'Shelly Add-on': 0 };
       const d = stockData[p.id] || { stock: FALLBACKS[p.id], threshold: 3, lead_time: '3–5 business days', status: 'in' };
       return `
         <div class="product-card">

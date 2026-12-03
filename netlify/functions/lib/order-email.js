@@ -114,4 +114,37 @@ export function pendingPaymentEmail({ name, items, total, resumeUrl = `${SITE}/c
   };
 }
 
+/**
+ * "Payment received" — sent to the customer the moment the payment provider confirms it.
+ * backorder: optional text naming items that are ordered in, with their lead time.
+ */
+export function paidEmail({ name, items, total, backorder = "" }) {
+  const first = String(name || "").trim().split(/\s+/)[0] || "there";
+  const short = String(items || "order").split(/\s*[(\u00d7,]/)[0].trim() || "order";
+
+  const shipping = backorder
+    ? p(`Part of your order is being ordered in for you, so it ships once that stock lands: <strong>${esc(backorder)}</strong>. We'll email you the moment it's on its way.`)
+    : p(`We pack and ship within 1–2 business days, and we'll email you as soon as it's on its way.`);
+
+  const body = [
+    p(`Hi ${esc(first)},`),
+    p(`Thanks for your order. Your payment has come through and your order is confirmed.`),
+    summary({ items, total }),
+    shipping,
+    p(`Your SI Gateway comes with a quick-start guide, and setup takes a few minutes in the SI app. If you'd like a hand, just reply to this email.`),
+    p(`<span style="color:${BRAND.muted};font-size:14px;">Merv<br>Solaire Intelligence</span>`),
+  ].join("");
+
+  return {
+    subject: `Payment received — your ${short} order is confirmed`,
+    html: shell({
+      preheader: "Your payment came through and your order is confirmed.",
+      badge: "Payment received",
+      badgeColour: BRAND.accent2,
+      heading: "Your order is confirmed",
+      body,
+    }),
+  };
+}
+
 export { BRAND, SITE, SALES };

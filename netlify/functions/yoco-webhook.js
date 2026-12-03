@@ -14,6 +14,21 @@
 
 import crypto from "node:crypto";
 import { markPaid, markPaidByEmail } from "./lib/db.js";
+import { paidEmail } from "./lib/order-email.js";
+import { decrement, unitsFor } from "./lib/stock-store.js";
+
+// Units for a paid order: the exact map recorded at checkout, else parsed from the item text
+// ("SI Smart Pack (2 Shellys) ×1, SI Gateway ×1") for checkouts started before this shipped.
+function paidUnits(m) {
+  try { if (m.units) return JSON.parse(m.units); } catch { /* fall through */ }
+  if (m.product) return unitsFor([{ product: m.product, qty: 1 }]);
+  const lines = String(m.items || "").split(/,\s*/).map((part) => {
+    const q = /\u00d7(\d+)\s*$/.exec(part);
+    const product = part.replace(/\s*\u00d7\d+\s*$/, "").replace(/\s*\((?!\d+ Shelly)[^)]*\)\s*$/, "").trim();
+    return { product, qty: q ? Number(q[1]) : 1 };
+  });
+  return unitsFor(lines);
+}
 
 const TOLERANCE_SECONDS = 3 * 60;
 
@@ -102,6 +117,7 @@ export async function handler(event) {
         ${row("Address", [m.address, m.city, m.province, m.postal_code].filter(Boolean).join("<br>"))}
         ${row("Payment ID", p.id)}
         ${row("Mode", p.mode === "live" ? "LIVE" : (p.mode || "—"))}
+        ${m.backorder ? row("Backorder", m.backorder) : ""}
       </table>
       <p style="font-size:12px;color:#999;margin-top:22px;">
         Yoco webhook · event ${evt.id || "—"} · solaire-intelligence.co.za
@@ -116,6 +132,16 @@ export async function handler(event) {
     : await markPaidByEmail({ email: m.email, paymentId: p.id });
   if (!marked) {
     console.warn("Payment %s could not be matched to a web_checkouts row", p.id);
+  }
+
+  // Count the units out. Never blocks the rest of the flow.
+  let stockLine = "";
+  try {
+    const after = await decrement(paidUnits(m));
+    stockLine = Object.entries(after).map(([k, v]) => `${k}: ${v.stock} left`).join(" · ");
+  } catch (err) {
+    console.error("Stock decrement failed for payment %s:", p.id, err.message);
+    stockLine = "stock NOT updated — check admin";
   }
 
   const apiKey = process.env.RESEND_API_KEY;
@@ -136,12 +162,35 @@ export async function handler(event) {
         to:       ["sales@solairesa.co.za"],
         reply_to: m.email || undefined,
         subject:  `PAID R${rand.toFixed(2)} — ${cart} — ${m.name || "unknown"}`,
-        html,
+        html: html.replace("</table>", `${row("Stock now", stockLine)}</table>`),
       }),
     });
     if (!res.ok) console.error("Resend error on paid order:", await res.text());
   } catch (err) {
     console.error("Paid-order mail failed:", err.message);
+  }
+
+  // The customer's own confirmation. Separate try: a failure here must not hide the sales mail.
+  if (m.email) {
+    try {
+      const { subject, html: customerHtml } = paidEmail({
+        name: m.name, items: cart, total: `R${rand.toFixed(2)}`, backorder: m.backorder || "",
+      });
+      const res = await fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
+        body: JSON.stringify({
+          from:     "Solaire Intelligence <noreply@solaire-intelligence.co.za>",
+          to:       [m.email],
+          reply_to: "sales@solairesa.co.za",
+          subject,
+          html: customerHtml,
+        }),
+      });
+      if (!res.ok) console.error("Resend error on customer confirmation:", await res.text());
+    } catch (err) {
+      console.error("Customer confirmation mail failed:", err.message);
+    }
   }
 
   // Always 200 once the signature checked out — a mail failure must not make Yoco retry.

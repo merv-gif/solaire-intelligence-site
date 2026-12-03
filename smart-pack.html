@@ -188,9 +188,32 @@
       </div>
       <button id="packAdd" type="button" style="display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,var(--gateway),#ffcc44);color:#0b1220;font-size:16px;font-weight:800;padding:16px 32px;border-radius:var(--radius);border:none;cursor:pointer;letter-spacing:-0.01em;">Add to cart &amp; check out →</button>
     </div>
+    <p id="packLead" style="display:none;font-size:13px;color:#2fb5ff;margin-top:14px;font-weight:600;"></p>
     <p style="font-size:12px;color:var(--muted);margin-top:12px;">Free delivery in South Africa · Secured by Yoco · Card &amp; instant EFT accepted</p>
   </div>
 </section>
+<script>
+  // Shellys are ordered in per order: say so before checkout, with the lead time from admin.
+  (async () => {
+    try {
+      const res = await fetch('/.netlify/functions/stock');
+      if (!res.ok) return;
+      const d = await res.json();
+      const sh = d['Shelly 1PM Gen4'], gw = d['SI Gateway'];
+      const el = document.getElementById('packLead');
+      if (gw && gw.status === 'out') {
+        el.style.color = '#f87171';
+        el.textContent = 'SI Gateways are sold out right now — email sales@solairesa.co.za to reserve a pack.';
+        el.style.display = 'block';
+        const b = document.getElementById('packAdd');
+        if (b) { b.disabled = true; b.style.opacity = '0.5'; }
+      } else if (sh && sh.stock <= 0) {
+        el.textContent = `Shelly switches are ordered in for your pack. ${/^\d/.test(sh.lead_time) ? 'Ships in ' + sh.lead_time : sh.lead_time}.`;
+        el.style.display = 'block';
+      }
+    } catch { /* non-fatal */ }
+  })();
+</script>
 
 <!-- ── In the box ─────────────────────────────────────────────────────────── -->
 <section>
