@@ -6,15 +6,15 @@
 // backorder: false -> at 0 the item is sold out and checkout refuses it.
 // backorder: true  -> at 0 the item can still be ordered; it ships after lead_time.
 
-export const STOCK_ITEMS = ["SI Gateway", "SI Switch", "SI Water", "SI Pool", "Shelly 1PM Gen4", "Shelly Add-on"];
+export const STOCK_ITEMS = ["SI Gateway", "SI Water", "SI Pool", "Shelly 1PM Gen4", "Shelly Plus Add-on", "DS18B20 Temp Probe"];
 
 export const DEFAULTS = {
   "SI Gateway":      { stock: 9, threshold: 3, lead_time: "Ships in 1–2 business days", backorder: false },
-  "SI Switch":       { stock: 10, threshold: 3, lead_time: "3–5 business days",          backorder: false },
   "SI Water":        { stock: 3, threshold: 2, lead_time: "5–7 business days",          backorder: false },
   "SI Pool":         { stock: 3, threshold: 2, lead_time: "5–7 business days",          backorder: false },
   "Shelly 1PM Gen4": { stock: 0, threshold: 2, lead_time: "Ships in 7–10 business days", backorder: true },
-  "Shelly Add-on":   { stock: 0, threshold: 2, lead_time: "Ships in 7–10 business days", backorder: true },
+  "Shelly Plus Add-on": { stock: 0, threshold: 2, lead_time: "Ships in 7–10 business days", backorder: true },
+  "DS18B20 Temp Probe": { stock: 0, threshold: 2, lead_time: "Ships in 7–10 business days", backorder: true },
 };
 
 export function statusOf(item) {
@@ -85,7 +85,7 @@ export async function setItem(name, entry) {
 export function unitsForProduct(product) {
   const pack = /^SI Smart Pack \((\d+) Shelly/.exec(product || "");
   if (pack) return { "SI Gateway": 1, "Shelly 1PM Gen4": Number(pack[1]) };
-  if (product === "Shelly Temp Add-on") return { "Shelly Add-on": 1 };
+  if (product === "Shelly Temp Add-on") return { "Shelly Plus Add-on": 1, "DS18B20 Temp Probe": 1 };
   if (STOCK_ITEMS.includes(product)) return { [product]: 1 };
   return {};
 }

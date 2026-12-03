@@ -119,8 +119,9 @@ export async function markReminded(id) {
 export function resumeUrlFor(items) {
   const site = "https://solaire-intelligence.co.za";
   if (/SI Smart Pack/i.test(items || "")) return `${site}/smart-pack#buy`;
-  const hits = ["SI Gateway", "SI Switch", "SI Water", "SI Pool"].filter((p) =>
+  const hits = ["SI Gateway", "SI Water", "SI Pool"].filter((p) =>
     new RegExp(p, "i").test(items || ""));
+  if (!hits.length && /Shelly/i.test(items || "")) return `${site}/shelly-1pm#buy`;
   if (hits.length !== 1) return `${site}/cart`;
   return `${site}/${hits[0].toLowerCase().replace(/\s+/g, "-")}#buy`;
 }

@@ -13,6 +13,13 @@ function soldOut(shortfall) {
   };
 }
 
+// "Shelly 1PM Gen4, DS18B20 Temp Probe: Ships in 7–10 business days" — one line per lead time.
+function backorderLine(items) {
+  const byLead = {};
+  for (const { item, lead_time } of items) (byLead[lead_time] = byLead[lead_time] || []).push(item);
+  return Object.entries(byLead).map(([lead, names]) => `${names.join(", ")}: ${lead}`).join("; ");
+}
+
 export async function handler(event) {
   if (event.httpMethod !== 'POST') {
     return { statusCode: 405, body: 'Method Not Allowed' };
@@ -38,7 +45,7 @@ export async function handler(event) {
   // Price list (cents) — single source of truth server-side
   const PRICES = {
     'SI Gateway': 185000,
-    'SI Switch':  135000,
+    'Shelly 1PM Gen4': 59900,
     'SI Water':   789900,
     'SI Pool':    720000,
     // SI Smart Pack: SI Gateway + N x Shelly 1PM Gen4 (Dec 2026)
@@ -54,7 +61,7 @@ export async function handler(event) {
   // A mixed cart pays the highest single shipping charge, not the sum.
   const SHIPPING_BY_PRODUCT = {
     'SI Gateway': 0,
-    'SI Switch':  16000,
+    'Shelly 1PM Gen4': 16000,
     'SI Water':   16000,
     'SI Pool':    16000,
     'SI Smart Pack (1 Shelly)':  0,
@@ -64,8 +71,8 @@ export async function handler(event) {
     'Shelly Temp Add-on':        16000,
   };
   const DEFAULT_SHIPPING = 16000;
-  // The temperature add-on rides free with anything else in the box; on its own it pays R160.
-  const RIDES_FREE = new Set(['Shelly Temp Add-on']);
+  // Shellys and the temperature add-on ride free with anything else in the box; on their own they pay R160.
+  const RIDES_FREE = new Set(['Shelly Temp Add-on', 'Shelly 1PM Gen4']);
   const shippingFor = (products) => {
     const others = products.filter((p) => !RIDES_FREE.has(p));
     const counted = others.length ? others : products;
@@ -97,7 +104,7 @@ export async function handler(event) {
     const units = unitsFor(items);
     const avail = await checkAvailability(units);
     if (!avail.ok) return soldOut(avail.shortfall);
-    const backorder = avail.backordered.map((b) => `${b.item}: ${b.lead_time}`).join('; ');
+    const backorder = backorderLine(avail.backordered);
     const ref = newRef();
 
     const origin = 'https://solaire-intelligence.co.za';
@@ -177,13 +184,12 @@ export async function handler(event) {
   const units = unitsFor([{ product, qty: 1 }]);
   const avail = await checkAvailability(units);
   if (!avail.ok) return soldOut(avail.shortfall);
-  const backorder = avail.backordered.map((b) => `${b.item}: ${b.lead_time}`).join('; ');
+  const backorder = backorderLine(avail.backordered);
     const ref = newRef();
 
   const origin = 'https://solaire-intelligence.co.za';
   const formName =
     product === 'SI Gateway' ? 'si-gateway-order' :
-    product === 'SI Switch'  ? 'si-switch-order'  :
     product === 'SI Water'   ? 'si-water-order'   : 'si-pool-order';
 
   // Submit to Netlify Forms (non-fatal)
@@ -216,7 +222,6 @@ export async function handler(event) {
         successUrl: `${origin}/thank-you?ref=${ref}&v=${amount}`,
         cancelUrl: {
           'SI Gateway': `${origin}/si-gateway#buy`,
-          'SI Switch':  `${origin}/si-switch#buy`,
           'SI Water':   `${origin}/si-water#buy`,
           'SI Pool':    `${origin}/si-pool#buy`,
         }[product] || `${origin}/`,

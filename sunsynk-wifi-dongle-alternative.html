@@ -52,7 +52,7 @@
         <button class="nav-link" aria-haspopup="true">Products ▾</button>
         <div class="nav-dropdown">
           <a href="si-gateway.html"><span class="dd-dot" style="background:var(--gateway)"></span>SI Gateway</a>
-          <a href="si-switch.html"><span class="dd-dot" style="background:var(--switch)"></span>SI Switch</a>
+          <a href="/shelly-1pm"><span class="dd-dot" style="background:var(--switch)"></span>Shelly 1PM Gen4</a>
           <a href="si-pool.html"><span class="dd-dot" style="background:var(--pool)"></span>SI Pool</a>
           <a href="si-water.html"><span class="dd-dot" style="background:var(--water)"></span>SI Water</a>
           <a href="/shelly"><span class="dd-dot" style="background:var(--gateway)"></span>Works with Shelly</a>
@@ -108,7 +108,7 @@
         <tr><td>How fresh the numbers are</td><td>Uploads typically every 1 to 5 minutes</td><td>Reads the inverter every 5 seconds</td></tr>
         <tr><td>Internet or cloud goes down</td><td>App stops updating until the connection returns</td><td>Local dashboard, Home Assistant and SI automations keep running</td></tr>
         <tr><td>Home Assistant</td><td>The official integration reads from the Sunsynk cloud and needs your Sunsynk Connect login</td><td>Native ESPHome device, auto-discovered on your network. No add-on, API key or cloud account</td></tr>
-        <tr><td>Load control</td><td>Monitoring only</td><td>Drives SI Switch, SI Pool and SI Water through the ECM comfort score</td></tr>
+        <tr><td>Load control</td><td>Monitoring only</td><td>Drives Shelly switches, SI Pool and SI Water through the ECM comfort score</td></tr>
         <tr><td>Reports</td><td>In the manufacturer app</td><td>PDF plant reports with rand savings at your tariff, emailed on request</td></tr>
         <tr><td>Works with your dongle</td><td>&mdash;</td><td>Yes. Uses the RS485 port, so the dongle stays in place for firmware updates and backup</td></tr>
         <tr><td>Subscription</td><td>None</td><td>None</td></tr>
@@ -143,7 +143,7 @@
       <div class="feature-card">
         <div class="feature-icon">🔗</div>
         <h3>The hub for the rest of SI</h3>
-        <p>SI Switch, SI Pool and SI Water read the score straight from the gateway over your local network. No broker, no cloud and no Home Assistant needed for them to make decisions.</p>
+        <p>SI Pool and SI Water read the score straight from the gateway, and the gateway drives your Shellys itself over your local network. No broker, no cloud and no Home Assistant needed for them to make decisions.</p>
       </div>
     </div>
   </div>
@@ -251,7 +251,7 @@
       <h4>Products</h4>
       <ul>
         <li><a href="si-gateway.html">SI Gateway</a></li>
-        <li><a href="si-switch.html">SI Switch</a></li>
+        <li><a href="/shelly-1pm">Shelly 1PM Gen4</a></li>
         <li><a href="si-pool.html">SI Pool</a></li>
         <li><a href="si-water.html">SI Water</a></li>
         <li><a href="/shelly">Works with Shelly</a></li>

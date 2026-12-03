@@ -98,7 +98,7 @@
         <button class="nav-link" aria-haspopup="true">Products ▾</button>
         <div class="nav-dropdown">
           <a href="si-gateway.html"><span class="dd-dot" style="background:var(--gateway)"></span>SI Gateway</a>
-          <a href="si-switch.html"><span class="dd-dot" style="background:var(--switch)"></span>SI Switch</a>
+          <a href="/shelly-1pm"><span class="dd-dot" style="background:var(--switch)"></span>Shelly 1PM Gen4</a>
           <a href="si-pool.html"><span class="dd-dot" style="background:var(--pool)"></span>SI Pool</a>
           <a href="si-water.html"><span class="dd-dot" style="background:var(--water)"></span>SI Water</a>
           <a href="/shelly"><span class="dd-dot" style="background:var(--gateway)"></span>Works with Shelly</a>
@@ -223,7 +223,7 @@
       <h4>Products</h4>
       <ul>
         <li><a href="si-gateway.html">SI Gateway</a></li>
-        <li><a href="si-switch.html">SI Switch</a></li>
+        <li><a href="/shelly-1pm">Shelly 1PM Gen4</a></li>
         <li><a href="si-pool.html">SI Pool</a></li>
         <li><a href="si-water.html">SI Water</a></li>
         <li><a href="/shelly">Works with Shelly</a></li>
@@ -258,7 +258,7 @@
 <script>
   const PRODUCTS = {
     'SI Gateway': { price: 185000, label: 'SI Gateway Kit',  color: 'var(--gateway)' },
-    'SI Switch':  { price: 135000, label: 'SI Switch Kit',   color: 'var(--switch)'  },
+    'Shelly 1PM Gen4':           { price: 59900,  label: 'Shelly 1PM Gen4', color: 'var(--switch)' },
     'SI Water':   { price: 789900, label: 'SI Water Kit',    color: 'var(--water)'   },
     'SI Pool':    { price: 720000, label: 'SI Pool Kit',     color: 'var(--pool)'    },
     'SI Smart Pack (1 Shelly)':  { price: 239900, label: 'SI Smart Pack · Gateway + 1 Shelly',  color: 'var(--gateway)' },
@@ -270,12 +270,12 @@
 
   // Delivery per product, in cents. SI Gateway ships free (launch promo).
   // A mixed cart pays the highest single shipping charge, not the sum.
-  const SHIPPING_BY_PRODUCT = { 'SI Gateway': 0, 'SI Switch': 16000, 'SI Water': 16000, 'SI Pool': 16000,
+  const SHIPPING_BY_PRODUCT = { 'SI Gateway': 0, 'Shelly 1PM Gen4': 16000, 'SI Water': 16000, 'SI Pool': 16000,
     'SI Smart Pack (1 Shelly)': 0, 'SI Smart Pack (2 Shellys)': 0, 'SI Smart Pack (3 Shellys)': 0, 'SI Smart Pack (4 Shellys)': 0,
     'Shelly Temp Add-on': 16000 };
   const DEFAULT_SHIPPING = 16000;
-  // The temperature add-on rides free with anything else in the box (same rule as the server).
-  const RIDES_FREE = new Set(['Shelly Temp Add-on']);
+  // Shellys and the temperature add-on ride free with anything else in the box (same rule as the server).
+  const RIDES_FREE = new Set(['Shelly Temp Add-on', 'Shelly 1PM Gen4']);
 
   function fmtPrice(cents) {
     return 'R' + (cents / 100).toLocaleString('en-ZA', { minimumFractionDigits: 0 });
@@ -457,7 +457,7 @@
   function unitsOf(product, qty) {
     const pack = /^SI Smart Pack \((\d+) Shelly/.exec(product);
     if (pack) return { 'SI Gateway': qty, 'Shelly 1PM Gen4': Number(pack[1]) * qty };
-    if (product === 'Shelly Temp Add-on') return { 'Shelly Add-on': qty };
+    if (product === 'Shelly Temp Add-on') return { 'Shelly Plus Add-on': qty, 'DS18B20 Temp Probe': qty };
     return { [product]: qty };
   }
 

@@ -126,11 +126,11 @@
 <script>
   const PRODUCTS = [
     { id: 'SI Gateway', color: 'var(--gateway)' },
-    { id: 'SI Switch',  color: 'var(--switch)'  },
     { id: 'SI Water',   color: 'var(--water)'   },
     { id: 'SI Pool',    color: 'var(--pool)'    },
-    { id: 'Shelly 1PM Gen4', color: '#2fb5ff' },
-    { id: 'Shelly Add-on',   color: '#2fb5ff' },
+    { id: 'Shelly 1PM Gen4',    color: 'var(--switch)' },
+    { id: 'Shelly Plus Add-on', color: 'var(--switch)' },
+    { id: 'DS18B20 Temp Probe', color: 'var(--switch)' },
   ];
 
   let adminPw = '';
@@ -240,7 +240,7 @@
 
   function renderCards() {
     document.getElementById('productCards').innerHTML = PRODUCTS.map(p => {
-      const FALLBACKS = { 'SI Gateway': 9, 'SI Switch': 10, 'SI Water': 5, 'SI Pool': 5, 'Shelly 1PM Gen4': 0, 'Shelly Add-on': 0 };
+      const FALLBACKS = { 'SI Gateway': 9, 'SI Water': 5, 'SI Pool': 5, 'Shelly 1PM Gen4': 0, 'Shelly Plus Add-on': 0, 'DS18B20 Temp Probe': 0 };
       const d = stockData[p.id] || { stock: FALLBACKS[p.id], threshold: 3, lead_time: '3–5 business days', status: 'in' };
       return `
         <div class="product-card">

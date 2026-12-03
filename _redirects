@@ -21,3 +21,7 @@
 
 # Quick start guide short link (printed on box labels). Repoint here when a new rev ships.
 /quickstart/si-gateway    /docs/SI-Gateway_QuickStart_v3.pdf    302
+
+# SI Switch retired Dec 2026: Shelly 1PM Gen4 replaces it
+/si-switch        /shelly-1pm    301
+/si-switch.html   /shelly-1pm    301
