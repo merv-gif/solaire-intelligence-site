@@ -28,6 +28,13 @@ export async function handler(event) {
     'SI Switch':  135000,
     'SI Water':   789900,
     'SI Pool':    720000,
+    // SI Smart Pack: SI Gateway + N x Shelly 1PM Gen4 (Dec 2026)
+    'SI Smart Pack (1 Shelly)':  239900,
+    'SI Smart Pack (2 Shellys)': 289900,
+    'SI Smart Pack (3 Shellys)': 349900,
+    'SI Smart Pack (4 Shellys)': 399900,
+    // Shelly Plus Add-on + DS18B20 temperature probe
+    'Shelly Temp Add-on':        49900,
   };
 
   // Delivery, in cents, per product. SI Gateway ships free (launch promo).
@@ -37,8 +44,20 @@ export async function handler(event) {
     'SI Switch':  16000,
     'SI Water':   16000,
     'SI Pool':    16000,
+    'SI Smart Pack (1 Shelly)':  0,
+    'SI Smart Pack (2 Shellys)': 0,
+    'SI Smart Pack (3 Shellys)': 0,
+    'SI Smart Pack (4 Shellys)': 0,
+    'Shelly Temp Add-on':        16000,
   };
   const DEFAULT_SHIPPING = 16000;
+  // The temperature add-on rides free with anything else in the box; on its own it pays R160.
+  const RIDES_FREE = new Set(['Shelly Temp Add-on']);
+  const shippingFor = (products) => {
+    const others = products.filter((p) => !RIDES_FREE.has(p));
+    const counted = others.length ? others : products;
+    return counted.reduce((m, p) => Math.max(m, SHIPPING_BY_PRODUCT[p] ?? DEFAULT_SHIPPING), 0);
+  };
 
   const { name, email, phone, address, city, province, postal_code } = body;
 
@@ -55,8 +74,7 @@ export async function handler(event) {
         return { statusCode: 400, body: JSON.stringify({ error: `Invalid qty for ${item.product}` }) };
       }
     }
-    const SHIPPING = items.reduce(
-      (m, i) => Math.max(m, SHIPPING_BY_PRODUCT[i.product] ?? DEFAULT_SHIPPING), 0);
+    const SHIPPING = shippingFor(items.map((i) => i.product));
     const amount = items.reduce((s, i) => s + PRICES[i.product] * i.qty, 0) + SHIPPING;
     const itemSummary = items.map(i => {
       const variantStr = i.variant ? ` (${i.variant})` : '';

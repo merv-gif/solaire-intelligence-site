@@ -102,6 +102,7 @@
           <a href="si-pool.html"><span class="dd-dot" style="background:var(--pool)"></span>SI Pool</a>
           <a href="si-water.html"><span class="dd-dot" style="background:var(--water)"></span>SI Water</a>
           <a href="/shelly"><span class="dd-dot" style="background:var(--gateway)"></span>Works with Shelly</a>
+          <a href="/smart-pack"><span class="dd-dot" style="background:var(--gateway)"></span>SI Smart Pack</a>
         </div>
       </li>
       <li><a href="ecm.html">ECM</a></li>
@@ -233,6 +234,7 @@
       <ul>
         <li><a href="learn.html">Learning Centre</a></li>
         <li><a href="/sunsynk-wifi-dongle-alternative">Sunsynk dongle alternative</a></li>
+        <li><a href="/smart-pack">SI Smart Pack</a></li>
         <li><a href="/sunsynk-deye-home-assistant">Home Assistant guide</a></li>
         <li><a href="/videos">Videos</a></li>
         <li><a href="docs.html">Documents</a></li>
@@ -259,12 +261,21 @@
     'SI Switch':  { price: 135000, label: 'SI Switch Kit',   color: 'var(--switch)'  },
     'SI Water':   { price: 789900, label: 'SI Water Kit',    color: 'var(--water)'   },
     'SI Pool':    { price: 720000, label: 'SI Pool Kit',     color: 'var(--pool)'    },
+    'SI Smart Pack (1 Shelly)':  { price: 239900, label: 'SI Smart Pack · Gateway + 1 Shelly',  color: 'var(--gateway)' },
+    'SI Smart Pack (2 Shellys)': { price: 289900, label: 'SI Smart Pack · Gateway + 2 Shellys', color: 'var(--gateway)' },
+    'SI Smart Pack (3 Shellys)': { price: 349900, label: 'SI Smart Pack · Gateway + 3 Shellys', color: 'var(--gateway)' },
+    'SI Smart Pack (4 Shellys)': { price: 399900, label: 'SI Smart Pack · Gateway + 4 Shellys', color: 'var(--gateway)' },
+    'Shelly Temp Add-on':        { price: 49900,  label: 'Shelly Plus Add-on + temperature probe', color: 'var(--gateway)' },
   };
 
   // Delivery per product, in cents. SI Gateway ships free (launch promo).
   // A mixed cart pays the highest single shipping charge, not the sum.
-  const SHIPPING_BY_PRODUCT = { 'SI Gateway': 0, 'SI Switch': 16000, 'SI Water': 16000, 'SI Pool': 16000 };
+  const SHIPPING_BY_PRODUCT = { 'SI Gateway': 0, 'SI Switch': 16000, 'SI Water': 16000, 'SI Pool': 16000,
+    'SI Smart Pack (1 Shelly)': 0, 'SI Smart Pack (2 Shellys)': 0, 'SI Smart Pack (3 Shellys)': 0, 'SI Smart Pack (4 Shellys)': 0,
+    'Shelly Temp Add-on': 16000 };
   const DEFAULT_SHIPPING = 16000;
+  // The temperature add-on rides free with anything else in the box (same rule as the server).
+  const RIDES_FREE = new Set(['Shelly Temp Add-on']);
 
   function fmtPrice(cents) {
     return 'R' + (cents / 100).toLocaleString('en-ZA', { minimumFractionDigits: 0 });
@@ -348,10 +359,10 @@
       const item = cart[k];
       return `<div class="summary-row"><span>${item.label} × ${item.qty}</span><span>${fmtPrice(item.price * item.qty)}</span></div>`;
     }).join('');
-    const SHIPPING = keys.reduce((m, k) => {
-      const prod = k.includes('::') ? k.split('::')[0] : k;
-      return Math.max(m, SHIPPING_BY_PRODUCT[prod] ?? DEFAULT_SHIPPING);
-    }, 0);
+    const prods = keys.map(k => k.includes('::') ? k.split('::')[0] : k);
+    const others = prods.filter(p => !RIDES_FREE.has(p));
+    const SHIPPING = (others.length ? others : prods).reduce(
+      (m, prod) => Math.max(m, SHIPPING_BY_PRODUCT[prod] ?? DEFAULT_SHIPPING), 0);
     const shipEl = document.getElementById('summaryShipping');
     if (shipEl) {
       shipEl.innerHTML = SHIPPING === 0
