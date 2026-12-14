@@ -13,7 +13,9 @@
 //   the webhook-signature header is a space-separated list of "v1,<sig>"
 
 import crypto from "node:crypto";
-import { markPaid, markPaidByEmail } from "./lib/db.js";
+import { markPaid } from "./lib/db.js";
+import { paymentReceivedEmail } from "./lib/order-email.js";
+import { unitsInOrder, decrementStock } from "./lib/stock-kv.js";
 
 const TOLERANCE_SECONDS = 3 * 60;
 
@@ -109,13 +111,24 @@ export async function handler(event) {
     </div>
   `;
 
-  // Close the order record out before mailing, so a mail failure can't lose the fact of payment.
-  const checkoutId = m.checkoutId || p.checkoutId || evt.payload?.checkoutId || null;
-  const marked = checkoutId
-    ? await markPaid({ checkoutId, paymentId: p.id })
-    : await markPaidByEmail({ email: m.email, paymentId: p.id });
-  if (!marked) {
-    console.warn("Payment %s could not be matched to a web_checkouts row", p.id);
+  // Close the order record out first, so a mail failure can't lose the fact of payment.
+  // "already" means Yoco is retrying an event we handled: acknowledge and do nothing twice.
+  const checkoutId = m.checkoutId || p.checkoutId || null;
+  const state = await markPaid({ checkoutId, email: m.email, paymentId: p.id });
+  if (state === "already") {
+    console.log("Payment %s already processed — Yoco retry ignored", p.id);
+    return { statusCode: 200, body: "already processed" };
+  }
+  if (state !== "paid") console.warn("Payment %s: order record %s", p.id, state);
+
+  // Take the units off stock (site shows "Available to order" at 0).
+  let stockLine = "";
+  try {
+    const changes = await decrementStock(unitsInOrder(m));
+    stockLine = changes.map((c) => `${c.product}: ${c.from} → ${c.to}`).join("<br>");
+  } catch (err) {
+    console.error("Stock decrement failed for %s:", p.id, err.message);
+    stockLine = "NOT updated — fix it in /admin";
   }
 
   const apiKey = process.env.RESEND_API_KEY;
@@ -123,25 +136,35 @@ export async function handler(event) {
     console.error("RESEND_API_KEY not set — payment %s confirmed but no mail sent", p.id);
     return { statusCode: 200, body: "ok (no mailer)" };
   }
+  const resend = (msg) => fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: { "Authorization": `Bearer ${apiKey}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ from: "Solaire Intelligence <noreply@solaire-intelligence.co.za>", ...msg }),
+  }).then(async (r) => { if (!r.ok) throw new Error(await r.text()); });
 
+  // To Merv: ship it.
   try {
-    const res = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: {
-        "Authorization": `Bearer ${apiKey}`,
-        "Content-Type":  "application/json",
-      },
-      body: JSON.stringify({
-        from:     "Solaire Intelligence <noreply@solaire-intelligence.co.za>",
-        to:       ["sales@solairesa.co.za"],
-        reply_to: m.email || undefined,
-        subject:  `PAID R${rand.toFixed(2)} — ${cart} — ${m.name || "unknown"}`,
-        html,
-      }),
+    await resend({
+      to:       ["sales@solairesa.co.za"],
+      reply_to: m.email || undefined,
+      subject:  `PAID R${rand.toFixed(2)} — ${cart} — ${m.name || "unknown"}`,
+      html:     html.replace("</table>", `${row("Stock", stockLine || "—")}${row("Order record", state)}</table>`),
     });
-    if (!res.ok) console.error("Resend error on paid order:", await res.text());
   } catch (err) {
     console.error("Paid-order mail failed:", err.message);
+  }
+
+  // To the customer: payment received.
+  if (m.email) {
+    try {
+      const { subject, html: body } = paymentReceivedEmail({
+        name: m.name, items: cart, total: `R${rand.toFixed(2)}`,
+        address: [m.name, m.address, m.city, [m.province, m.postal_code].filter(Boolean).join("  ")],
+      });
+      await resend({ to: [m.email], reply_to: "sales@solairesa.co.za", bcc: ["sales@solairesa.co.za"], subject, html: body });
+    } catch (err) {
+      console.error("Customer confirmation to %s failed:", m.email, err.message);
+    }
   }
 
   // Always 200 once the signature checked out — a mail failure must not make Yoco retry.

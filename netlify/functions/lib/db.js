@@ -48,41 +48,33 @@ export async function recordCheckout(row) {
   }
 }
 
-/** Flip a checkout to paid. Matches on the Yoco checkout id. */
-export async function markPaid({ checkoutId, paymentId }) {
-  if (!checkoutId) return false;
+/**
+ * Flip a checkout to paid. Returns "paid" if this call flipped it, "already" if it was
+ * paid before (a Yoco retry), "missing" if no row matches, "error" if the DB failed.
+ * Matches on the Yoco checkout id, else the most recent unpaid checkout for the email.
+ */
+export async function markPaid({ checkoutId, email, paymentId }) {
+  const body = { status: "paid", payment_id: paymentId || null, paid_at: new Date().toISOString() };
   try {
-    await rest(`${TABLE}?checkout_id=eq.${encodeURIComponent(checkoutId)}`, {
-      method: "PATCH",
-      body: { status: "paid", payment_id: paymentId || null, paid_at: new Date().toISOString() },
-      prefer: "return=minimal",
-    });
-    return true;
+    let filter;
+    if (checkoutId) {
+      filter = `checkout_id=eq.${encodeURIComponent(checkoutId)}`;
+    } else if (email) {
+      const rows = await rest(
+        `${TABLE}?status=eq.started&email=eq.${encodeURIComponent(email)}&order=created_at.desc&limit=1&select=id`);
+      if (!rows || !rows.length) return "missing";
+      filter = `id=eq.${rows[0].id}`;
+    } else {
+      return "missing";
+    }
+    const flipped = await rest(`${TABLE}?${filter}&status=neq.paid`, {
+      method: "PATCH", body, prefer: "return=representation" });
+    if (flipped && flipped.length) return "paid";
+    const exists = await rest(`${TABLE}?${filter}&select=id&limit=1`);
+    return exists && exists.length ? "already" : "missing";
   } catch (err) {
     console.error("markPaid failed:", err.message);
-    return false;
-  }
-}
-
-/**
- * Fallback when the payment event carries no checkout id: flip the most recent
- * unpaid checkout for that email address.
- */
-export async function markPaidByEmail({ email, paymentId }) {
-  if (!email) return false;
-  try {
-    const rows = await rest(
-      `${TABLE}?status=eq.started&email=eq.${encodeURIComponent(email)}&order=created_at.desc&limit=1&select=id`);
-    if (!rows || !rows.length) return false;
-    await rest(`${TABLE}?id=eq.${rows[0].id}`, {
-      method: "PATCH",
-      body: { status: "paid", payment_id: paymentId || null, paid_at: new Date().toISOString() },
-      prefer: "return=minimal",
-    });
-    return true;
-  } catch (err) {
-    console.error("markPaidByEmail failed:", err.message);
-    return false;
+    return "error";
   }
 }
 

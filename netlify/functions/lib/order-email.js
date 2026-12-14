@@ -15,8 +15,8 @@ const BRAND = {
 
 const SITE     = "https://solaire-intelligence.co.za";
 const SALES    = "sales@solairesa.co.za";
-const WHATSAPP = "073 894 8248";
-const WA_LINK  = "https://wa.me/27738948248";
+const WHATSAPP = "082 331 4486";
+const WA_LINK  = "https://wa.me/27823314486";
 
 const esc = (v) =>
   String(v ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -109,6 +109,39 @@ export function pendingPaymentEmail({ name, items, total, resumeUrl = `${SITE}/c
       badge: "Payment pending",
       badgeColour: BRAND.warn,
       heading: "You're almost there",
+      body,
+    }),
+  };
+}
+
+/**
+ * "Payment received" — sent to the customer when Yoco confirms the money arrived.
+ */
+export function paymentReceivedEmail({ name, items, total, address }) {
+  const first = String(name || "").trim().split(/\s+/)[0] || "there";
+  const short = String(items || "order").split(/\s*[(\u00d7,]/)[0].trim() || "order";
+  const addr = (address || []).filter(Boolean).map(esc).join("<br>");
+
+  const body = [
+    p(`Hi ${esc(first)},`),
+    p(`Thank you, your payment has come through. We're getting your order ready and we'll WhatsApp you as soon as it's on its way.`),
+    summary({ items, total }),
+    addr ? p(`<span style="color:${BRAND.muted};font-size:13px;text-transform:uppercase;letter-spacing:0.8px;font-weight:700;">Delivering to</span><br>${addr}`) : "",
+    ...(/SI (Gateway|Smart Pack)/i.test(items || "") ? [
+      p(`While you wait, the quick start guide shows how the install goes and the app you'll use.`),
+      button(`${SITE}/quickstart/si-gateway`, "Open the quick start guide →"),
+    ] : []),
+    p(`If anything in the address above is wrong, reply to this email and we'll fix it before it ships.`),
+    p(`<span style="color:${BRAND.muted};font-size:14px;">Merv<br>Solaire Intelligence</span>`),
+  ].join("");
+
+  return {
+    subject: `Payment received — your ${short} order is confirmed`,
+    html: shell({
+      preheader: "Your payment came through. We're getting your order ready.",
+      badge: "Paid",
+      badgeColour: BRAND.accent2,
+      heading: "Your order is confirmed",
       body,
     }),
   };
