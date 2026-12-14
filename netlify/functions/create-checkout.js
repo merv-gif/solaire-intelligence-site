@@ -25,7 +25,6 @@ export async function handler(event) {
   // Price list (cents) — single source of truth server-side
   const PRICES = {
     'SI Gateway': 185000,
-    'SI Switch':  135000,
     'SI Water':   789900,
     'SI Pool':    720000,
     // SI Smart Pack: SI Gateway + N x Shelly 1PM Gen4 (Dec 2026)
@@ -41,7 +40,6 @@ export async function handler(event) {
   // A mixed cart pays the highest single shipping charge, not the sum.
   const SHIPPING_BY_PRODUCT = {
     'SI Gateway': 0,
-    'SI Switch':  16000,
     'SI Water':   16000,
     'SI Pool':    16000,
     'SI Smart Pack (1 Shelly)':  0,

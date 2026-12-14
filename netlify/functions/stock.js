@@ -1,11 +1,10 @@
 // Stock management — backed by Upstash Redis REST API
 // Env vars required: UPSTASH_REDIS_REST_URL, UPSTASH_REDIS_REST_TOKEN
 
-const PRODUCTS = ['SI Gateway', 'SI Switch', 'SI Water', 'SI Pool'];
+const PRODUCTS = ['SI Gateway', 'SI Water', 'SI Pool']; // SI Switch discontinued 14 Dec 2026
 
 const DEFAULTS = {
   'SI Gateway': { stock: 10, threshold: 3, lead_time: '3–5 business days' },
-  'SI Switch':  { stock: 10, threshold: 3, lead_time: '3–5 business days' },
   'SI Water':   { stock: 5,  threshold: 2, lead_time: '5–7 business days' },
   'SI Pool':    { stock: 5,  threshold: 2, lead_time: '5–7 business days' },
 };
