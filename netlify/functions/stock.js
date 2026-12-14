@@ -27,7 +27,19 @@ async function kvGet(key) {
   });
   if (!res.ok) return null;
   const { result } = await res.json();
-  return result ? JSON.parse(result) : null;
+  if (!result) return null;
+  // Older saves were double-encoded, so a single parse gave back a string, not an
+  // object — every product then read as "in stock". Parse until we reach the object.
+  let value = result;
+  for (let i = 0; i < 3 && typeof value === 'string'; i++) value = JSON.parse(value);
+  if (!value || typeof value !== 'object') return null;
+  const stock = parseInt(value.stock, 10);
+  const threshold = parseInt(value.threshold, 10);
+  return {
+    stock:     Number.isFinite(stock) ? stock : 0,
+    threshold: Number.isFinite(threshold) ? threshold : 0,
+    lead_time: value.lead_time || '',
+  };
 }
 
 async function kvSet(key, value) {
@@ -41,7 +53,7 @@ async function kvSet(key, value) {
       Authorization: `Bearer ${token}`,
       'Content-Type': 'application/json',
     },
-    body: JSON.stringify(JSON.stringify(value)), // Upstash expects the value as a JSON string
+    body: JSON.stringify(value), // the raw body is stored as the value; GET hands it back as this string
   });
   if (!res.ok) {
     const text = await res.text();
