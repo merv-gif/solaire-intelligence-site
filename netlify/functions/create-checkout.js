@@ -34,6 +34,11 @@ export async function handler(event) {
     'SI Smart Pack (4 Shellys)': 399900,
     // Shelly Plus Add-on + DS18B20 temperature probe
     'Shelly Temp Add-on':        49900,
+    // Shellys on their own, for customers who already have a gateway (15 Dec 2026).
+    // Shelly's own list prices incl VAT (Herholdt's base price x 1.15).
+    'Shelly 1PM Gen4':           59900,
+    'Shelly 1PM Gen4 2-Pack':   114900,
+    'Shelly 1PM Gen4 4-Pack':   229900,
   };
 
   // Delivery, in cents, per product. SI Gateway ships free (launch promo).
@@ -47,14 +52,23 @@ export async function handler(event) {
     'SI Smart Pack (3 Shellys)': 0,
     'SI Smart Pack (4 Shellys)': 0,
     'Shelly Temp Add-on':        16000,
+    'Shelly 1PM Gen4':           16000,
+    'Shelly 1PM Gen4 2-Pack':    16000,
+    'Shelly 1PM Gen4 4-Pack':    16000,
   };
   const DEFAULT_SHIPPING = 16000;
   // The temperature add-on rides free with anything else in the box; on its own it pays R160.
-  const RIDES_FREE = new Set(['Shelly Temp Add-on']);
-  const shippingFor = (products) => {
+  // Shellys too: free with a gateway or pack, R160 when they are the whole order.
+  const RIDES_FREE = new Set(['Shelly Temp Add-on', 'Shelly 1PM Gen4', 'Shelly 1PM Gen4 2-Pack', 'Shelly 1PM Gen4 4-Pack']);
+  // Small parcels (Shellys and the add-on) ship by courier at R100 in Gauteng, R150 elsewhere (15 Dec 2026).
+  const SMALL_PARCEL = new Set(['Shelly Temp Add-on', 'Shelly 1PM Gen4', 'Shelly 1PM Gen4 2-Pack', 'Shelly 1PM Gen4 4-Pack']);
+  const shipOne = (p, province) => SMALL_PARCEL.has(p)
+    ? (province === 'Gauteng' ? 10000 : 15000)
+    : (SHIPPING_BY_PRODUCT[p] ?? DEFAULT_SHIPPING);
+  const shippingFor = (products, province) => {
     const others = products.filter((p) => !RIDES_FREE.has(p));
     const counted = others.length ? others : products;
-    return counted.reduce((m, p) => Math.max(m, SHIPPING_BY_PRODUCT[p] ?? DEFAULT_SHIPPING), 0);
+    return counted.reduce((m, p) => Math.max(m, shipOne(p, province)), 0);
   };
 
   const { name, email, phone, address, city, province, postal_code } = body;
@@ -72,7 +86,7 @@ export async function handler(event) {
         return { statusCode: 400, body: JSON.stringify({ error: `Invalid qty for ${item.product}` }) };
       }
     }
-    const SHIPPING = shippingFor(items.map((i) => i.product));
+    const SHIPPING = shippingFor(items.map((i) => i.product), province);
     const amount = items.reduce((s, i) => s + PRICES[i.product] * i.qty, 0) + SHIPPING;
     const itemSummary = items.map(i => {
       const variantStr = i.variant ? ` (${i.variant})` : '';
@@ -146,7 +160,7 @@ export async function handler(event) {
   if (!productPrice) {
     return { statusCode: 400, body: JSON.stringify({ error: 'Unknown product' }) };
   }
-  const amount = productPrice + (SHIPPING_BY_PRODUCT[product] ?? DEFAULT_SHIPPING);
+  const amount = productPrice + shipOne(product, province);
 
   const origin = 'https://solaire-intelligence.co.za';
   const formName =

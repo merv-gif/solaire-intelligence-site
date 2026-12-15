@@ -73,7 +73,7 @@ def build_block(slug, cfg, html):
         ld.append({"@context": "https://schema.org", "@type": "Organization",
                    "name": "Solaire Intelligence", "url": SITE + "/",
                    "logo": SITE + "/assets/si-logo.png", "email": "sales@solairesa.co.za",
-                   "telephone": "+27738948248",
+                   "telephone": "+27664179672",
                    "address": {"@type": "PostalAddress", "addressCountry": "ZA"},
                    "sameAs": ["https://github.com/solaire-intelligence"]})
     p = cfg.get("product")

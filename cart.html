@@ -263,16 +263,26 @@
     'SI Smart Pack (3 Shellys)': { price: 349900, label: 'SI Smart Pack · Gateway + 3 Shellys', color: 'var(--gateway)' },
     'SI Smart Pack (4 Shellys)': { price: 399900, label: 'SI Smart Pack · Gateway + 4 Shellys', color: 'var(--gateway)' },
     'Shelly Temp Add-on':        { price: 49900,  label: 'Shelly Plus Add-on + temperature probe', color: 'var(--gateway)' },
+    'Shelly 1PM Gen4':           { price: 59900,  label: 'Shelly 1PM Gen4',          color: 'var(--gateway)' },
+    'Shelly 1PM Gen4 2-Pack':    { price: 114900, label: 'Shelly 1PM Gen4 · 2-pack', color: 'var(--gateway)' },
+    'Shelly 1PM Gen4 4-Pack':    { price: 229900, label: 'Shelly 1PM Gen4 · 4-pack', color: 'var(--gateway)' },
   };
 
   // Delivery per product, in cents. SI Gateway ships free (launch promo).
   // A mixed cart pays the highest single shipping charge, not the sum.
   const SHIPPING_BY_PRODUCT = { 'SI Gateway': 0, 'SI Water': 16000, 'SI Pool': 16000,
     'SI Smart Pack (1 Shelly)': 0, 'SI Smart Pack (2 Shellys)': 0, 'SI Smart Pack (3 Shellys)': 0, 'SI Smart Pack (4 Shellys)': 0,
-    'Shelly Temp Add-on': 16000 };
+    'Shelly Temp Add-on': 16000,
+    'Shelly 1PM Gen4': 16000, 'Shelly 1PM Gen4 2-Pack': 16000, 'Shelly 1PM Gen4 4-Pack': 16000 };
   const DEFAULT_SHIPPING = 16000;
   // The temperature add-on rides free with anything else in the box (same rule as the server).
-  const RIDES_FREE = new Set(['Shelly Temp Add-on']);
+  const RIDES_FREE = new Set(['Shelly Temp Add-on', 'Shelly 1PM Gen4', 'Shelly 1PM Gen4 2-Pack', 'Shelly 1PM Gen4 4-Pack']);
+  // Small parcels: R100 in Gauteng, R150 elsewhere (same rule as the server).
+  const SMALL_PARCEL = RIDES_FREE;
+  function provinceNow() { const el = document.querySelector('select[name="province"]'); return el ? el.value : ''; }
+  function shipOne(p, province) {
+    return SMALL_PARCEL.has(p) ? (province === 'Gauteng' ? 10000 : 15000) : (SHIPPING_BY_PRODUCT[p] ?? DEFAULT_SHIPPING);
+  }
 
   function fmtPrice(cents) {
     return 'R' + (cents / 100).toLocaleString('en-ZA', { minimumFractionDigits: 0 });
@@ -358,16 +368,22 @@
     }).join('');
     const prods = keys.map(k => k.includes('::') ? k.split('::')[0] : k);
     const others = prods.filter(p => !RIDES_FREE.has(p));
-    const SHIPPING = (others.length ? others : prods).reduce(
-      (m, prod) => Math.max(m, SHIPPING_BY_PRODUCT[prod] ?? DEFAULT_SHIPPING), 0);
+    const counted = others.length ? others : prods;
+    const province = provinceNow();
+    const SHIPPING = counted.reduce((m, prod) => Math.max(m, shipOne(prod, province)), 0);
+    // Shellys-only cart, province not chosen yet: say what it will be.
+    const smallOnly = counted.every(p => SMALL_PARCEL.has(p));
     const shipEl = document.getElementById('summaryShipping');
     if (shipEl) {
       shipEl.innerHTML = SHIPPING === 0
         ? '<span style="color:#4ade80;">FREE</span>'
+        : (smallOnly && !province) ? '<span style="font-size:12px;">R100 Gauteng · R150 elsewhere</span>'
         : fmtPrice(SHIPPING);
     }
     document.getElementById('summaryTotal').textContent = fmtPrice(total + SHIPPING);
   }
+  // Delivery depends on the province for small parcels — redraw when it changes.
+  document.addEventListener('change', (e) => { if (e.target && e.target.name === 'province') renderCart(); });
 
   function showCheckout() {
     const form = document.getElementById('checkoutForm');

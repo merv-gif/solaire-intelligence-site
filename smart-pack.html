@@ -96,7 +96,7 @@
       </p>
       <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:26px;">
         <a class="btn btn-primary" style="background:linear-gradient(135deg,var(--gateway),#ffcc44);color:#0b1220;border:none;" href="#buy">Choose your pack — from R2,399 →</a>
-        <a class="btn btn-ghost" href="https://wa.me/27738948248?text=Hi%2C%20I%27m%20interested%20in%20the%20SI%20Smart%20Pack.%0AInverter%20make%20and%20model%3A%20">WhatsApp us →</a>
+        <a class="btn btn-ghost" href="https://wa.me/27664179672?text=Hi%2C%20I%27m%20interested%20in%20the%20SI%20Smart%20Pack.%0AInverter%20make%20and%20model%3A%20">WhatsApp us →</a>
       </div>
       <p style="font-size:13px;color:var(--muted);margin-top:14px;">Free delivery in South Africa · No subscription · Sunsynk &amp; Deye ready</p>
     </div>
@@ -191,6 +191,87 @@
   </div>
 </section>
 
+<!-- ── Shellys on their own (15 Dec 2026) ─────────────────────────────────── -->
+<section id="shellys">
+  <div class="wrap">
+    <p class="section-label">Already have an SI Gateway?</p>
+    <h2 style="font-size:clamp(22px,3vw,32px);font-weight:800;letter-spacing:-0.02em;margin-bottom:8px;">Shellys on their own</h2>
+    <p style="color:var(--muted);font-size:15px;line-height:1.6;max-width:680px;margin:0 0 24px;">Add more loads to the gateway you already have. Each Shelly 1PM Gen4 switches one load up to 16 A and measures its power. Add it from the SI app in about a minute.</p>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;">
+      <label class="pack-card">
+        <input type="radio" name="shellyPack" value="1" checked>
+        <span class="pack-name">1 × Shelly 1PM Gen4</span>
+        <span class="pack-price">R599</span>
+        <span class="pack-use">One more load</span>
+      </label>
+      <label class="pack-card">
+        <input type="radio" name="shellyPack" value="2">
+        <span class="pack-name">2-pack</span>
+        <span class="pack-price">R1,149</span>
+        <span class="pack-save">R575 each</span>
+        <span class="pack-use">Geyser and pool pump</span>
+      </label>
+      <label class="pack-card">
+        <input type="radio" name="shellyPack" value="4">
+        <span class="pack-name">4-pack</span>
+        <span class="pack-price">R2,299</span>
+        <span class="pack-save">R575 each</span>
+        <span class="pack-use">The rest of the house</span>
+      </label>
+    </div>
+
+    <label style="display:flex;gap:16px;align-items:center;margin-top:18px;padding:14px 18px;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);cursor:pointer;">
+      <input type="checkbox" id="shellyAddon" style="width:20px;height:20px;accent-color:var(--gateway);flex:none;">
+      <span style="flex:1;min-width:0;">
+        <strong style="font-size:15px;">Add temperature: Shelly Plus Add-on + DS18B20 probe <span style="color:var(--gateway);">+R499</span></strong><br>
+        <span style="font-size:13px;color:var(--muted);">Clips onto a Shelly 1PM Gen4 for geyser, pool or pond temperature in the SI app.</span>
+      </span>
+    </label>
+
+    <div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:24px;">
+      <div>
+        <div style="font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:0.05em;font-weight:700;">Total incl. VAT</div>
+        <div id="shellyTotal" style="font-family:var(--mono);font-size:40px;font-weight:800;color:var(--gateway);line-height:1.1;">R599</div>
+      </div>
+      <button id="shellyAdd" type="button" style="display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,var(--gateway),#ffcc44);color:#0b1220;font-size:16px;font-weight:800;padding:16px 32px;border-radius:var(--radius);border:none;cursor:pointer;letter-spacing:-0.01em;">Add to cart &amp; check out →</button>
+    </div>
+    <p style="font-size:12px;color:var(--muted);margin-top:12px;">Ordered in for you: ships in 3–5 business days · Delivery R100 in Gauteng, R150 elsewhere, free with a gateway or pack · Secured by Yoco</p>
+  </div>
+</section>
+<script>
+(function(){
+  var SH = {
+    '1': { product: 'Shelly 1PM Gen4',        price: 59900,  label: 'Shelly 1PM Gen4' },
+    '2': { product: 'Shelly 1PM Gen4 2-Pack', price: 114900, label: 'Shelly 1PM Gen4 · 2-pack' },
+    '4': { product: 'Shelly 1PM Gen4 4-Pack', price: 229900, label: 'Shelly 1PM Gen4 · 4-pack' }
+  };
+  var ADDON = { product: 'Shelly Temp Add-on', price: 49900, label: 'Shelly Plus Add-on + temperature probe' };
+  function fmt(c){ return 'R' + (c/100).toLocaleString('en-ZA',{maximumFractionDigits:0}).replace(/ /g,','); }
+  function sel(){ var r=document.querySelector('input[name="shellyPack"]:checked'); return r ? r.value : '1'; }
+  function update(){
+    document.getElementById('shellyTotal').textContent =
+      fmt(SH[sel()].price + (document.getElementById('shellyAddon').checked ? ADDON.price : 0));
+  }
+  document.querySelectorAll('input[name="shellyPack"]').forEach(function(r){ r.addEventListener('change', update); });
+  document.getElementById('shellyAddon').addEventListener('change', update);
+  document.getElementById('shellyAdd').addEventListener('click', function(){
+    var cart; try { cart = JSON.parse(localStorage.getItem('si-cart') || '{}'); } catch(e) { cart = {}; }
+    var p = SH[sel()];
+    if (cart[p.product]) cart[p.product].qty++;
+    else cart[p.product] = { price: p.price, color: 'var(--gateway)', label: p.label, qty: 1 };
+    if (document.getElementById('shellyAddon').checked) {
+      if (cart[ADDON.product]) cart[ADDON.product].qty++;
+      else cart[ADDON.product] = { price: ADDON.price, color: 'var(--gateway)', label: ADDON.label, qty: 1 };
+    }
+    localStorage.setItem('si-cart', JSON.stringify(cart));
+    if (typeof gtag === 'function') gtag('event', 'add_to_cart', { currency: 'ZAR', value: p.price/100, items: [{ item_name: p.product }] });
+    window.location.href = '/cart';
+  });
+  update();
+})();
+</script>
+
 <!-- ── In the box ─────────────────────────────────────────────────────────── -->
 <section>
   <div class="wrap">
@@ -214,7 +295,7 @@
       <strong style="color:var(--text);">Installation:</strong> the Shellys switch mains loads, so they must be wired by a registered electrician.
       A Shelly 1PM Gen4 switches up to 16 A, which covers a standard 3 kW geyser or a pool pump. Bigger loads switch through a contactor.
       Opening the inverter wiring cover for the gateway is also an electrician&rsquo;s job; the rest is homeowner-friendly.
-      Want us to install? <a href="https://wa.me/27738948248?text=Hi%2C%20I%27d%20like%20an%20SI%20Smart%20Pack%20installed.%0ASuburb%3A%20%0AInverter%20make%20and%20model%3A%20" style="color:var(--gateway);">WhatsApp us your suburb</a>.
+      Want us to install? <a href="https://wa.me/27664179672?text=Hi%2C%20I%27d%20like%20an%20SI%20Smart%20Pack%20installed.%0ASuburb%3A%20%0AInverter%20make%20and%20model%3A%20" style="color:var(--gateway);">WhatsApp us your suburb</a>.
     </p>
   </div>
 </section>
@@ -293,6 +374,7 @@
     <p class="section-label">Questions</p>
     <div class="faq">
       <details><summary>I already have Shelly switches. Do I need the pack?</summary><p>No. Buy the <a href="/si-gateway#buy" style="color:var(--gateway);">SI Gateway on its own</a> and add the Shellys you have from the SI app.</p></details>
+      <details><summary>I already have an SI Gateway. Can I buy just Shellys?</summary><p>Yes. <a href="#shellys" style="color:var(--gateway);">Shellys on their own</a> come singly, in a 2-pack or a 4-pack, with the temperature add-on as an option.</p></details>
       <details><summary>Will it run my geyser?</summary><p>Yes. A standard 3 kW geyser draws about 13 A, inside the Shelly 1PM Gen4&rsquo;s 16 A rating. For anything bigger, the Shelly drives a contactor.</p></details>
       <details><summary>Does it need the internet?</summary><p>No. The gateway and your Shellys talk on your home WiFi, so ECM keeps switching your loads if the internet drops. The app needs internet only to see things when you&rsquo;re away from home.</p></details>
       <details><summary>Which inverters does it work with?</summary><p>Sunsynk and Deye hybrid inverters, single and three phase. Pick yours above and we build the gateway to match.</p></details>
