@@ -29,6 +29,36 @@
   var WA = "https://wa.me/27664179672";
   var STORE = "si-maria-chat-v1";
 
+  // ── WhatsApp source tag (16 Dec 2026) ──────────────────────────────────────
+  // Maria answers 066 417 9672 on WhatsApp too, and files every chat as a lead.
+  // Any WhatsApp link clicked on this site — page buttons or this chat — gets
+  // "(via website: <page>)" added to its message, so the lead shows where it
+  // came from. One capture-phase listener; composedPath() reaches the links
+  // inside this chat's shadow root as well.
+  function waTag(href, page) {
+    try {
+      var u = new URL(href);
+      if (!/(^|\.)wa\.me$/.test(u.hostname) || /\(via website:/.test(u.searchParams.get("text") || "")) return href;
+      var t = u.searchParams.get("text") || "Hi";
+      // Build the query by hand: URLSearchParams writes spaces as "+", which WhatsApp shows literally.
+      return u.origin + u.pathname + "?text=" + encodeURIComponent(t + "\n\n(via website: " + page + ")");
+    } catch (e) { return href; }
+  }
+  function pageName() {
+    var p = location.pathname.replace(/\.html$/, "").replace(/^\/+|\/+$/g, "");
+    return p || "home";
+  }
+  document.addEventListener("click", function (e) {
+    var path = e.composedPath ? e.composedPath() : [e.target];
+    for (var i = 0; i < path.length; i++) {
+      var a = path[i];
+      if (a && a.tagName === "A" && a.href && a.href.indexOf("wa.me/") !== -1) {
+        a.href = waTag(a.href, pageName() + (a.getRootNode && a.getRootNode() !== document ? " · Maria chat" : ""));
+        return;
+      }
+    }
+  }, true);
+
   var DEVICES = ["SI Gateway", "SI Water", "Shelly switch", "Sonoff switch", "Something else"];
   var TOPICS = ["Will it work with my inverter?", "How does SI work?", "Something isn't working", "Prices & buying", "Talk to a person"];
 
