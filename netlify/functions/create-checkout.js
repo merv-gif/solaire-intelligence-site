@@ -1,4 +1,5 @@
 import { recordCheckout, resumeUrlFor } from "./lib/db.js";
+import { PRICES, SHIPPING_BY_PRODUCT, DEFAULT_SHIPPING, RIDES_FREE, SMALL_PARCEL } from "./lib/prices.js";
 
 export async function handler(event) {
   if (event.httpMethod !== 'POST') {
@@ -22,46 +23,10 @@ export async function handler(event) {
     return { statusCode: 400, body: JSON.stringify({ error: 'Invalid JSON' }) };
   }
 
-  // Price list (cents) — single source of truth server-side
-  const PRICES = {
-    'SI Gateway': 185000,
-    'SI Water':   789900,
-    'SI Pool':    720000,
-    // SI Smart Pack: SI Gateway + N x Shelly 1PM Gen4 (Dec 2026)
-    'SI Smart Pack (1 Shelly)':  239900,
-    'SI Smart Pack (2 Shellys)': 289900,
-    'SI Smart Pack (3 Shellys)': 349900,
-    'SI Smart Pack (4 Shellys)': 399900,
-    // Shelly Plus Add-on + DS18B20 temperature probe
-    'Shelly Temp Add-on':        49900,
-    // Shellys on their own, for customers who already have a gateway (15 Dec 2026).
-    // Shelly's own list prices incl VAT (Herholdt's base price x 1.15).
-    'Shelly 1PM Gen4':           59900,
-    'Shelly 1PM Gen4 2-Pack':   114900,
-    'Shelly 1PM Gen4 4-Pack':   229900,
-  };
-
-  // Delivery, in cents, per product. SI Gateway ships free (launch promo).
-  // A mixed cart pays the highest single shipping charge, not the sum.
-  const SHIPPING_BY_PRODUCT = {
-    'SI Gateway': 0,
-    'SI Water':   16000,
-    'SI Pool':    16000,
-    'SI Smart Pack (1 Shelly)':  0,
-    'SI Smart Pack (2 Shellys)': 0,
-    'SI Smart Pack (3 Shellys)': 0,
-    'SI Smart Pack (4 Shellys)': 0,
-    'Shelly Temp Add-on':        16000,
-    'Shelly 1PM Gen4':           16000,
-    'Shelly 1PM Gen4 2-Pack':    16000,
-    'Shelly 1PM Gen4 4-Pack':    16000,
-  };
-  const DEFAULT_SHIPPING = 16000;
+  // Prices and delivery rules live in lib/prices.js (shared with prices.js).
   // The temperature add-on rides free with anything else in the box; on its own it pays R160.
   // Shellys too: free with a gateway or pack, R160 when they are the whole order.
-  const RIDES_FREE = new Set(['Shelly Temp Add-on', 'Shelly 1PM Gen4', 'Shelly 1PM Gen4 2-Pack', 'Shelly 1PM Gen4 4-Pack']);
   // Small parcels (Shellys and the add-on) ship by courier at R100 in Gauteng, R150 elsewhere (15 Dec 2026).
-  const SMALL_PARCEL = new Set(['Shelly Temp Add-on', 'Shelly 1PM Gen4', 'Shelly 1PM Gen4 2-Pack', 'Shelly 1PM Gen4 4-Pack']);
   const shipOne = (p, province) => SMALL_PARCEL.has(p)
     ? (province === 'Gauteng' ? 10000 : 15000)
     : (SHIPPING_BY_PRODUCT[p] ?? DEFAULT_SHIPPING);
