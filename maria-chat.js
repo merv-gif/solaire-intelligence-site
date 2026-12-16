@@ -203,6 +203,7 @@
     if (!state.id) {
       var ctx = context || { entry: "free" };
       ctx.page = location.pathname;
+      ctx.small_screen = window.innerWidth < 700;
       payload.context = ctx;
     }
     var ctrl = window.AbortController ? new AbortController() : null;
@@ -229,5 +230,33 @@
       body: JSON.stringify({ action: "rate", conversation_id: state.id, access_key: state.key, rating: r }) }).catch(function () {});
   }
 
-  if (state.open) toggle(true);
+  // ── Opened from the app's QR / shared link (16 Dec 2026) ──────────────────
+  // ?maria=install&d=gw&w=installer — someone is setting a device up with their
+  // phone and opened Maria here, on a second screen, to read the steps. Start
+  // straight in that walk-through. ?maria=open just opens the chat.
+  // The parameters are removed from the address so a reload doesn't restart it.
+  var CODES = { gw: "SI Gateway", water: "SI Water", shelly: "Shelly switch", sonoff: "Sonoff switch" };
+  var linked = false;
+  try {
+    var q = new URLSearchParams(location.search);
+    var how = q.get("maria"), d = CODES[q.get("d") || ""], w = q.get("w") === "installer" ? "installer" : "homeowner";
+    if (how) {
+      q.delete("maria"); q.delete("d"); q.delete("w");
+      var rest = q.toString();
+      history.replaceState(null, "", location.pathname + (rest ? "?" + rest : "") + location.hash);
+    }
+    if (how === "install" && d) {
+      linked = true;
+      state = { open: true, stage: "chat", device: d, id: null, key: null, rated: false,
+        msgs: [{ role: "maria", text: "Hi, I'm Maria. Keep me open on this screen and use your phone for the setup." }] };
+      toggle(true);
+      send("I'm installing a new " + d + ". I'm the " + w + ". I've opened you on a second screen. Please walk me through it one step at a time.",
+        { entry: "install", device: d, who: w, mode: "workflow", second_screen: true }, "Installing: " + d);
+    } else if (how === "open") {
+      linked = true;
+      toggle(true);
+    }
+  } catch (e) { /* old browser: normal behaviour */ }
+
+  if (!linked && state.open) toggle(true);
 })();
