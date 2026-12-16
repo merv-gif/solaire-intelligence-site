@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-70 -70 140 140" width="140" height="140" role="img" aria-label="Maria">
+  <title>Maria — Solaire Intelligence</title>
+  <defs><clipPath id="c"><circle r="70"/></clipPath></defs>
+  <g clip-path="url(#c)">
+    <circle r="70" fill="#d3e8f0"/>
+    <path d="M-36,-5 C-40,-46 -10,-60 2,-58 C32,-57 42,-30 38,2 C37,24 34,40 30,50 L-30,50 C-36,32 -38,14 -36,-5Z" fill="#5a3a24"/>
+    <path d="M-60,75 C-55,38 -28,30 0,30 C28,30 55,38 60,75 Z" fill="#1a6b8a"/>
+    <rect x="-9" y="10" width="18" height="22" fill="#b07a56"/>
+    <ellipse cx="0" cy="-10" rx="24" ry="29" fill="#c48a64"/>
+    <path d="M-25,-18 C-26,-46 18,-50 26,-22 C14,-36 -6,-34 -25,-18Z" fill="#5a3a24"/>
+    <circle cx="-9" cy="-9" r="2.8" fill="#2b1d16"/>
+    <circle cx="9" cy="-9" r="2.8" fill="#2b1d16"/>
+    <path d="M-8,6 Q0,13 8,6" stroke="#7a3d2c" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+    <g transform="translate(24,-36)">
+      <g stroke="#e84810" stroke-width="2.6" stroke-linecap="round">
+        <line x1="0" y1="-13" x2="0" y2="-10"/><line x1="0" y1="10" x2="0" y2="13"/>
+        <line x1="-13" y1="0" x2="-10" y2="0"/><line x1="10" y1="0" x2="13" y2="0"/>
+        <line x1="-9.2" y1="-9.2" x2="-7.1" y2="-7.1"/><line x1="7.1" y1="7.1" x2="9.2" y2="9.2"/>
+        <line x1="-9.2" y1="9.2" x2="-7.1" y2="7.1"/><line x1="7.1" y1="-7.1" x2="9.2" y2="-9.2"/>
+      </g>
+      <circle r="7" fill="#f5a623"/>
+    </g>
+  </g>
+</svg>

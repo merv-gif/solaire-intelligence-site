@@ -53,6 +53,7 @@
     ".fab .m{width:58px;height:58px;border-radius:50%;background:var(--accent,#2fb5ff);color:#04121f;font-weight:800;font-size:24px;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 28px rgba(0,0,0,.45)}" +
     ".fab .lbl{background:var(--panel,#111a2e);color:var(--text,#e6edf7);border:1px solid var(--line,#1f2d51);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600;box-shadow:0 4px 16px rgba(0,0,0,.3)}" +
     "@media (max-width:640px){.fab .lbl{display:none}}" +
+    ".fab .m,.av{overflow:hidden;border:2px solid var(--accent,#2fb5ff)}.fab .m img,.av img{width:100%;height:100%;display:block}" +
     ".panel{position:fixed;right:16px;top:50%;transform:translateY(-50%);z-index:2147483000;width:380px;max-width:calc(100vw - 24px);height:min(620px,calc(100vh - 80px));display:none;flex-direction:column;background:var(--bg,#0b1220);color:var(--text,#e6edf7);border:1px solid var(--line,#1f2d51);border-radius:18px;box-shadow:0 18px 60px rgba(0,0,0,.55);overflow:hidden}" +
     "@media (max-width:640px){.panel{right:8px;left:8px;width:auto;max-width:none;height:calc(100vh - 40px)}}" +
     ".panel.open{display:flex}" +
@@ -81,9 +82,9 @@
     ".note{font-size:11px;color:var(--muted,#8ea1c2);margin-top:6px;line-height:1.4}" +
     "@media (prefers-reduced-motion:no-preference){.panel.open{animation:pop .18s ease-out}@keyframes pop{from{opacity:0;transform:translateY(calc(-50% + 8px))}to{opacity:1;transform:translateY(-50%)}}}" +
     "</style>" +
-    '<button class="fab" aria-label="Ask Maria"><span class="lbl">Ask Maria</span><span class="m">M</span></button>' +
+    '<button class="fab" aria-label="Ask Maria"><span class="lbl">Ask Maria</span><span class="m"><img src="/maria-avatar.svg" alt=""></span></button>' +
     '<div class="panel" role="dialog" aria-label="Maria, Solaire Intelligence">' +
-    '  <div class="hd"><div class="av">M</div><div><div class="t">Maria</div><div class="s">Solaire Intelligence</div></div>' +
+    '  <div class="hd"><div class="av"><img src="/maria-avatar.svg" alt=""></div><div><div class="t">Maria</div><div class="s">Solaire Intelligence</div></div>' +
     '    <button class="x" aria-label="Close">×</button><button class="r" title="Start again">New chat</button></div>' +
     '  <div class="body" aria-live="polite"></div>' +
     '  <div class="ft"><form class="in"><textarea maxlength="2000" placeholder="Ask Maria anything…" aria-label="Message"></textarea><button type="submit">Send</button></form>' +
