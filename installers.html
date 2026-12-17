@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Installer application · Solaire Intelligence</title>
+  <meta name="description" content="Apply for SI installer pricing and training. Solar installers and electricians: tell us about your company and Merv from SI will call you." />
+  <link rel="canonical" href="https://solaire-intelligence.co.za/installers" />
+  <meta name="robots" content="noindex" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-17542095019"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'AW-17542095019');
+  gtag('config', 'AW-18387154604'); // Solaire Power Systems 679-031-6356 (SI Gateway campaign)
+</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-TZGPQ1FGH1"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag("js", new Date());
+  gtag("config", "G-TZGPQ1FGH1");
+</script>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a class="nav-brand" href="index.html">
+      <img src="/assets/si-logo.png" alt="SI" style="width:36px;height:36px;object-fit:contain;flex-shrink:0;" />
+      <span class="nav-name">Solaire <span>Intelligence</span></span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li>
+        <button class="nav-link" aria-haspopup="true">Products ▾</button>
+        <div class="nav-dropdown">
+          <a href="si-gateway.html"><span class="dd-dot" style="background:var(--gateway)"></span>SI Gateway</a>
+          <a href="si-pool.html"><span class="dd-dot" style="background:var(--pool)"></span>SI Pool</a>
+          <a href="si-water.html"><span class="dd-dot" style="background:var(--water)"></span>SI Water</a>
+          <a href="/shelly"><span class="dd-dot" style="background:var(--gateway)"></span>Works with Shelly</a>
+          <a href="/smart-pack"><span class="dd-dot" style="background:var(--gateway)"></span>SI Smart Pack</a>
+        </div>
+      </li>
+      <li><a href="ecm.html">ECM</a></li>
+      <li><a href="learn.html">Learn</a></li>
+      <li><a href="/videos">Videos</a></li>
+      <li><a href="docs.html">Documents</a></li>
+      <li><a href="index.html#trade">Installers</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+      <li><a href="https://portal.solaire-intelligence.co.za/login">⬡ Portal Login</a></li>
+    </ul>
+    <div class="nav-spacer"></div>
+    <a href="cart.html" id="navCartBtn" class="nav-cart-btn" aria-label="Cart">
+      🛒 <span class="cart-label">Cart</span> <span id="navBadge" class="nav-cart-badge"></span>
+    </a>
+    <a class="nav-cta" href="https://portal.solaire-intelligence.co.za/login">⬡ Portal Login</a>
+    <button class="nav-burger" id="navBurger" aria-label="Menu">☰</button>
+  </div>
+</nav>
+
+<section class="hero" style="padding-bottom:24px;">
+  <div class="wrap" style="max-width:720px;">
+    <div style="margin-bottom:16px;"><span class="chip">For installers &amp; electricians</span></div>
+    <h1>Installer <em style="color:var(--gateway)">application</em></h1>
+    <p class="hero-sub">
+      SI offers installer pricing, and training on installing and operating SI.
+      Fill this in and Merv from the SI team will call you during office hours to set it up.
+    </p>
+  </div>
+</section>
+
+<section style="padding-top:0;">
+  <div class="wrap" style="max-width:720px;">
+    <form id="appForm" class="installer-form" novalidate style="background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:28px;">
+      <p style="display:none;"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off" /></label></p>
+
+      <h3 class="if-h">Company</h3>
+      <div class="field"><label for="f-company">Company name *</label>
+        <input id="f-company" name="company_name" class="sans" autocomplete="organization" required maxlength="160" /></div>
+      <div class="if-row">
+        <div class="field"><label for="f-reg">Registration number *</label>
+          <input id="f-reg" name="registration_number" class="sans" placeholder="2020/123456/07 or sole prop" required maxlength="60" /></div>
+        <div class="field"><label for="f-vat">VAT number *</label>
+          <input id="f-vat" name="vat_number" class="sans" placeholder="or “not VAT registered”" required maxlength="40" /></div>
+      </div>
+      <div class="field"><label for="f-address">Business address *</label>
+        <textarea id="f-address" name="address" rows="2" autocomplete="street-address" required maxlength="400"></textarea></div>
+
+      <h3 class="if-h">Contact</h3>
+      <div class="field"><label for="f-contact">Contact person *</label>
+        <input id="f-contact" name="contact_person" class="sans" autocomplete="name" required maxlength="120" /></div>
+      <div class="if-row">
+        <div class="field"><label for="f-email">Email *</label>
+          <input id="f-email" name="email" type="email" class="sans" autocomplete="email" required maxlength="160" /></div>
+        <div class="field"><label for="f-phone">Phone *</label>
+          <input id="f-phone" name="phone" type="tel" class="sans" autocomplete="tel" required maxlength="30" /></div>
+      </div>
+      <div class="field"><label for="f-call">Best time to call (office hours)</label>
+        <input id="f-call" name="best_call_time" class="sans" placeholder="e.g. weekday mornings" maxlength="120" /></div>
+
+      <h3 class="if-h">Your installs</h3>
+      <div class="field"><label for="f-areas">Areas you install in *</label>
+        <input id="f-areas" name="areas" class="sans" placeholder="e.g. West Rand, Johannesburg North" required maxlength="300" /></div>
+      <div class="if-row">
+        <div class="field"><label for="f-month">Solar installs a month</label>
+          <select id="f-month" name="installs_per_month">
+            <option value="">Choose…</option><option>1–2</option><option>3–5</option><option>6–10</option><option>11–20</option><option>More than 20</option>
+          </select></div>
+        <div class="field"><label for="f-brands">Inverter brands you install</label>
+          <input id="f-brands" name="inverter_brands" class="sans" placeholder="e.g. Sunsynk, Deye, Victron" maxlength="200" /></div>
+      </div>
+      <div class="field"><label for="f-notes">Anything else</label>
+        <textarea id="f-notes" name="notes" rows="3" maxlength="1000"></textarea></div>
+
+      <button type="submit" id="f-submit" class="btn btn-primary" style="width:100%;justify-content:center;margin-top:6px;">Send application</button>
+      <p id="f-error" role="alert" style="font-size:14px;color:#f87171;display:none;text-align:center;margin-top:12px;"></p>
+    </form>
+
+    <div id="appDone" style="display:none;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:32px;text-align:center;">
+      <h2 style="margin-top:0;">Thanks, we've got it.</h2>
+      <p style="color:var(--muted);">Merv from the SI team will call you during office hours to set up your installer pricing and training.</p>
+      <p style="margin-bottom:0;"><a class="btn btn-ghost" href="/si-gateway">See the SI Gateway →</a></p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .installer-form .if-h { font-size:13px; letter-spacing:.08em; text-transform:uppercase; color:var(--gateway); margin:22px 0 12px; }
+  .installer-form .if-h:first-of-type { margin-top:0; }
+  .installer-form .if-row { display:grid; grid-template-columns:1fr 1fr; gap:0 14px; }
+  .installer-form textarea, .installer-form select {
+    width:100%; padding:11px 14px; font-size:15px; background:var(--panel-2); color:var(--text);
+    border:1px solid var(--line); border-radius:var(--radius-sm); font-family:var(--sans); outline:none; resize:vertical;
+  }
+  .installer-form textarea:focus, .installer-form select:focus { border-color:var(--accent); }
+  .installer-form .field input:invalid.touched, .installer-form textarea:invalid.touched { border-color:#f87171; }
+  @media (max-width:600px) { .installer-form .if-row { grid-template-columns:1fr; } .installer-form { padding:20px !important; } }
+</style>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a class="nav-brand" href="index.html" style="margin-bottom:12px;display:inline-flex;">
+        <img src="/assets/si-logo.png" alt="SI" style="width:36px;height:36px;object-fit:contain;flex-shrink:0;" />
+        <span class="nav-name" style="margin-left:10px;">Solaire <span>Intelligence</span></span>
+      </a>
+      <p>Local-first infrastructure intelligence for South African homes. Energy, water and pool systems — monitored, controlled and automated.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Products</h4>
+      <ul>
+        <li><a href="si-gateway.html">SI Gateway</a></li>
+        <li><a href="si-pool.html">SI Pool</a></li>
+        <li><a href="si-water.html">SI Water</a></li>
+        <li><a href="/shelly">Works with Shelly</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Resources</h4>
+      <ul>
+        <li><a href="ecm.html">ECM</a></li>
+        <li><a href="learn.html">Learning Centre</a></li>
+        <li><a href="/sunsynk-wifi-dongle-alternative">Sunsynk dongle alternative</a></li>
+        <li><a href="/smart-pack">SI Smart Pack</a></li>
+        <li><a href="/sunsynk-deye-home-assistant">Home Assistant guide</a></li>
+        <li><a href="/videos">Videos</a></li>
+        <li><a href="docs.html">Documents</a></li>
+        <li><a href="https://portal.solaire-intelligence.co.za/login">Portal Login</a></li>
+        <li><a href="mailto:sales@solairesa.co.za">Support</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="index.html#trade">Installers</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+        <li><a href="mailto:sales@solairesa.co.za">sales@solairesa.co.za</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Solaire Intelligence · Made in South Africa</span>
+    <span><a href="/privacy" style="color:var(--muted);text-decoration:none;">Privacy Policy</a> · solaire-intelligence.co.za</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var ENDPOINT = "https://zgwwgtkfqmsqklqnujms.supabase.co/functions/v1/installer-apply";
+  var form = document.getElementById("appForm"), btn = document.getElementById("f-submit"), err = document.getElementById("f-error");
+  var ref = new URLSearchParams(location.search).get("ref") || "";
+  form.querySelectorAll("input,textarea").forEach(function (el) { el.addEventListener("blur", function () { el.classList.add("touched"); }); });
+  form.addEventListener("submit", async function (e) {
+    e.preventDefault();
+    err.style.display = "none";
+    var bad = Array.prototype.find.call(form.querySelectorAll("[required]"), function (el) { return !el.value.trim() || !el.checkValidity(); });
+    if (bad) {
+      form.querySelectorAll("[required]").forEach(function (el) { el.classList.add("touched"); });
+      var lbl = form.querySelector('label[for="' + bad.id + '"]');
+      err.textContent = "Please check: " + (lbl ? lbl.textContent.replace(" *", "") : "the highlighted fields") + ".";
+      err.style.display = "block"; bad.focus(); return;
+    }
+    var data = { ref: ref };
+    new FormData(form).forEach(function (v, k) { data[k] = String(v).trim(); });
+    btn.disabled = true; btn.textContent = "Sending…";
+    try {
+      var res = await fetch(ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
+      var out = await res.json().catch(function () { return {}; });
+      if (!res.ok || !out.ok) throw new Error(out.error || "Something went wrong.");
+      form.style.display = "none"; document.getElementById("appDone").style.display = "block";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      if (window.gtag) gtag("event", "installer_application");
+    } catch (x) {
+      err.textContent = (x && x.message) || "Something went wrong. Please WhatsApp us on 066 417 9672.";
+      err.style.display = "block";
+      btn.disabled = false; btn.textContent = "Send application";
+    }
+  });
+})();
+</script>
+<script src="/maria-chat.js" defer></script>
+</body>
+</html>
