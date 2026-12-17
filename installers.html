@@ -76,6 +76,19 @@
   </div>
 </section>
 
+<section style="padding-top:0;padding-bottom:32px;">
+  <div class="wrap" style="max-width:720px;">
+    <h2 style="font-size:22px;margin:0 0 16px;">What you get as an SI installer</h2>
+    <div class="perks">
+      <div class="perk"><strong>Your fleet in one app</strong><span>Every plant you install sits under your company in the SI app. See them all in one place and get alerts when something goes wrong on a client's site.</span></div>
+      <div class="perk"><strong>Installer pricing</strong><span>Preferential pricing on SI products.</span></div>
+      <div class="perk"><strong>Listed on our website</strong><span>We list you as an SI installer, and as SI grows, installation enquiries in your area are passed to you.</span></div>
+      <div class="perk"><strong>More value for your clients</strong><span>Offer top-tier, AI-assisted solar optimisation with every install, plus a growing range of SI products to add on.</span></div>
+      <div class="perk"><strong>Training</strong><span>We show you how to install and operate SI.</span></div>
+    </div>
+  </div>
+</section>
+
 <section style="padding-top:0;">
   <div class="wrap" style="max-width:720px;">
     <form id="appForm" class="installer-form" novalidate style="background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:28px;">
@@ -132,6 +145,11 @@
 </section>
 
 <style>
+  .perks { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .perk { background:var(--panel); border:1px solid var(--line); border-radius:var(--radius-sm); padding:16px; }
+  .perk strong { display:block; margin-bottom:4px; }
+  .perk span { color:var(--muted); font-size:14px; line-height:1.5; }
+  @media (max-width:600px) { .perks { grid-template-columns:1fr; } }
   .installer-form .if-h { font-size:13px; letter-spacing:.08em; text-transform:uppercase; color:var(--gateway); margin:22px 0 12px; }
   .installer-form .if-h:first-of-type { margin-top:0; }
   .installer-form .if-row { display:grid; grid-template-columns:1fr 1fr; gap:0 14px; }
