@@ -2,7 +2,7 @@
 // (key "stock:<Product>", value {"stock","threshold","lead_time"} stored as plain JSON).
 // Env: UPSTASH_REDIS_REST_URL, UPSTASH_REDIS_REST_TOKEN
 
-const TRACKED = ["SI Gateway", "SI Water", "SI Pool"];
+const TRACKED = ["SI Gateway", "SI Water", "SI Pool", "RJ45 Splitter", "CAN/RS485 Splitter"];
 
 function cfg() {
   const url = process.env.UPSTASH_REDIS_REST_URL;
