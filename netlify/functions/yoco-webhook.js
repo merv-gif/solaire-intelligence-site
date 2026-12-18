@@ -13,7 +13,7 @@
 //   the webhook-signature header is a space-separated list of "v1,<sig>"
 
 import crypto from "node:crypto";
-import { markPaid } from "./lib/db.js";
+import { markPaid, recordPaidOrder } from "./lib/db.js";
 import { paymentReceivedEmail } from "./lib/order-email.js";
 import { unitsInOrder, decrementStock } from "./lib/stock-kv.js";
 
@@ -114,7 +114,20 @@ export async function handler(event) {
   // Close the order record out first, so a mail failure can't lose the fact of payment.
   // "already" means Yoco is retrying an event we handled: acknowledge and do nothing twice.
   const checkoutId = m.checkoutId || p.checkoutId || null;
-  const state = await markPaid({ checkoutId, email: m.email, paymentId: p.id });
+  let state = await markPaid({ checkoutId, email: m.email, paymentId: p.id, live: p.mode !== "test" });
+  // No checkout row (it failed to save when they started paying): file it from the payment itself,
+  // so SI POS still raises the invoice. Never for a Yoco test payment.
+  if (state === "missing" && p.mode !== "test") {
+    let lines = null;
+    try { lines = m.lines ? JSON.parse(m.lines) : null; } catch { lines = null; }
+    state = await recordPaidOrder({
+      checkout_id: checkoutId, payment_id: p.id, items: cart, amount_cents: p.amount ?? 0,
+      customer_name: m.name || null, email: m.email || null, phone: m.phone || null,
+      address: m.address || null, city: m.city || null, province: m.province || null, postal_code: m.postal_code || null,
+      lines: Array.isArray(lines) ? lines : null,
+      shipping_cents: Number.isFinite(Number(m.shipping)) ? Number(m.shipping) : null,
+    });
+  }
   if (state === "already") {
     console.log("Payment %s already processed — Yoco retry ignored", p.id);
     return { statusCode: 200, body: "already processed" };

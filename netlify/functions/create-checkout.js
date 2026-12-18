@@ -53,6 +53,8 @@ export async function handler(event) {
     }
     const SHIPPING = shippingFor(items.map((i) => i.product), province);
     const amount = items.reduce((s, i) => s + PRICES[i.product] * i.qty, 0) + SHIPPING;
+    // The cart as SI POS needs it to raise the invoice (18 Dec 2026): one line per product, price incl VAT.
+    const lines = items.map((i) => ({ product: i.product, variant: i.variant || '', qty: i.qty, unitCents: PRICES[i.product] }));
     const itemSummary = items.map(i => {
       const variantStr = i.variant ? ` (${i.variant})` : '';
       return `${i.product}${variantStr} ×${i.qty}`;
@@ -91,7 +93,9 @@ export async function handler(event) {
           currency: 'ZAR',
           successUrl: `${origin}/thank-you?v=${amount}`,
           cancelUrl:  `${origin}/cart`,
-          metadata: { items: itemSummary, name, email, phone, address, city, province, postal_code },
+          // lines/shipping ride along so the webhook can still file the order if the checkout row below never saved.
+          metadata: { items: itemSummary, name, email, phone, address, city, province, postal_code,
+                      lines: JSON.stringify(lines), shipping: String(SHIPPING) },
         }),
       });
 
@@ -105,7 +109,7 @@ export async function handler(event) {
       if (!IS_LOCAL) await recordCheckout({
         checkout_id: data.id, items: itemSummary, amount_cents: amount,
         customer_name: name, email, phone, address, city, province, postal_code,
-        resume_url: resumeUrlFor(itemSummary),
+        resume_url: resumeUrlFor(itemSummary), lines, shipping_cents: SHIPPING,
       });
 
       return {
@@ -125,7 +129,9 @@ export async function handler(event) {
   if (!productPrice) {
     return { statusCode: 400, body: JSON.stringify({ error: 'Unknown product' }) };
   }
-  const amount = productPrice + shipOne(product, province);
+  const shipping = shipOne(product, province);
+  const amount = productPrice + shipping;
+  const lines = [{ product, variant: variant || '', qty: 1, unitCents: productPrice }];
 
   const origin = 'https://solaire-intelligence.co.za';
   const formName =
@@ -167,7 +173,8 @@ export async function handler(event) {
           'SI Water':   `${origin}/si-water#buy`,
           'SI Pool':    `${origin}/si-pool#buy`,
         }[product] || `${origin}/`,
-        metadata: { product, variant: variant || '', name, email, phone, address, city, province, postal_code },
+        metadata: { product, variant: variant || '', name, email, phone, address, city, province, postal_code,
+                    lines: JSON.stringify(lines), shipping: String(shipping) },
       }),
     });
 
@@ -181,7 +188,7 @@ export async function handler(event) {
     if (!IS_LOCAL) await recordCheckout({
       checkout_id: data.id, items: itemSummary, amount_cents: amount,
       customer_name: name, email, phone, address, city, province, postal_code,
-      resume_url: resumeUrlFor(product),
+      resume_url: resumeUrlFor(product), lines, shipping_cents: shipping,
     });
 
     return {

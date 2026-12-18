@@ -1,0 +1,60 @@
+// SI POS collects paid website orders here (18 Dec 2026).
+//
+// SI POS sits behind a router, so it always calls out — once a minute — and nothing calls in.
+// One shared key, sent as x-pos-key. POST { action, ... }:
+//   ping                         → { ok: true }
+//   pull                         → { orders: [...] }  paid, not yet invoiced, oldest first
+//   ack  { id, invoice }         → { ok: true }       SI POS has raised the invoice (safe to repeat)
+//
+// Env: POS_ORDERS_KEY (at least 32 characters), SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY
+
+import crypto from "node:crypto";
+import { ordersForPos, markCollected } from "./lib/db.js";
+
+const json = (statusCode, body) => ({ statusCode, headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+
+function keyMatches(given, expected) {
+  const a = crypto.createHash("sha256").update(String(given || "")).digest();
+  const b = crypto.createHash("sha256").update(String(expected)).digest();
+  return crypto.timingSafeEqual(a, b);
+}
+
+export async function handler(event) {
+  if (event.httpMethod !== "POST") return json(405, { error: "METHOD", message: "POST only." });
+
+  const expected = process.env.POS_ORDERS_KEY;
+  if (!expected || expected.length < 32) {
+    console.error("POS_ORDERS_KEY not set (or too short)");
+    return json(503, { error: "NOT_SET_UP", message: "The website's POS key isn't set up yet." });
+  }
+  if (!keyMatches(event.headers["x-pos-key"], expected)) {
+    return json(401, { error: "BAD_KEY", message: "The website didn't accept the key. Paste it again in Back office → Website orders." });
+  }
+
+  let body;
+  try {
+    body = JSON.parse(event.body || "{}");
+  } catch {
+    return json(400, { error: "INVALID", message: "Not JSON." });
+  }
+
+  try {
+    if (body.action === "ping") return json(200, { ok: true });
+
+    if (body.action === "pull") {
+      const limit = Math.min(Math.max(Number(body.limit) || 20, 1), 50);
+      return json(200, { orders: await ordersForPos(limit) });
+    }
+
+    if (body.action === "ack") {
+      if (typeof body.id !== "string" || !/^[0-9a-f-]{36}$/i.test(body.id)) return json(400, { error: "INVALID", message: "Which order?" });
+      await markCollected(body.id, body.invoice);
+      return json(200, { ok: true });
+    }
+
+    return json(400, { error: "INVALID", message: `Unknown action: ${body.action}` });
+  } catch (err) {
+    console.error("pos-orders %s failed:", body.action, err.message);
+    return json(502, { error: "DB", message: "The website couldn't reach its order list. It will be tried again." });
+  }
+}

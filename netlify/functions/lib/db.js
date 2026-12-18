@@ -53,8 +53,10 @@ export async function recordCheckout(row) {
  * paid before (a Yoco retry), "missing" if no row matches, "error" if the DB failed.
  * Matches on the Yoco checkout id, else the most recent unpaid checkout for the email.
  */
-export async function markPaid({ checkoutId, email, paymentId }) {
-  const body = { status: "paid", payment_id: paymentId || null, paid_at: new Date().toISOString() };
+export async function markPaid({ checkoutId, email, paymentId, live = true }) {
+  // pos_status "waiting": SI POS collects it, raises the paid invoice and emails it (18 Dec 2026).
+  // A Yoco test payment never goes into the books.
+  const body = { status: "paid", payment_id: paymentId || null, paid_at: new Date().toISOString(), pos_status: live ? "waiting" : null };
   try {
     let filter;
     if (checkoutId) {
@@ -76,6 +78,46 @@ export async function markPaid({ checkoutId, email, paymentId }) {
     console.error("markPaid failed:", err.message);
     return "error";
   }
+}
+
+/**
+ * A payment Yoco confirmed for a checkout we have no row for (the row failed to save when the
+ * customer started paying). Filed from the payment's own metadata so SI POS still invoices it.
+ * Returns "paid", or "error" when the DB refused it.
+ */
+export async function recordPaidOrder(row) {
+  try {
+    await rest(TABLE, {
+      method: "POST",
+      body: { ...row, status: "paid", paid_at: new Date().toISOString(), pos_status: "waiting" },
+      prefer: "return=minimal",
+    });
+    return "paid";
+  } catch (err) {
+    console.error("recordPaidOrder failed:", err.message);
+    return "error";
+  }
+}
+
+/** Paid orders SI POS hasn't collected yet, oldest first. */
+export async function ordersForPos(limit = 20) {
+  const q = [
+    "status=eq.paid",
+    "pos_status=eq.waiting",
+    "order=paid_at.asc",
+    `limit=${limit}`,
+    "select=id,checkout_id,payment_id,items,lines,shipping_cents,amount_cents,currency,customer_name,email,phone,address,city,province,postal_code,paid_at",
+  ].join("&");
+  return (await rest(`${TABLE}?${q}`)) || [];
+}
+
+/** SI POS has invoiced it. Safe to repeat: a second call changes nothing. */
+export async function markCollected(id, invoice) {
+  return rest(`${TABLE}?id=eq.${encodeURIComponent(id)}&pos_status=eq.waiting`, {
+    method: "PATCH",
+    body: { pos_status: "collected", pos_invoice: String(invoice || "").slice(0, 40), pos_collected_at: new Date().toISOString() },
+    prefer: "return=minimal",
+  });
 }
 
 /**
