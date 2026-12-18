@@ -1,6 +1,8 @@
 // Trade desk sign-in (18 Dec 2026). Installers sign in with their SI app (SI Portal) login.
-// Only an active installer (profiles.role 'installer' or 'admin', status 'active') gets trade
-// prices; that approval is made in the SI app after Merv's call. No codes to hand out.
+// Trade prices go to an active profile that is EITHER profiles.role 'installer'/'admin' OR an
+// active member of an active installer organisation (installer_org_members) — the org model
+// from the access architecture; a member can carry profiles.role 'client' (e.g. merv@riddsaqua).
+// That approval is made in the SI app after Merv's call. No codes to hand out.
 //
 // Env: SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY (the same project the SI app uses)
 
@@ -36,12 +38,23 @@ export async function installerFromToken(token) {
   );
   const rows = p.ok ? await p.json().catch(() => []) : [];
   const prof = rows[0];
-  if (!prof || prof.status !== "active" || !["installer", "admin"].includes(prof.role)) return { notInstaller: true, email: user.email };
+  if (!prof || prof.status !== "active") return { notInstaller: true, email: user.email };
+  // Active installer organisation(s) this person belongs to.
+  const m = await fetch(
+    `${c.url}/rest/v1/installer_org_members?profile_id=eq.${encodeURIComponent(user.id)}&status=eq.active&select=installer_orgs(name,status)`,
+    { headers: { apikey: c.key, Authorization: `Bearer ${c.key}` } },
+  );
+  const orgs = (m.ok ? await m.json().catch(() => []) : [])
+    .map((r) => r.installer_orgs).filter((o) => o && o.status === "active");
+  const isInstaller = ["installer", "admin"].includes(prof.role) || orgs.length > 0;
+  if (!isInstaller) return { notInstaller: true, email: user.email };
+  // An org named after an email address (e.g. "sales@solairesa.co.za") isn't a company name.
+  const orgName = (orgs.find((o) => o.name && !o.name.includes("@")) || {}).name || "";
   return {
     userId: user.id,
     email: (prof.email || user.email || "").toLowerCase(),
     name: prof.full_name || "",
-    company: prof.company_name || "",
+    company: prof.company_name || orgName,
     phone: prof.phone || "",
   };
 }
