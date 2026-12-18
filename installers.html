@@ -171,6 +171,16 @@
       <div class="field"><label for="f-notes">Anything else</label>
         <textarea id="f-notes" name="notes" rows="3" maxlength="1000"></textarea></div>
 
+      <h3 class="if-h">Your choices</h3>
+      <label class="if-check" style="display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.5;margin:0 0 12px;cursor:pointer;">
+        <input type="checkbox" name="marketing_consent" style="width:18px;height:18px;flex:none;margin-top:2px;accent-color:var(--accent);" />
+        <span>Send me SI product news, promotions and installer updates by email and WhatsApp. I can opt out at any time.</span>
+      </label>
+      <label class="if-check" style="display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.5;margin:0 0 18px;cursor:pointer;">
+        <input type="checkbox" name="listing_consent" style="width:18px;height:18px;flex:none;margin-top:2px;accent-color:var(--accent);" />
+        <span>List my company on the SI installer map, so homeowners near me can find me. It shows the company name, the areas I install in and my phone number.</span>
+      </label>
+
       <button type="submit" id="f-submit" class="btn btn-primary" style="width:100%;justify-content:center;margin-top:6px;">Send application</button>
       <p id="f-error" role="alert" style="font-size:14px;color:#f87171;display:none;text-align:center;margin-top:12px;"></p>
     </form>
