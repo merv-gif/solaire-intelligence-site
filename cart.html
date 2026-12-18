@@ -452,6 +452,20 @@
     // No redraw here: the first renderCart() at the bottom runs after this, with the province filled in.
   })();
 
+  // Signed-in installer: fill whatever is still empty from their SI account / installer application.
+  // Remembered details win (they're what was last typed here); nothing typed is ever overwritten.
+  (function fillFromTrade() {
+    const t = window.SITrade && SITrade.current();
+    if (!t || !t.installer) return;
+    const form = document.getElementById('orderForm');
+    const i = t.installer;
+    const from = { name: i.name, email: i.email, phone: i.phone, address: i.address };
+    Object.keys(from).forEach((k) => {
+      const el = form.elements[k];
+      if (el && !el.value && from[k]) el.value = from[k];
+    });
+  })();
+
   document.getElementById('orderForm').addEventListener('submit', async function(e) {
     e.preventDefault();
     try {

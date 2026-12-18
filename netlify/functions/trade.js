@@ -22,7 +22,7 @@ async function sessionAnswer(data) {
   if (who.notInstaller) return json(403, { error: "NOT_INSTALLER", message: NOT_INSTALLER });
   return json(200, {
     session: { access_token: data.access_token, refresh_token: data.refresh_token, expires_at: data.expires_at || Math.floor(Date.now() / 1000) + (data.expires_in || 3600) },
-    installer: { name: who.name, company: who.company, email: who.email },
+    installer: { name: who.name, company: who.company, email: who.email, phone: who.phone, address: who.address, vat: who.vat },
     prices: tradeList(),
   });
 }
@@ -50,7 +50,7 @@ export async function handler(event) {
       const who = await installerFromToken(token);
       if (!who) return json(401, { error: "SIGN_IN", message: "Your trade sign-in has expired. Sign in again." });
       if (who.notInstaller) return json(403, { error: "NOT_INSTALLER", message: NOT_INSTALLER });
-      return json(200, { installer: { name: who.name, company: who.company, email: who.email }, prices: tradeList() });
+      return json(200, { installer: { name: who.name, company: who.company, email: who.email, phone: who.phone, address: who.address, vat: who.vat }, prices: tradeList() });
     }
     return json(400, { error: "INVALID" });
   } catch (err) {

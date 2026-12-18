@@ -50,12 +50,25 @@ export async function installerFromToken(token) {
   if (!isInstaller) return { notInstaller: true, email: user.email };
   // An org named after an email address (e.g. "sales@solairesa.co.za") isn't a company name.
   const orgName = (orgs.find((o) => o.name && !o.name.includes("@")) || {}).name || "";
+  const email = (prof.email || user.email || "").toLowerCase();
+  // Their installer application (/installers form), if any: the only place an address and VAT number live.
+  let app = {};
+  try {
+    const a = await fetch(
+      `${c.url}/rest/v1/installer_applications?email=ilike.${encodeURIComponent(email)}&select=company_name,contact_person,phone,address,vat_number&order=created_at.desc&limit=1`,
+      { headers: { apikey: c.key, Authorization: `Bearer ${c.key}` } },
+    );
+    app = (a.ok ? (await a.json().catch(() => []))[0] : null) || {};
+  } catch { app = {}; }
+  const clean = (v) => String(v || "").trim();
   return {
     userId: user.id,
-    email: (prof.email || user.email || "").toLowerCase(),
-    name: prof.full_name || "",
-    company: prof.company_name || orgName,
-    phone: prof.phone || "",
+    email,
+    name: clean(prof.full_name || app.contact_person),
+    company: clean(prof.company_name || app.company_name || orgName),
+    phone: clean(prof.phone || app.phone),
+    address: clean(app.address),
+    vat: clean(app.vat_number),
   };
 }
 
