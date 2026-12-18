@@ -162,30 +162,30 @@
         <form id="orderForm">
           <div class="form-field">
             <label>Full name *</label>
-            <input name="name" required />
+            <input name="name" autocomplete="name" required />
           </div>
           <div class="form-row">
             <div class="form-field">
               <label>Email *</label>
-              <input name="email" type="email" required />
+              <input name="email" autocomplete="email" type="email" required />
             </div>
             <div class="form-field">
               <label>Phone *</label>
-              <input name="phone" type="tel" required />
+              <input name="phone" autocomplete="tel" type="tel" required />
             </div>
           </div>
           <div class="form-field">
             <label>Street address *</label>
-            <input name="address" required />
+            <input name="address" autocomplete="street-address" required />
           </div>
           <div class="form-row">
             <div class="form-field">
               <label>City *</label>
-              <input name="city" required />
+              <input name="city" autocomplete="address-level2" required />
             </div>
             <div class="form-field">
               <label>Province *</label>
-              <select name="province" required>
+              <select name="province" autocomplete="address-level1" required>
                 <option value="" disabled selected>Select…</option>
                 <option>Western Cape</option><option>Gauteng</option><option>KwaZulu-Natal</option>
                 <option>Eastern Cape</option><option>Limpopo</option><option>Mpumalanga</option>
@@ -195,8 +195,13 @@
           </div>
           <div class="form-field">
             <label>Postal code *</label>
-            <input name="postal_code" required maxlength="4" />
+            <input name="postal_code" autocomplete="postal-code" required maxlength="4" />
           </div>
+          <label style="display:flex;align-items:center;gap:10px;font-size:13px;color:var(--text);margin:4px 0 6px;cursor:pointer;">
+            <input type="checkbox" id="rememberMe" style="width:18px;height:18px;accent-color:var(--accent);flex:none;" />
+            Remember my details for next time
+          </label>
+          <p id="rememberNote" style="font-size:11px;color:var(--muted);margin:0 0 8px 28px;">Kept on this device only. Untick it to forget them.</p>
           <button type="submit" class="checkout-btn" id="payBtn" style="margin-top:8px;">
             Continue to payment →
           </button>
@@ -401,8 +406,31 @@
     form.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
+  // "Remember my details" (18 Dec 2026): the delivery details are kept in this browser only,
+  // never on our server, and filled in next time. Unticking it and paying forgets them.
+  const REMEMBER_KEY = 'si-customer';
+  const REMEMBER_FIELDS = ['name', 'email', 'phone', 'address', 'city', 'province', 'postal_code'];
+  (function fillRemembered() {
+    let saved = null;
+    try { saved = JSON.parse(localStorage.getItem(REMEMBER_KEY) || 'null'); } catch { saved = null; }
+    if (!saved) return;
+    const form = document.getElementById('orderForm');
+    REMEMBER_FIELDS.forEach((k) => { if (saved[k] && form.elements[k]) form.elements[k].value = saved[k]; });
+    document.getElementById('rememberMe').checked = true;
+    // No redraw here: the first renderCart() at the bottom runs after this, with the province filled in.
+  })();
+
   document.getElementById('orderForm').addEventListener('submit', async function(e) {
     e.preventDefault();
+    try {
+      if (document.getElementById('rememberMe').checked) {
+        const keep = {};
+        REMEMBER_FIELDS.forEach((k) => { keep[k] = (this.elements[k].value || '').trim(); });
+        localStorage.setItem(REMEMBER_KEY, JSON.stringify(keep));
+      } else {
+        localStorage.removeItem(REMEMBER_KEY);
+      }
+    } catch { /* private browsing: nothing kept, checkout carries on */ }
     const btn = document.getElementById('payBtn');
     btn.textContent = 'Processing…';
     btn.disabled = true;
