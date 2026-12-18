@@ -203,6 +203,11 @@
             Remember my details for next time
           </label>
           <p id="rememberNote" style="font-size:11px;color:var(--muted);margin:0 0 8px 28px;">Kept on this device only. Untick it to forget them.</p>
+          <label style="display:flex;align-items:center;gap:10px;font-size:13px;color:var(--text);margin:4px 0 6px;cursor:pointer;">
+            <input type="checkbox" id="newsOptIn" style="width:18px;height:18px;accent-color:var(--accent);flex:none;" />
+            Send me SI product news and offers
+          </label>
+          <p style="font-size:11px;color:var(--muted);margin:0 0 8px 28px;">By email or WhatsApp, now and then. You can opt out at any time.</p>
           <button type="submit" class="checkout-btn" id="payBtn" style="margin-top:8px;">
             Continue to payment →
           </button>
@@ -498,6 +503,7 @@
       city:        fd.get('city'),
       province:    fd.get('province'),
       postal_code: fd.get('postal_code'),
+      marketing_consent: document.getElementById('newsOptIn').checked,
     };
     if (window.SITrade && SITrade.current()) {
       const t = await SITrade.fresh();

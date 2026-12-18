@@ -38,6 +38,10 @@ export async function handler(event) {
   };
 
   const { name, email, phone, address, city, province, postal_code } = body;
+  // Retail opt-in (18 Dec 2026): only a real tick counts; the time is kept as the record.
+  const consent = body.marketing_consent === true
+    ? { marketing_consent: true, marketing_consent_at: new Date().toISOString() }
+    : { marketing_consent: false };
 
   // ─── Cart path: items array ──────────────────────────────────────────────
   if (body.items && Array.isArray(body.items)) {
@@ -123,7 +127,7 @@ export async function handler(event) {
       if (!IS_LOCAL) await recordCheckout({
         checkout_id: data.id, items: orderLabel, amount_cents: amount,
         customer_name: name, email, phone, address, city, province, postal_code,
-        resume_url: resumeUrlFor(itemSummary), lines, shipping_cents: SHIPPING,
+        resume_url: resumeUrlFor(itemSummary), lines, shipping_cents: SHIPPING, ...consent,
       });
 
       return {
@@ -202,7 +206,7 @@ export async function handler(event) {
     if (!IS_LOCAL) await recordCheckout({
       checkout_id: data.id, items: itemSummary, amount_cents: amount,
       customer_name: name, email, phone, address, city, province, postal_code,
-      resume_url: resumeUrlFor(product), lines, shipping_cents: shipping,
+      resume_url: resumeUrlFor(product), lines, shipping_cents: shipping, ...consent,
     });
 
     return {
