@@ -21,6 +21,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="/assets/scenes/scenes.css" />
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=AW-17542095019"></script>
 <script>
@@ -56,23 +57,29 @@
       <span class="nav-name">Solaire <span>Intelligence</span></span>
     </a>
     <ul class="nav-links" id="navLinks">
+      <li><a href="/shop" class="nav-shop">Shop</a></li>
       <li>
         <button class="nav-link" aria-haspopup="true">Products ▾</button>
         <div class="nav-dropdown">
           <a href="si-gateway.html"><span class="dd-dot" style="background:var(--gateway)"></span>SI Gateway</a>
-          <a href="si-pool.html"><span class="dd-dot" style="background:var(--pool)"></span>SI Pool</a>
-          <a href="si-water.html"><span class="dd-dot" style="background:var(--water)"></span>SI Water</a>
-          <a href="/shelly"><span class="dd-dot" style="background:var(--gateway)"></span>Works with Shelly</a>
           <a href="/smart-pack"><span class="dd-dot" style="background:var(--gateway)"></span>SI Smart Pack</a>
+          <a href="si-water.html"><span class="dd-dot" style="background:var(--water)"></span>SI Water</a>
+          <a href="si-pool.html"><span class="dd-dot" style="background:var(--pool)"></span>SI Pool</a>
+          <a href="/shelly"><span class="dd-dot" style="background:var(--gateway)"></span>Works with Shelly</a>
         </div>
       </li>
-      <li><a href="ecm.html">ECM</a></li>
-      <li><a href="learn.html">Learn</a></li>
-      <li><a href="/videos">Videos</a></li>
-      <li><a href="docs.html">Documents</a></li>
+      <li>
+        <button class="nav-link" aria-haspopup="true">Learn ▾</button>
+        <div class="nav-dropdown">
+          <a href="ecm.html">How ECM works</a>
+          <a href="learn.html">Guides</a>
+          <a href="/videos">Videos</a>
+          <a href="docs.html">Documents and manuals</a>
+        </div>
+      </li>
       <li><a href="/installers">Installers</a></li>
-      <li><a href="index.html#contact">Contact</a></li>
-      <li><a href="https://portal.solaire-intelligence.co.za/login">⬡ Portal Login</a></li>
+      <li><a href="/#contact">Contact</a></li>
+      <li class="nav-mobile-only"><a href="https://portal.solaire-intelligence.co.za/login">⬡ Portal login</a></li>
     </ul>
     <div class="nav-spacer"></div>
     <a href="cart.html" id="navCartBtn" class="nav-cart-btn" aria-label="Cart">
@@ -94,11 +101,23 @@
       no rewiring. Add them from the SI app in about a minute each.
     </p>
     <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:26px;">
-      <a class="btn btn-primary" style="background:linear-gradient(135deg,var(--gateway),#ffcc44);color:#0b1220;border:none;" href="/si-gateway#buy">Get the SI Gateway — R1,850 →</a>
+      <a class="btn btn-primary" style="background:linear-gradient(135deg,var(--gateway),#ffcc44);color:#0b1220;border:none;" href="/shop#si-gateway">Get the SI Gateway — R1,850 →</a>
       <a class="btn btn-ghost" href="/smart-pack" style="border-color:var(--gateway);">Gateway + Shellys pack — from R2,399 →</a>
       <a class="btn btn-ghost" href="/smart-pack#shellys">Shellys on their own — from R599 →</a>
       <a class="btn btn-ghost" href="https://wa.me/27664179672?text=Hi%2C%20I%20have%20Shelly%20switches%20and%20want%20to%20run%20them%20on%20solar">WhatsApp us →</a>
     </div>
+  </div>
+</section>
+
+<!-- ── Live in the SI app (the app's own scene, demo figures) ──────────────── -->
+<section class="scene-section">
+  <div class="wrap">
+    <div class="scene-intro">
+      <p class="section-label">Works with Shelly</p>
+      <h2>A Shelly on the geyser, switched by your sun</h2>
+      <p>SI switches the geyser on when there is solar to spare and shows you its power live in the app.</p>
+    </div>
+    <div class="app-card scene-card"><div class="app-card-head"><span class="app-live"></span>Shelly 1PM · Geyser<span class="demo">Demo figures</span></div><div class="si-scene"><div class="relative w-full select-none"><div class="relative" style="aspect-ratio:440 / 170"><svg viewBox="0 0 440 170" class="absolute inset-0 w-full h-full" role="img" aria-label="Relay diagram: Geyser heating"><path d="M 46 56 L 46 112 Q 46 122 56 122 L 222 122" fill="none" stroke="var(--si-ring-track)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><g><path d="M 46 56 L 46 112 Q 46 122 56 122 L 222 122" fill="none" stroke="var(--si-ring-track)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><g><path d="M 46 56 L 46 112 Q 46 122 56 122 L 222 122" fill="none" stroke="#fb923c" stroke-opacity="0.4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><circle r="2.4" fill="#fb923c" style="filter:drop-shadow(0 0 3px #fb923c)"><animateMotion dur="2.4s" begin="-2.40s" repeatCount="indefinite" path="M 46 56 L 46 112 Q 46 122 56 122 L 222 122"></animateMotion></circle><circle r="2.4" fill="#fb923c" style="filter:drop-shadow(0 0 3px #fb923c)"><animateMotion dur="2.4s" begin="-1.80s" repeatCount="indefinite" path="M 46 56 L 46 112 Q 46 122 56 122 L 222 122"></animateMotion></circle><circle r="2.4" fill="#fb923c" style="filter:drop-shadow(0 0 3px #fb923c)"><animateMotion dur="2.4s" begin="-1.20s" repeatCount="indefinite" path="M 46 56 L 46 112 Q 46 122 56 122 L 222 122"></animateMotion></circle><circle r="2.4" fill="#fb923c" style="filter:drop-shadow(0 0 3px #fb923c)"><animateMotion dur="2.4s" begin="-0.60s" repeatCount="indefinite" path="M 46 56 L 46 112 Q 46 122 56 122 L 222 122"></animateMotion></circle></g></g><g><rect x="18" y="8" width="56" height="48" rx="8" style="fill:var(--si-surface-muted)" stroke="currentColor" stroke-width="1.5" class="text-zinc-400"></rect><text x="46" y="30" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" font-weight="800" fill="#f59e0b" letter-spacing="0.08em">SI</text><circle cx="46" cy="44" r="3" fill="#10b981" style="filter:drop-shadow(0 0 4px #10b981);transition:fill 0.5s ease"></circle></g><g transform="translate(196 64)"><g><line x1="58" y1="84" x2="204" y2="84" stroke="currentColor" stroke-width="2" class="text-zinc-700" stroke-linecap="round"></line><g stroke="currentColor" stroke-width="1.5" class="text-zinc-600" stroke-linecap="round"><line x1="86" y1="72" x2="82" y2="84"></line><line x1="176" y1="72" x2="180" y2="84"></line></g><path d="M 150 22 L 150 6" stroke="#60a5fa" stroke-opacity="0.6" stroke-width="3" stroke-linecap="round"></path><path d="M 172 22 L 172 6" stroke="#fb923c" stroke-opacity="0.9" stroke-width="3" stroke-linecap="round" style="transition:stroke 0.6s ease"></path><rect x="44" y="22" width="168" height="50" rx="25" style="fill:color-mix(in srgb, #fb923c 16%, var(--si-surface-muted));transition:fill 0.6s ease" stroke="currentColor" stroke-width="1.5" class="text-zinc-400"></rect><g stroke="currentColor" stroke-width="1" class="text-zinc-600"><line x1="64" y1="26" x2="64" y2="68"></line><line x1="192" y1="26" x2="192" y2="68"></line></g><path d="M 64 56 l 7 -6 l 7 12 l 7 -12 l 7 12 l 7 -12 l 7 12 l 7 -12 l 7 12 l 7 -6" fill="none" stroke="#fb923c" stroke-width="1.8" stroke-linejoin="round" stroke-opacity="1" style="filter:drop-shadow(0 0 4px #fb923c);transition:stroke 0.6s ease"><animate attributeName="stroke-opacity" values="1;0.6;1" dur="1.8s" repeatCount="indefinite"></animate></path><rect x="26" y="46" width="20" height="22" rx="4" style="fill:var(--si-surface-muted)" stroke="currentColor" stroke-width="1.4" class="text-zinc-400"></rect><g stroke="#fb923c" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-opacity="0.75"><path d="M 100 18 q 3 -3.5 0 -7 t 0 -7"><animateTransform attributeName="transform" type="translate" values="0 0; 0 -4; 0 0" dur="2s" repeatCount="indefinite"></animateTransform><animate attributeName="stroke-opacity" values="0.2;0.85;0.2" dur="2s" repeatCount="indefinite"></animate></path><path d="M 120 18 q 3 -3.5 0 -7 t 0 -7"><animateTransform attributeName="transform" type="translate" values="0 0; 0 -4; 0 0" dur="2.3s" repeatCount="indefinite"></animateTransform><animate attributeName="stroke-opacity" values="0.2;0.85;0.2" dur="2.3s" repeatCount="indefinite"></animate></path><path d="M 140 18 q 3 -3.5 0 -7 t 0 -7"><animateTransform attributeName="transform" type="translate" values="0 0; 0 -4; 0 0" dur="2.6s" repeatCount="indefinite"></animateTransform><animate attributeName="stroke-opacity" values="0.2;0.85;0.2" dur="2.6s" repeatCount="indefinite"></animate></path></g></g></g></svg><div class="absolute right-1 top-1 rounded-lg border backdrop-blur-sm text-center px-3 py-1.5" style="background:color-mix(in srgb, #10b981 10%, rgb(var(--si-zinc-900) / 0.85));border-color:#10b98145"><div class="text-[0.5625rem] uppercase tracking-widest text-zinc-500 font-medium leading-tight">ECM</div><div class="font-mono font-bold leading-tight text-sm" style="color:#10b981">17<span class="text-zinc-500 font-normal"> / 20</span></div><div class="text-[0.5625rem] font-semibold leading-tight" style="color:#10b981">Excellent</div><div class="relative h-[3px] rounded-full bg-zinc-800 overflow-hidden mt-1" style="width:72px"><div class="absolute inset-y-0 left-0 rounded-full transition-all duration-700" style="width:85%;background:linear-gradient(to right, #ef4444 0%, #f97316 25%, #f59e0b 50%, #22c55e 75%, #10b981 100%)"></div></div></div><div class="absolute rounded-lg border border-zinc-800 bg-zinc-900/85 backdrop-blur-sm max-w-[30%] px-2.5 py-1.5" style="left:14.5%;top:41.17647058823529%"><div class="text-[0.5625rem] uppercase tracking-widest text-zinc-500 font-medium leading-tight truncate">Geyser</div><div class="font-mono font-bold leading-tight text-sm" style="color:#fb923c">2.85 kW</div><div class="text-[0.5625rem] leading-tight truncate text-zinc-500">Heating</div><div class="text-[0.5625rem] leading-tight truncate text-zinc-500">On solar</div></div></div></div></div></div>
   </div>
 </section>
 
@@ -190,7 +209,7 @@
       or email <a href="mailto:sales@solairesa.co.za" style="color:var(--gateway);">sales@solairesa.co.za</a>.
     </p>
     <div style="display:flex;gap:12px;flex-wrap:wrap;">
-      <a class="btn btn-primary" style="background:linear-gradient(135deg,var(--gateway),#ffcc44);color:#0b1220;border:none;" href="/si-gateway#buy">Buy the SI Gateway — R1,850 →</a>
+      <a class="btn btn-primary" style="background:linear-gradient(135deg,var(--gateway),#ffcc44);color:#0b1220;border:none;" href="/shop#si-gateway">Buy the SI Gateway — R1,850 →</a>
       <a class="btn btn-ghost" href="/ecm">How ECM works →</a>
     </div>
   </div>
@@ -208,6 +227,7 @@
     <div class="footer-col">
       <h4>Products</h4>
       <ul>
+        <li><a href="/shop">Shop</a></li>
         <li><a href="si-gateway.html">SI Gateway</a></li>
         <li><a href="si-pool.html">SI Pool</a></li>
         <li><a href="si-water.html">SI Water</a></li>

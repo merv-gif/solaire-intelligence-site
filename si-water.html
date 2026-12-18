@@ -21,6 +21,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="/assets/scenes/scenes.css" />
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=AW-17542095019"></script>
 <script>
@@ -48,23 +49,29 @@
       <span class="nav-name">Solaire <span>Intelligence</span></span>
     </a>
     <ul class="nav-links" id="navLinks">
+      <li><a href="/shop" class="nav-shop">Shop</a></li>
       <li>
         <button class="nav-link" aria-haspopup="true">Products ▾</button>
         <div class="nav-dropdown">
           <a href="si-gateway.html"><span class="dd-dot" style="background:var(--gateway)"></span>SI Gateway</a>
-          <a href="si-pool.html"><span class="dd-dot" style="background:var(--pool)"></span>SI Pool</a>
-          <a href="si-water.html"><span class="dd-dot" style="background:var(--water)"></span>SI Water</a>
-          <a href="/shelly"><span class="dd-dot" style="background:var(--gateway)"></span>Works with Shelly</a>
           <a href="/smart-pack"><span class="dd-dot" style="background:var(--gateway)"></span>SI Smart Pack</a>
+          <a href="si-water.html"><span class="dd-dot" style="background:var(--water)"></span>SI Water</a>
+          <a href="si-pool.html"><span class="dd-dot" style="background:var(--pool)"></span>SI Pool</a>
+          <a href="/shelly"><span class="dd-dot" style="background:var(--gateway)"></span>Works with Shelly</a>
         </div>
       </li>
-      <li><a href="ecm.html">ECM</a></li>
-      <li><a href="learn.html">Learn</a></li>
-      <li><a href="/videos">Videos</a></li>
-      <li><a href="docs.html">Documents</a></li>
+      <li>
+        <button class="nav-link" aria-haspopup="true">Learn ▾</button>
+        <div class="nav-dropdown">
+          <a href="ecm.html">How ECM works</a>
+          <a href="learn.html">Guides</a>
+          <a href="/videos">Videos</a>
+          <a href="docs.html">Documents and manuals</a>
+        </div>
+      </li>
       <li><a href="/installers">Installers</a></li>
-      <li><a href="index.html#contact">Contact</a></li>
-      <li><a href="https://portal.solaire-intelligence.co.za/login">⬡ Portal Login</a></li>
+      <li><a href="/#contact">Contact</a></li>
+      <li class="nav-mobile-only"><a href="https://portal.solaire-intelligence.co.za/login">⬡ Portal login</a></li>
     </ul>
     <div class="nav-spacer"></div>
     <a href="cart.html" id="navCartBtn" class="nav-cart-btn" aria-label="Cart">
@@ -88,7 +95,7 @@
       All onboard. No Home Assistant required. No cloud. No subscription.
     </p>
     <div class="hero-actions">
-      <a class="btn btn-primary" href="#buy" onclick="event.preventDefault();document.getElementById('buy').scrollIntoView({behavior:'smooth'});" style="background:linear-gradient(135deg,var(--water),var(--water-2));color:#041425;">Buy Now →</a>
+      <a class="btn btn-primary" href="/shop#si-water" style="background:linear-gradient(135deg,var(--water),var(--water-2));color:#041425;">Buy Now →</a>
       <a class="btn btn-ghost" href="/brochure/si-water" target="_blank">Download brochure →</a>
     </div>
 
@@ -126,6 +133,18 @@
         </div>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- ── Live in the SI app (the app's own scene, demo figures) ──────────────── -->
+<section class="scene-section">
+  <div class="wrap">
+    <div class="scene-intro">
+      <p class="section-label">Live in the SI app</p>
+      <h2>Your tank, at a glance</h2>
+      <p>Tank level, the borehole pump and the municipal valve, live in the SI app, with what came in and went out today.</p>
+    </div>
+    <div class="app-card scene-card"><div class="app-card-head"><span class="app-live"></span>SI Water<span class="demo">Demo figures</span></div><div class="si-scene"><div class="relative w-full select-none"><div class="relative" style="aspect-ratio:440 / 300"><svg viewBox="0 0 440 300" class="absolute inset-0 w-full h-full" role="img" aria-label="Water tank diagram: 72% full, borehole pump running, municipal valve closed, no outflow"><defs><linearGradient id="wf-water-siwaterR0" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#22d3ee" stop-opacity="0.34"></stop><stop offset="100%" stop-color="#2563eb" stop-opacity="0.46"></stop></linearGradient><clipPath id="wf-clip-siwaterR0"><path d="M 112 70 Q 184 40 256 70 L 256 200 Q 256 206 250 206 L 118 206 Q 112 206 112 200 Z"></path></clipPath></defs><rect x="0" y="214" width="440" height="86" fill="currentColor" class="text-zinc-800" fill-opacity="0.25"></rect><line x1="6" y1="214" x2="434" y2="214" stroke="currentColor" stroke-width="1.5" class="text-zinc-700" stroke-linecap="round"></line><g><rect x="30" y="252" width="18" height="48" fill="#22d3ee" fill-opacity="0.18"></rect><line x1="30" y1="252" x2="48" y2="252" stroke="#22d3ee" stroke-opacity="0.6" stroke-width="1.2"></line><g stroke="currentColor" stroke-width="1.5" class="text-zinc-500"><line x1="28" y1="206" x2="28" y2="300"></line><line x1="50" y1="206" x2="50" y2="300"></line></g></g><g><path d="M 39 264 L 39 50 L 138 50 L 138 62" fill="none" stroke="var(--si-ring-track)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"></path><g><path d="M 39 264 L 39 50 L 138 50 L 138 62" fill="none" stroke="#22d3ee" stroke-opacity="0.35" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path><circle r="2.6" fill="#22d3ee" style="filter:drop-shadow(0 0 3px #22d3ee)"><animateMotion dur="4.2s" begin="-4.20s" repeatCount="indefinite" path="M 39 264 L 39 50 L 138 50 L 138 62"></animateMotion></circle><circle r="2.6" fill="#22d3ee" style="filter:drop-shadow(0 0 3px #22d3ee)"><animateMotion dur="4.2s" begin="-3.36s" repeatCount="indefinite" path="M 39 264 L 39 50 L 138 50 L 138 62"></animateMotion></circle><circle r="2.6" fill="#22d3ee" style="filter:drop-shadow(0 0 3px #22d3ee)"><animateMotion dur="4.2s" begin="-2.52s" repeatCount="indefinite" path="M 39 264 L 39 50 L 138 50 L 138 62"></animateMotion></circle><circle r="2.6" fill="#22d3ee" style="filter:drop-shadow(0 0 3px #22d3ee)"><animateMotion dur="4.2s" begin="-1.68s" repeatCount="indefinite" path="M 39 264 L 39 50 L 138 50 L 138 62"></animateMotion></circle><circle r="2.6" fill="#22d3ee" style="filter:drop-shadow(0 0 3px #22d3ee)"><animateMotion dur="4.2s" begin="-0.84s" repeatCount="indefinite" path="M 39 264 L 39 50 L 138 50 L 138 62"></animateMotion></circle></g></g><g><path d="M 436 50 L 230 50 L 230 62" fill="none" stroke="var(--si-ring-track)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"></path></g><g><rect x="33" y="262" width="12" height="28" rx="3" style="fill:var(--si-surface-muted);transition:stroke 0.5s ease" stroke="#22d3ee" stroke-width="1.4"></rect><g stroke="currentColor" stroke-width="0.8" class="text-zinc-600"><line x1="36" y1="268" x2="42" y2="268"></line><line x1="36" y1="272" x2="42" y2="272"></line><line x1="36" y1="276" x2="42" y2="276"></line></g><g stroke="#22d3ee" stroke-width="1.2" stroke-linecap="round"><path d="M 39 284 L 39 280 M 39 284 L 42.5 286 M 39 284 L 35.5 286"></path><animateTransform attributeName="transform" type="rotate" from="0 39 284" to="360 39 284" dur="0.80s" repeatCount="indefinite"></animateTransform></g></g><g><rect x="23" y="200" width="32" height="14" rx="2" style="fill:var(--si-surface-muted)" stroke="currentColor" stroke-width="1.4" class="text-zinc-400"></rect><circle cx="48" cy="207" r="3" fill="#10b981" fill-opacity="1" style="filter:drop-shadow(0 0 4px #10b981);transition:fill 0.5s ease"></circle></g><g><rect x="102" y="206" width="164" height="8" rx="1.5" fill="currentColor" class="text-zinc-600"></rect><path d="M 112 70 Q 184 40 256 70 L 256 200 Q 256 206 250 206 L 118 206 Q 112 206 112 200 Z" style="fill:var(--si-surface-muted)" fill-opacity="0.55"></path><g clip-path="url(#wf-clip-siwaterR0)"><rect x="112" y="110.4" width="144" height="95.6" fill="url(#wf-water-siwaterR0)" style="transition:y 0.8s ease, height 0.8s ease"></rect><path d="M 104 110.4 q 8 -3 16 0 t 16 0 t 16 0 t 16 0 t 16 0 t 16 0 t 16 0 t 16 0" fill="none" stroke="#22d3ee" stroke-width="1.4" stroke-linecap="round" stroke-opacity="0.9"><animateTransform attributeName="transform" type="translate" values="0 0; 8 0.5; 0 0" dur="2.6s" repeatCount="indefinite"></animateTransform></path><g stroke="currentColor" stroke-width="0.8" class="text-zinc-600" stroke-opacity="0.45"><line x1="112" y1="92" x2="256" y2="92"></line><line x1="112" y1="114" x2="256" y2="114"></line><line x1="112" y1="136" x2="256" y2="136"></line><line x1="112" y1="158" x2="256" y2="158"></line><line x1="112" y1="180" x2="256" y2="180"></line></g><g><line x1="112" y1="171.5" x2="256" y2="171.5" stroke="#f59e0b" stroke-opacity="0.8" stroke-width="1" stroke-dasharray="4 3"></line><text x="117" y="168.5" text-anchor="start" font-size="8" letter-spacing="0.08em" fill="#f59e0b" fill-opacity="0.9">LOW</text></g></g><path d="M 112 70 Q 184 40 256 70 L 256 200 Q 256 206 250 206 L 118 206 Q 112 206 112 200 Z" fill="none" stroke-width="1.6" stroke-linejoin="round" stroke="currentColor" class="text-zinc-500"></path><rect x="173" y="38" width="20" height="6" rx="2" style="fill:var(--si-surface-muted)" stroke="currentColor" stroke-width="1.2" class="text-zinc-500"></rect><text x="184" y="142" text-anchor="middle" font-family="ui-monospace, monospace" font-size="30" font-weight="800" fill="currentColor" class="text-zinc-100">72%</text><text x="184" y="161" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" font-weight="600" fill="currentColor" class="text-zinc-300">3,600 L</text><text x="184" y="94" text-anchor="middle" font-size="8.5" font-weight="600" letter-spacing="0.08em" fill="currentColor" class="text-cyan-400">DAILY TOP-UP</text></g><g><path d="M 138 64 L 138 109.4" stroke="#22d3ee" stroke-opacity="0.45" stroke-width="2.4" stroke-linecap="round"></path><ellipse rx="1.6" ry="2.6" fill="#22d3ee" style="filter:drop-shadow(0 0 2px #22d3ee)"><animateMotion dur="0.7s" begin="-0.70s" repeatCount="indefinite" path="M 138 64 L 138 109.4"></animateMotion></ellipse><ellipse rx="1.6" ry="2.6" fill="#22d3ee" style="filter:drop-shadow(0 0 2px #22d3ee)"><animateMotion dur="0.7s" begin="-0.47s" repeatCount="indefinite" path="M 138 64 L 138 109.4"></animateMotion></ellipse><ellipse rx="1.6" ry="2.6" fill="#22d3ee" style="filter:drop-shadow(0 0 2px #22d3ee)"><animateMotion dur="0.7s" begin="-0.23s" repeatCount="indefinite" path="M 138 64 L 138 109.4"></animateMotion></ellipse></g><g><rect x="289" y="43" width="22" height="14" rx="3" style="fill:var(--si-surface-muted)" stroke="currentColor" stroke-width="1.4" class="text-zinc-400"></rect><rect x="293" y="30" width="14" height="13" rx="2" style="fill:var(--si-surface-muted)" stroke="currentColor" stroke-width="1.2" class="text-zinc-500"></rect><g stroke="currentColor" stroke-width="0.8" class="text-zinc-600"><line x1="296" y1="34" x2="304" y2="34"></line><line x1="296" y1="37" x2="304" y2="37"></line><line x1="296" y1="40" x2="304" y2="40"></line></g><circle cx="312" cy="33" r="3" fill="#52525b" fill-opacity="1" style="transition:fill 0.5s ease"></circle></g><g><path d="M 256 196 L 372 196 L 372 156" fill="none" stroke="var(--si-ring-track)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"></path></g><g><rect x="369" y="196" width="6" height="18" class="text-zinc-600" fill="currentColor"></rect><rect x="365" y="142" width="14" height="16" rx="3" style="fill:var(--si-surface-muted)" stroke="currentColor" stroke-width="1.4" class="text-zinc-400"></rect><g style="transform-origin:372px 138px;transform:rotate(0deg);transition:transform 0.6s ease"><line x1="363" y1="136" x2="381" y2="136" stroke="currentColor" stroke-width="3" stroke-linecap="round" class="text-zinc-400"></line><line x1="372" y1="136" x2="372" y2="142" stroke="currentColor" stroke-width="2" class="text-zinc-400"></line></g><path d="M 379 148 L 389 148 Q 394 148 394 153 L 394 158" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" class="text-zinc-400"></path></g><ellipse cx="394" cy="214" rx="12" ry="2.4" fill="#22d3ee" fill-opacity="0" style="transition:fill-opacity 0.6s ease"></ellipse></svg><div class="absolute left-1 top-1 rounded-lg border border-zinc-800 bg-zinc-900/85 backdrop-blur-sm px-2.5 py-1.5"><div class="text-[0.5625rem] uppercase tracking-widest text-zinc-500 font-medium leading-tight">Borehole</div><div class="font-mono font-bold leading-tight text-sm " style="color:#22d3ee">14.0 L/min</div><div class="text-[0.5625rem] leading-tight text-cyan-400">Pumping</div></div><div class="absolute right-1 top-1 rounded-lg border border-zinc-800 bg-zinc-900/85 backdrop-blur-sm px-2.5 py-1.5"><div class="text-[0.5625rem] uppercase tracking-widest text-zinc-500 font-medium leading-tight">Municipal</div><div class="font-mono font-bold leading-tight text-sm " style="color:#71717a">Closed</div><div class="text-[0.5625rem] leading-tight text-zinc-500">Standby</div></div><div class="absolute left-[27%] top-[76%] rounded-lg border border-zinc-800 bg-zinc-900/85 backdrop-blur-sm px-2.5 py-1.5"><div class="text-[0.5625rem] uppercase tracking-widest text-zinc-500 font-medium leading-tight">Today</div><div class="font-mono font-bold leading-tight text-sm text-emerald-400">820 L in</div><div class="text-[0.5625rem] leading-tight text-orange-400">640 L out</div></div><div class="absolute right-1 top-[76%] rounded-lg border border-zinc-800 bg-zinc-900/85 backdrop-blur-sm px-2.5 py-1.5"><div class="text-[0.5625rem] uppercase tracking-widest text-zinc-500 font-medium leading-tight">Outflow</div><div class="font-mono font-bold leading-tight text-sm " style="color:#71717a">Idle</div><div class="text-[0.5625rem] leading-tight text-zinc-500">No draw</div></div></div></div></div></div>
   </div>
 </section>
 
@@ -520,14 +539,9 @@
           </li>
         </ul>
         <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
-          <button onclick="addToCart('SI Water')"
-             style="display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,var(--water),var(--water-2));color:#041425;font-size:16px;font-weight:800;padding:16px 32px;border-radius:var(--radius);border:none;cursor:pointer;letter-spacing:-0.01em;">
-            Add to Cart &nbsp;→
-          </button>
-          <button onclick="openModal()" style="background:none;border:none;color:var(--muted);font-size:13px;cursor:pointer;text-decoration:underline;padding:4px;">Buy directly</button>
+          <a href="/shop#si-water" style="display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,var(--water),var(--water-2));color:#0b1220;font-size:16px;font-weight:800;padding:16px 32px;border-radius:var(--radius);text-decoration:none;letter-spacing:-0.01em;">Buy in the shop &nbsp;→</a>
         </div>
-        <p style="font-size:12px;color:var(--muted);margin-top:12px;">Secured by Yoco · Card &amp; instant EFT accepted</p>
-        <p style="font-size:12px;color:var(--muted);margin-top:4px;">Add to cart to bundle with other products, or buy directly.</p>
+        <p style="font-size:12px;color:var(--muted);margin-top:12px;">Secured by Yoco · Card, Apple Pay, Google Pay &amp; instant EFT</p>
       </div>
       <!-- Device image -->
       <div style="flex-shrink:0;max-width:360px;min-width:220px;">
@@ -567,6 +581,7 @@
     <div class="footer-col">
       <h4>Products</h4>
       <ul>
+        <li><a href="/shop">Shop</a></li>
         <li><a href="si-gateway.html">SI Gateway</a></li>
         <li><a href="si-pool.html">SI Pool</a></li>
         <li><a href="si-water.html">SI Water</a></li>

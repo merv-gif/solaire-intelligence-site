@@ -21,6 +21,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="/assets/scenes/scenes.css" />
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=AW-17542095019"></script>
 <script>
@@ -56,23 +57,29 @@
       <span class="nav-name">Solaire <span>Intelligence</span></span>
     </a>
     <ul class="nav-links" id="navLinks">
+      <li><a href="/shop" class="nav-shop">Shop</a></li>
       <li>
         <button class="nav-link" aria-haspopup="true">Products ▾</button>
         <div class="nav-dropdown">
           <a href="si-gateway.html"><span class="dd-dot" style="background:var(--gateway)"></span>SI Gateway</a>
-          <a href="si-pool.html"><span class="dd-dot" style="background:var(--pool)"></span>SI Pool</a>
-          <a href="si-water.html"><span class="dd-dot" style="background:var(--water)"></span>SI Water</a>
-          <a href="/shelly"><span class="dd-dot" style="background:var(--gateway)"></span>Works with Shelly</a>
           <a href="/smart-pack"><span class="dd-dot" style="background:var(--gateway)"></span>SI Smart Pack</a>
+          <a href="si-water.html"><span class="dd-dot" style="background:var(--water)"></span>SI Water</a>
+          <a href="si-pool.html"><span class="dd-dot" style="background:var(--pool)"></span>SI Pool</a>
+          <a href="/shelly"><span class="dd-dot" style="background:var(--gateway)"></span>Works with Shelly</a>
         </div>
       </li>
-      <li><a href="ecm.html">ECM</a></li>
-      <li><a href="learn.html">Learn</a></li>
-      <li><a href="/videos">Videos</a></li>
-      <li><a href="docs.html">Documents</a></li>
+      <li>
+        <button class="nav-link" aria-haspopup="true">Learn ▾</button>
+        <div class="nav-dropdown">
+          <a href="ecm.html">How ECM works</a>
+          <a href="learn.html">Guides</a>
+          <a href="/videos">Videos</a>
+          <a href="docs.html">Documents and manuals</a>
+        </div>
+      </li>
       <li><a href="/installers">Installers</a></li>
-      <li><a href="index.html#contact">Contact</a></li>
-      <li><a href="https://portal.solaire-intelligence.co.za/login">⬡ Portal Login</a></li>
+      <li><a href="/#contact">Contact</a></li>
+      <li class="nav-mobile-only"><a href="https://portal.solaire-intelligence.co.za/login">⬡ Portal login</a></li>
     </ul>
     <div class="nav-spacer"></div>
     <a href="cart.html" id="navCartBtn" class="nav-cart-btn" aria-label="Cart">
@@ -100,7 +107,7 @@
       No cloud account, no subscription. Home Assistant ready. Designed, built and supported in South Africa.
     </p>
     <div class="hero-actions">
-      <a class="btn btn-primary" href="#buy" style="background:linear-gradient(135deg,var(--gateway),#ffcc44);color:#0b1220;border:none;">Buy now — R1,850 →</a>
+      <a class="btn btn-primary" href="/shop#si-gateway" style="background:linear-gradient(135deg,var(--gateway),#ffcc44);color:#0b1220;border:none;">Buy now — R1,850 →</a>
       <a class="btn btn-ghost hol-offer" data-d="inline-flex" href="https://wa.me/27664179672?text=Hi%20Solaire%2C%20I%27m%20going%20away%20this%20December%20and%20would%20like%20an%20SI%20Gateway%20installed%20before%20I%20leave.%0ASuburb%3A%20%0AInverter%20make%20and%20model%3A%20" target="_blank" rel="noopener" style="display:none;background:#e8f8ee;border:1px solid #25a35a;color:#14532d;font-weight:700;">💬 Install it before I go →</a>
       <a class="btn btn-ghost" href="#setup">Set it up in 30 minutes →</a>
     </div>
@@ -135,6 +142,18 @@
         </div>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- ── Live in the SI app (the app's own scene, demo figures) ──────────────── -->
+<section class="scene-section">
+  <div class="wrap">
+    <div class="scene-intro">
+      <p class="section-label">Live in the SI app</p>
+      <h2>See where every watt goes</h2>
+      <p>Solar, battery, Eskom and your house, drawn as they are wired and updated every few seconds. This is the screen you get in the SI app.</p>
+    </div>
+    <div class="app-card scene-card"><div class="app-card-head"><span class="app-live"></span>SI Gateway · Solar<span class="demo">Demo figures</span></div><div class="si-scene"><div class="relative w-full select-none"><div class="relative" style="aspect-ratio:440 / 340"><svg viewBox="0 0 440 340" class="absolute inset-0 w-full h-full" role="group" aria-label="Live energy flow diagram"><line aria-hidden="true" x1="16" y1="300" x2="424" y2="300" stroke="currentColor" stroke-width="1.5" class="text-zinc-800" stroke-linecap="round"></line><g role="img" aria-label="Grid on"><title>Grid on</title><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" class="text-emerald-400 si-grid-glow" opacity="1" style="transition:color 0.5s ease, opacity 0.5s ease"><path d="M 48 300 L 62 118"></path><path d="M 84 300 L 70 118"></path><path d="M 62 118 L 66 102 L 70 118"></path><path d="M 34 132 L 98 132"></path><path d="M 46 132 L 63 152 M 86 132 L 69 152"></path><path d="M 40 132 L 40 142 M 92 132 L 92 142"></path><path d="M 59 155 L 72 192 M 73 155 L 60 192" stroke-width="1.2"></path><path d="M 57 196 L 75 240 M 75 196 L 57 240" stroke-width="1.2"></path><path d="M 54 244 L 79 292 M 79 244 L 54 292" stroke-width="1.2"></path><path d="M 40 142 C 26 150, 12 152, 0 150" stroke-width="1.2" opacity="0.7"></path></g></g><g aria-hidden="true"><g><rect x="254" y="148" width="162" height="152" rx="3" style="fill:var(--si-surface-muted)" fill-opacity="0.3" stroke="currentColor" stroke-width="1.5" class="text-zinc-600"></rect><path d="M 238 148 L 330 84 L 426 148" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="text-zinc-500"></path><path d="M 288 300 L 288 240 Q 288 234 294 234 L 312 234 Q 318 234 318 240 L 318 300" fill="none" stroke="currentColor" stroke-width="1.5" class="text-zinc-600"></path><rect x="348" y="188" width="34" height="34" rx="4" fill="#f59e0b" fill-opacity="0.4" stroke="currentColor" stroke-width="1.5" class="text-zinc-500" style="transition:fill-opacity 0.6s ease"></rect><path d="M 365 188 L 365 222 M 348 205 L 382 205" stroke="currentColor" stroke-width="1" class="text-zinc-600"></path></g><g transform="translate(249 140) rotate(-34.8)"><rect x="0" y="-21" width="26" height="18" rx="2" fill="#f59e0b" fill-opacity="0.3" stroke="#f59e0b" stroke-opacity="0.9" stroke-width="1.3" style="transition:fill-opacity 0.6s ease, stroke-opacity 0.6s ease"></rect><rect x="30" y="-21" width="26" height="18" rx="2" fill="#f59e0b" fill-opacity="0.3" stroke="#f59e0b" stroke-opacity="0.9" stroke-width="1.3" style="transition:fill-opacity 0.6s ease, stroke-opacity 0.6s ease"></rect><rect x="60" y="-21" width="26" height="18" rx="2" fill="#f59e0b" fill-opacity="0.3" stroke="#f59e0b" stroke-opacity="0.9" stroke-width="1.3" style="transition:fill-opacity 0.6s ease, stroke-opacity 0.6s ease"></rect></g><g><rect x="140" y="228" width="20" height="6" rx="2" fill="none" stroke="currentColor" stroke-width="1.5" class="text-zinc-500"></rect><rect x="118" y="234" width="64" height="66" rx="6" style="fill:var(--si-surface-muted)" fill-opacity="0.3" stroke="currentColor" stroke-width="1.5" class="text-zinc-500"></rect><rect x="124" y="251.88" width="52" height="42.120000000000005" rx="2" fill="#10b981" fill-opacity="0.22" style="transition:y 0.8s ease, height 0.8s ease"></rect><line x1="124" x2="176" y1="251.88" y2="251.88" stroke="#10b981" stroke-width="1.5" stroke-opacity="0.8"></line><text x="150" y="272" text-anchor="middle" font-family="ui-monospace, monospace" font-size="15" font-weight="700" fill="#10b981">78%</text></g><g><path d="M 280 112 C 276 132, 266 152, 258 172" fill="none" stroke="var(--si-ring-track)" stroke-width="2" stroke-dasharray="3 5" stroke-linecap="round"></path><g><path d="M 280 112 C 276 132, 266 152, 258 172" fill="none" stroke="#f59e0b" stroke-opacity="0.3" stroke-width="2.5" stroke-linecap="round"></path><circle r="3.2" fill="#f59e0b" style="filter:drop-shadow(0 0 3px #f59e0b)"><animateMotion dur="1.6s" begin="-1.60s" repeatCount="indefinite" path="M 280 112 C 276 132, 266 152, 258 172"></animateMotion></circle><circle r="3.2" fill="#f59e0b" style="filter:drop-shadow(0 0 3px #f59e0b)"><animateMotion dur="1.6s" begin="-1.07s" repeatCount="indefinite" path="M 280 112 C 276 132, 266 152, 258 172"></animateMotion></circle><circle r="3.2" fill="#f59e0b" style="filter:drop-shadow(0 0 3px #f59e0b)"><animateMotion dur="1.6s" begin="-0.53s" repeatCount="indefinite" path="M 280 112 C 276 132, 266 152, 258 172"></animateMotion></circle></g></g><g><path d="M 96 132 C 152 142, 196 172, 230 198" fill="none" stroke="var(--si-ring-track)" stroke-width="2" stroke-dasharray="3 5" stroke-linecap="round"></path><g><path d="M 230 198 C 196 172, 152 142, 96 132" fill="none" stroke="#10b981" stroke-opacity="0.3" stroke-width="2.5" stroke-linecap="round"></path><circle r="3.2" fill="#10b981" style="filter:drop-shadow(0 0 3px #10b981)"><animateMotion dur="3.4s" begin="-3.40s" repeatCount="indefinite" path="M 230 198 C 196 172, 152 142, 96 132"></animateMotion></circle><circle r="3.2" fill="#10b981" style="filter:drop-shadow(0 0 3px #10b981)"><animateMotion dur="3.4s" begin="-2.27s" repeatCount="indefinite" path="M 230 198 C 196 172, 152 142, 96 132"></animateMotion></circle><circle r="3.2" fill="#10b981" style="filter:drop-shadow(0 0 3px #10b981)"><animateMotion dur="3.4s" begin="-1.13s" repeatCount="indefinite" path="M 230 198 C 196 172, 152 142, 96 132"></animateMotion></circle></g></g><g><path d="M 168 236 C 200 244, 222 254, 248 250" fill="none" stroke="var(--si-ring-track)" stroke-width="2" stroke-dasharray="3 5" stroke-linecap="round"></path><g><path d="M 248 250 C 222 254, 200 244, 168 236" fill="none" stroke="#10b981" stroke-opacity="0.3" stroke-width="2.5" stroke-linecap="round"></path><circle r="3.2" fill="#10b981" style="filter:drop-shadow(0 0 3px #10b981)"><animateMotion dur="2.1s" begin="-2.10s" repeatCount="indefinite" path="M 248 250 C 222 254, 200 244, 168 236"></animateMotion></circle><circle r="3.2" fill="#10b981" style="filter:drop-shadow(0 0 3px #10b981)"><animateMotion dur="2.1s" begin="-1.40s" repeatCount="indefinite" path="M 248 250 C 222 254, 200 244, 168 236"></animateMotion></circle><circle r="3.2" fill="#10b981" style="filter:drop-shadow(0 0 3px #10b981)"><animateMotion dur="2.1s" begin="-0.70s" repeatCount="indefinite" path="M 248 250 C 222 254, 200 244, 168 236"></animateMotion></circle></g></g><g><path d="M 282 202 C 305 199, 326 200, 346 204" fill="none" stroke="var(--si-ring-track)" stroke-width="2" stroke-dasharray="3 5" stroke-linecap="round"></path><g><path d="M 282 202 C 305 199, 326 200, 346 204" fill="none" stroke="#a1a1aa" stroke-opacity="0.3" stroke-width="2.5" stroke-linecap="round"></path><circle r="3.2" fill="#a1a1aa" style="filter:drop-shadow(0 0 3px #a1a1aa)"><animateMotion dur="2.7s" begin="-2.70s" repeatCount="indefinite" path="M 282 202 C 305 199, 326 200, 346 204"></animateMotion></circle><circle r="3.2" fill="#a1a1aa" style="filter:drop-shadow(0 0 3px #a1a1aa)"><animateMotion dur="2.7s" begin="-1.80s" repeatCount="indefinite" path="M 282 202 C 305 199, 326 200, 346 204"></animateMotion></circle><circle r="3.2" fill="#a1a1aa" style="filter:drop-shadow(0 0 3px #a1a1aa)"><animateMotion dur="2.7s" begin="-0.90s" repeatCount="indefinite" path="M 282 202 C 305 199, 326 200, 346 204"></animateMotion></circle></g></g><g><g transform="translate(128 140) rotate(18)"><rect x="-4" y="-9" width="8" height="18" rx="3.5" fill="none" fill-opacity="0" stroke="currentColor" stroke-width="1.6" class="text-zinc-400"></rect><line x1="0" y1="-9" x2="0" y2="9" stroke="currentColor" stroke-width="0.8" class="text-zinc-600"></line></g><text x="126" y="162" text-anchor="middle" font-size="10" font-weight="700" fill="#71717a" letter-spacing="0.08em">CT</text></g><g><rect x="230" y="170" width="52" height="78" rx="8" style="fill:var(--si-surface-muted)" stroke="currentColor" stroke-width="1.5" class="text-zinc-400"></rect><text x="256" y="196" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" font-weight="800" fill="#f59e0b" letter-spacing="0.08em">SI</text><g stroke="currentColor" stroke-width="1.2" class="text-zinc-600" stroke-linecap="round"><line x1="240" y1="210" x2="272" y2="210"></line><line x1="240" y1="218" x2="272" y2="218"></line><line x1="240" y1="226" x2="272" y2="226"></line></g><circle cx="256" cy="238" r="3" fill="#10b981" style="filter:drop-shadow(0 0 3px #10b981)"></circle></g></g></svg></div><div style="height:44px"></div><div class="absolute left-1 top-1 rounded-lg border border-zinc-800 bg-zinc-900/85 backdrop-blur-sm px-2.5 py-1.5"><div class="text-[0.5625rem] uppercase tracking-widest text-zinc-500 font-medium leading-tight">Grid</div><div class="font-mono font-bold leading-tight text-sm " style="color:#10b981">1.15 kW</div><div class="text-[0.5625rem] leading-tight text-zinc-500">Exporting</div><div class="text-[0.5625rem] leading-tight text-zinc-500">236 V</div></div><div class="absolute right-1 top-1 rounded-lg border border-zinc-800 bg-zinc-900/85 backdrop-blur-sm px-2.5 py-1.5"><div class="text-[0.5625rem] uppercase tracking-widest text-zinc-500 font-medium leading-tight">Solar PV</div><div class="font-mono font-bold leading-tight text-sm " style="color:#f59e0b">6.24 kW</div><div class="text-[0.5625rem] leading-tight text-zinc-500">31.4 kWh today</div></div><div class="absolute left-1 bottom-1 rounded-lg border border-zinc-800 bg-zinc-900/85 backdrop-blur-sm px-2.5 py-1.5"><div class="text-[0.5625rem] uppercase tracking-widest text-zinc-500 font-medium leading-tight">Battery</div><div class="font-mono font-bold leading-tight text-sm " style="color:#10b981">2.86 kW</div><div class="text-[0.5625rem] leading-tight text-zinc-500">Charging</div></div><div class="absolute right-1 bottom-1 rounded-lg border border-zinc-800 bg-zinc-900/85 backdrop-blur-sm px-2.5 py-1.5"><div class="text-[0.5625rem] uppercase tracking-widest text-zinc-500 font-medium leading-tight">Load</div><div class="font-mono font-bold leading-tight text-sm text-zinc-200">2.23 kW</div><div class="text-[0.5625rem] leading-tight text-zinc-500">14.2 kWh today</div></div><div class="absolute left-1/2 -translate-x-1/2 top-1 rounded-lg border backdrop-blur-sm text-center px-3 py-1.5" style="background:color-mix(in srgb, #10b981 10%, rgb(var(--si-zinc-900) / 0.85));border-color:#10b98145"><div class="text-[0.5625rem] uppercase tracking-widest text-zinc-500 font-medium leading-tight">ECM</div><div class="font-mono font-bold leading-tight text-sm" style="color:#10b981">17<span class="text-zinc-500 font-normal"> / 20</span></div><div class="text-[0.5625rem] font-semibold leading-tight" style="color:#10b981">Excellent</div><div class="relative h-[3px] rounded-full bg-zinc-800 overflow-hidden mt-1" style="width:72px"><div class="absolute inset-y-0 left-0 rounded-full transition-all duration-700" style="width:85%;background:linear-gradient(to right, #ef4444 0%, #f97316 25%, #f59e0b 50%, #22c55e 75%, #10b981 100%)"></div></div></div></div></div></div>
   </div>
 </section>
 
@@ -647,31 +666,10 @@
             <span style="color:var(--gateway);font-size:16px;">✓</span> Free ready-made Home Assistant dashboards
           </li>
         </ul>
-        <div style="margin-bottom:20px;">
-          <label style="font-size:12px;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:8px;">Inverter model *</label>
-          <select id="gatewayVariant" style="width:100%;max-width:380px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 14px;color:var(--text);font-size:14px;font-family:var(--sans);" onchange="this.style.borderColor='var(--line)';document.getElementById('variantError').style.display='none'">
-            <option value="">Select your inverter…</option>
-            <option value="Sunsynk/Deye 5.5kW single phase">Sunsynk / Deye 5.5 kW — single phase</option>
-            <option value="Sunsynk/Deye 8kW single phase">Sunsynk / Deye 8 kW — single phase</option>
-            <option value="Sunsynk/Deye 10kW single phase">Sunsynk / Deye 10 kW — single phase</option>
-            <option value="Sunsynk/Deye 12kW single phase">Sunsynk / Deye 12 kW — single phase</option>
-            <option value="Sunsynk/Deye 16kW single phase">Sunsynk / Deye 16 kW — single phase</option>
-            <option value="Sunsynk/Deye 12kW three phase">Sunsynk / Deye 12 kW — three phase</option>
-            <option value="Sunsynk/Deye 50kW three phase HV">Sunsynk / Deye 50 kW — three phase (HV)</option>
-            <option value="Other Sunsynk or Deye model">Another Sunsynk or Deye model — we&rsquo;ll confirm before shipping</option>
-          </select>
-          <p id="variantError" style="font-size:12px;color:#f87171;margin-top:6px;display:none;">Please select your inverter model before adding to cart.</p>
-          <p style="font-size:12px;color:var(--muted);margin-top:8px;line-height:1.5;">Single-phase and three-phase inverters use different register maps, so we build your gateway to match. Not sure which you have? <a href="index.html#contact" style="color:var(--gateway);">Send us the make and model</a> and we will confirm before you order.</p>
-        </div>
         <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
-          <button onclick="addToCart('SI Gateway')"
-             style="display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,var(--gateway),#ffcc44);color:#0b1220;font-size:16px;font-weight:800;padding:16px 32px;border-radius:var(--radius);border:none;cursor:pointer;letter-spacing:-0.01em;">
-            Add to Cart &nbsp;→
-          </button>
-          <button onclick="openModal()" style="background:none;border:none;color:var(--muted);font-size:13px;cursor:pointer;text-decoration:underline;padding:4px;">Buy directly</button>
+          <a href="/shop#si-gateway" style="display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,var(--gateway),#ffcc44);color:#0b1220;font-size:16px;font-weight:800;padding:16px 32px;border-radius:var(--radius);text-decoration:none;letter-spacing:-0.01em;">Buy in the shop &nbsp;→</a>
         </div>
-        <p style="font-size:12px;color:var(--muted);margin-top:12px;">Secured by Yoco · Card &amp; instant EFT accepted</p>
-        <p style="font-size:12px;color:var(--muted);margin-top:4px;">Add to cart to bundle with other products, or buy directly.</p>
+        <p style="font-size:12px;color:var(--muted);margin-top:12px;">Secured by Yoco · Card, Apple Pay, Google Pay &amp; instant EFT</p>
         <a href="/smart-pack" style="display:block;margin-top:18px;padding:14px 16px;border:1px solid var(--gateway);border-radius:var(--radius);text-decoration:none;color:var(--text);font-size:14px;line-height:1.5;"><strong style="color:var(--gateway);">New: SI Smart Pack</strong> &mdash; the gateway plus 1 to 4 Shelly 1PM Gen4 switches, from R2,399. Put your geyser and pool pump on solar &rarr;</a>
       </div>
 
@@ -831,7 +829,7 @@
           or <a href="mailto:sales@solairesa.co.za" style="color:var(--gateway);">sales@solairesa.co.za</a> and we will confirm before you order.
         </p>
         <div style="display:flex;gap:12px;flex-wrap:wrap;">
-          <a class="btn btn-primary" style="background:linear-gradient(135deg,var(--gateway),#ffcc44);color:#0b1220;border:none;" href="#buy">Buy now — R1,850 →</a>
+          <a class="btn btn-primary" style="background:linear-gradient(135deg,var(--gateway),#ffcc44);color:#0b1220;border:none;" href="/shop#si-gateway">Buy now — R1,850 →</a>
           <a class="btn btn-ghost" href="https://portal.solaire-intelligence.co.za/login">Already installed? Portal →</a>
         </div>
       </div>
@@ -862,6 +860,7 @@
     <div class="footer-col">
       <h4>Products</h4>
       <ul>
+        <li><a href="/shop">Shop</a></li>
         <li><a href="si-gateway.html">SI Gateway</a></li>
         <li><a href="si-pool.html">SI Pool</a></li>
         <li><a href="si-water.html">SI Water</a></li>

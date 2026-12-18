@@ -47,28 +47,40 @@
       <span class="nav-name">Solaire <span>Intelligence</span></span>
     </a>
     <ul class="nav-links" id="navLinks">
+      <li><a href="/shop" class="nav-shop">Shop</a></li>
       <li>
         <button class="nav-link" aria-haspopup="true">Products ▾</button>
         <div class="nav-dropdown">
           <a href="si-gateway.html"><span class="dd-dot" style="background:var(--gateway)"></span>SI Gateway</a>
-          <a href="si-pool.html"><span class="dd-dot" style="background:var(--pool)"></span>SI Pool</a>
-          <a href="si-water.html"><span class="dd-dot" style="background:var(--water)"></span>SI Water</a>
-          <a href="/shelly"><span class="dd-dot" style="background:var(--gateway)"></span>Works with Shelly</a>
           <a href="/smart-pack"><span class="dd-dot" style="background:var(--gateway)"></span>SI Smart Pack</a>
+          <a href="si-water.html"><span class="dd-dot" style="background:var(--water)"></span>SI Water</a>
+          <a href="si-pool.html"><span class="dd-dot" style="background:var(--pool)"></span>SI Pool</a>
+          <a href="/shelly"><span class="dd-dot" style="background:var(--gateway)"></span>Works with Shelly</a>
         </div>
       </li>
-      <li><a href="learn.html" class="active">Learn</a></li>
-      <li><a href="/videos">Videos</a></li>
-      <li><a href="docs.html">Documents</a></li>
+      <li>
+        <button class="nav-link" aria-haspopup="true">Learn ▾</button>
+        <div class="nav-dropdown">
+          <a href="ecm.html">How ECM works</a>
+          <a href="learn.html">Guides</a>
+          <a href="/videos">Videos</a>
+          <a href="docs.html">Documents and manuals</a>
+        </div>
+      </li>
       <li><a href="/installers">Installers</a></li>
-      <li><a href="index.html#contact">Contact</a></li>
-      <li><a href="https://portal.solaire-intelligence.co.za/login">⬡ Portal Login</a></li>
+      <li><a href="/#contact">Contact</a></li>
+      <li class="nav-mobile-only"><a href="https://portal.solaire-intelligence.co.za/login">⬡ Portal login</a></li>
     </ul>
     <div class="nav-spacer"></div>
+    <a class="nav-cart-btn" href="cart.html" aria-label="Cart">
+      🛒 <span class="cart-label">Cart</span> <span class="nav-cart-badge" id="navBadge"></span>
+    </a>
     <a class="nav-cta" href="https://portal.solaire-intelligence.co.za/login">⬡ Portal Login</a>
     <button class="nav-burger" id="navBurger" aria-label="Menu">☰</button>
   </div>
 </nav>
+<script>(function(){try{var c=JSON.parse(localStorage.getItem('si-cart')||'{}'),n=0;for(var k in c)n+=c[k].qty||0;var b=document.getElementById('navBadge');if(b&&n){b.textContent=n;b.style.display='flex';}}catch(e){}})();</script>
+
 
 <!-- ── Hero ───────────────────────────────────────────────────────────────── -->
 <section style="padding:60px 0 40px;">
@@ -435,6 +447,7 @@
     <div class="footer-col">
       <h4>Products</h4>
       <ul>
+        <li><a href="/shop">Shop</a></li>
         <li><a href="si-gateway.html">SI Gateway</a></li>
         <li><a href="si-pool.html">SI Pool</a></li>
         <li><a href="si-water.html">SI Water</a></li>

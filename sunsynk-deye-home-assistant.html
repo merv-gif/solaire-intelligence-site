@@ -48,23 +48,29 @@
       <span class="nav-name">Solaire <span>Intelligence</span></span>
     </a>
     <ul class="nav-links" id="navLinks">
+      <li><a href="/shop" class="nav-shop">Shop</a></li>
       <li>
         <button class="nav-link" aria-haspopup="true">Products ▾</button>
         <div class="nav-dropdown">
           <a href="si-gateway.html"><span class="dd-dot" style="background:var(--gateway)"></span>SI Gateway</a>
-          <a href="si-pool.html"><span class="dd-dot" style="background:var(--pool)"></span>SI Pool</a>
-          <a href="si-water.html"><span class="dd-dot" style="background:var(--water)"></span>SI Water</a>
-          <a href="/shelly"><span class="dd-dot" style="background:var(--gateway)"></span>Works with Shelly</a>
           <a href="/smart-pack"><span class="dd-dot" style="background:var(--gateway)"></span>SI Smart Pack</a>
+          <a href="si-water.html"><span class="dd-dot" style="background:var(--water)"></span>SI Water</a>
+          <a href="si-pool.html"><span class="dd-dot" style="background:var(--pool)"></span>SI Pool</a>
+          <a href="/shelly"><span class="dd-dot" style="background:var(--gateway)"></span>Works with Shelly</a>
         </div>
       </li>
-      <li><a href="ecm.html">ECM</a></li>
-      <li><a href="learn.html">Learn</a></li>
-      <li><a href="/videos">Videos</a></li>
-      <li><a href="docs.html">Documents</a></li>
+      <li>
+        <button class="nav-link" aria-haspopup="true">Learn ▾</button>
+        <div class="nav-dropdown">
+          <a href="ecm.html">How ECM works</a>
+          <a href="learn.html">Guides</a>
+          <a href="/videos">Videos</a>
+          <a href="docs.html">Documents and manuals</a>
+        </div>
+      </li>
       <li><a href="/installers">Installers</a></li>
-      <li><a href="index.html#contact">Contact</a></li>
-      <li><a href="https://portal.solaire-intelligence.co.za/login">⬡ Portal Login</a></li>
+      <li><a href="/#contact">Contact</a></li>
+      <li class="nav-mobile-only"><a href="https://portal.solaire-intelligence.co.za/login">⬡ Portal login</a></li>
     </ul>
     <div class="nav-spacer"></div>
     <a href="cart.html" id="navCartBtn" class="nav-cart-btn" aria-label="Cart">
@@ -209,7 +215,7 @@
       or email <a href="mailto:sales@solairesa.co.za" style="color:var(--gateway);">sales@solairesa.co.za</a>.
     </p>
     <div style="display:flex;gap:12px;flex-wrap:wrap;">
-      <a class="btn btn-primary" style="background:linear-gradient(135deg,var(--gateway),#ffcc44);color:#0b1220;border:none;" href="/si-gateway#buy">Buy the SI Gateway — R1,850 →</a>
+      <a class="btn btn-primary" style="background:linear-gradient(135deg,var(--gateway),#ffcc44);color:#0b1220;border:none;" href="/shop#si-gateway">Buy the SI Gateway — R1,850 →</a>
       <a class="btn btn-ghost" href="/sunsynk-wifi-dongle-alternative">SI Gateway vs the WiFi dongle →</a>
     </div>
   </div>
@@ -227,6 +233,7 @@
     <div class="footer-col">
       <h4>Products</h4>
       <ul>
+        <li><a href="/shop">Shop</a></li>
         <li><a href="si-gateway.html">SI Gateway</a></li>
         <li><a href="si-pool.html">SI Pool</a></li>
         <li><a href="si-water.html">SI Water</a></li>

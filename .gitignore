@@ -20,3 +20,10 @@ assets/_thumbs/
 # Netlify CLI scratch
 deno.lock
 .netlify/
+
+# Scene generator (scripts/scenes/build.sh)
+scripts/scenes/node_modules/
+scripts/scenes/out/
+scripts/scenes/.render.*
+scripts/scenes/.tw.config.cjs
+scripts/scenes/.in.css

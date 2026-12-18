@@ -56,23 +56,29 @@
       <span class="nav-name">Solaire <span>Intelligence</span></span>
     </a>
     <ul class="nav-links" id="navLinks">
+      <li><a href="/shop" class="nav-shop">Shop</a></li>
       <li>
         <button class="nav-link" aria-haspopup="true">Products ▾</button>
         <div class="nav-dropdown">
           <a href="si-gateway.html"><span class="dd-dot" style="background:var(--gateway)"></span>SI Gateway</a>
-          <a href="si-pool.html"><span class="dd-dot" style="background:var(--pool)"></span>SI Pool</a>
-          <a href="si-water.html"><span class="dd-dot" style="background:var(--water)"></span>SI Water</a>
-          <a href="/shelly"><span class="dd-dot" style="background:var(--gateway)"></span>Works with Shelly</a>
           <a href="/smart-pack"><span class="dd-dot" style="background:var(--gateway)"></span>SI Smart Pack</a>
+          <a href="si-water.html"><span class="dd-dot" style="background:var(--water)"></span>SI Water</a>
+          <a href="si-pool.html"><span class="dd-dot" style="background:var(--pool)"></span>SI Pool</a>
+          <a href="/shelly"><span class="dd-dot" style="background:var(--gateway)"></span>Works with Shelly</a>
         </div>
       </li>
-      <li><a href="ecm.html">ECM</a></li>
-      <li><a href="learn.html">Learn</a></li>
-      <li><a href="/videos">Videos</a></li>
-      <li><a href="docs.html">Documents</a></li>
+      <li>
+        <button class="nav-link" aria-haspopup="true">Learn ▾</button>
+        <div class="nav-dropdown">
+          <a href="ecm.html">How ECM works</a>
+          <a href="learn.html">Guides</a>
+          <a href="/videos">Videos</a>
+          <a href="docs.html">Documents and manuals</a>
+        </div>
+      </li>
       <li><a href="/installers">Installers</a></li>
-      <li><a href="index.html#contact">Contact</a></li>
-      <li><a href="https://portal.solaire-intelligence.co.za/login">⬡ Portal Login</a></li>
+      <li><a href="/#contact">Contact</a></li>
+      <li class="nav-mobile-only"><a href="https://portal.solaire-intelligence.co.za/login">⬡ Portal login</a></li>
     </ul>
     <div class="nav-spacer"></div>
     <a href="cart.html" id="navCartBtn" class="nav-cart-btn" aria-label="Cart">
@@ -95,7 +101,7 @@
         again before your battery pays for it. Live power for every load, right in the SI app.
       </p>
       <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:26px;">
-        <a class="btn btn-primary" style="background:linear-gradient(135deg,var(--gateway),#ffcc44);color:#0b1220;border:none;" href="#buy">Choose your pack — from R2,399 →</a>
+        <a class="btn btn-primary" style="background:linear-gradient(135deg,var(--gateway),#ffcc44);color:#0b1220;border:none;" href="/shop#smart-pack">Choose your pack — from R2,399 →</a>
         <a class="btn btn-ghost" href="https://wa.me/27664179672?text=Hi%2C%20I%27m%20interested%20in%20the%20SI%20Smart%20Pack.%0AInverter%20make%20and%20model%3A%20">WhatsApp us →</a>
       </div>
       <p style="font-size:13px;color:var(--muted);margin-top:14px;">Free delivery in South Africa · No subscription · Sunsynk &amp; Deye ready</p>
@@ -164,28 +170,12 @@
       </span>
     </label>
 
-    <div style="margin-top:22px;">
-      <label for="packInverter" style="font-size:12px;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:8px;">Inverter model *</label>
-      <select id="packInverter" style="width:100%;max-width:380px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 14px;color:var(--text);font-size:14px;font-family:var(--sans);">
-        <option value="">Select your inverter…</option>
-        <option value="Sunsynk/Deye 5.5kW single phase">Sunsynk / Deye 5.5 kW — single phase</option>
-        <option value="Sunsynk/Deye 8kW single phase">Sunsynk / Deye 8 kW — single phase</option>
-        <option value="Sunsynk/Deye 10kW single phase">Sunsynk / Deye 10 kW — single phase</option>
-        <option value="Sunsynk/Deye 12kW single phase">Sunsynk / Deye 12 kW — single phase</option>
-        <option value="Sunsynk/Deye 16kW single phase">Sunsynk / Deye 16 kW — single phase</option>
-        <option value="Sunsynk/Deye 12kW three phase">Sunsynk / Deye 12 kW — three phase</option>
-        <option value="Sunsynk/Deye 50kW three phase HV">Sunsynk / Deye 50 kW — three phase (HV)</option>
-        <option value="Other Sunsynk or Deye model">Another Sunsynk or Deye model — we&rsquo;ll confirm before shipping</option>
-      </select>
-      <p id="packError" style="font-size:12px;color:#f87171;margin-top:6px;display:none;">Please select your inverter model.</p>
-    </div>
-
     <div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:24px;">
       <div>
         <div style="font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:0.05em;font-weight:700;">Total incl. VAT</div>
         <div id="packTotal" style="font-family:var(--mono);font-size:40px;font-weight:800;color:var(--gateway);line-height:1.1;">R3,999</div>
       </div>
-      <button id="packAdd" type="button" style="display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,var(--gateway),#ffcc44);color:#0b1220;font-size:16px;font-weight:800;padding:16px 32px;border-radius:var(--radius);border:none;cursor:pointer;letter-spacing:-0.01em;">Add to cart &amp; check out →</button>
+      <button id="packAdd" type="button" style="display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,var(--gateway),#ffcc44);color:#0b1220;font-size:16px;font-weight:800;padding:16px 32px;border-radius:var(--radius);border:none;cursor:pointer;letter-spacing:-0.01em;">Continue in the shop →</button>
     </div>
     <p style="font-size:12px;color:var(--muted);margin-top:12px;">Free delivery in South Africa · Secured by Yoco · Card &amp; instant EFT accepted</p>
     <p class="si-batch-note" data-until="2027-02-01" style="font-size:12.5px;line-height:1.5;color:var(--muted);margin:12px 0 0;padding:10px 12px;border-radius:10px;border:1px solid rgba(74,222,128,0.25);background:rgba(74,222,128,0.06);">🏭 <strong style="color:#4ade80;">New production batch arriving early January.</strong> Planning several installs in the new year? Multi-unit and installer orders are welcome. <a href="https://wa.me/27664179672?text=Hi%2C%20I%27d%20like%20to%20order%20several%20SI%20Smart%20Packs%20from%20the%20January%20batch" style="color:#4ade80;">WhatsApp us</a></p>
@@ -236,7 +226,7 @@
         <div style="font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:0.05em;font-weight:700;">Total incl. VAT</div>
         <div id="shellyTotal" style="font-family:var(--mono);font-size:40px;font-weight:800;color:var(--gateway);line-height:1.1;">R599</div>
       </div>
-      <button id="shellyAdd" type="button" style="display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,var(--gateway),#ffcc44);color:#0b1220;font-size:16px;font-weight:800;padding:16px 32px;border-radius:var(--radius);border:none;cursor:pointer;letter-spacing:-0.01em;">Add to cart &amp; check out →</button>
+      <button id="shellyAdd" type="button" style="display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,var(--gateway),#ffcc44);color:#0b1220;font-size:16px;font-weight:800;padding:16px 32px;border-radius:var(--radius);border:none;cursor:pointer;letter-spacing:-0.01em;">Continue in the shop →</button>
     </div>
     <p style="font-size:12px;color:var(--muted);margin-top:12px;">Ordered in for you: ships in 3–5 business days · Delivery R100 in Gauteng, R150 elsewhere, free with a gateway or pack · Secured by Yoco</p>
   </div>
@@ -257,18 +247,15 @@
   }
   document.querySelectorAll('input[name="shellyPack"]').forEach(function(r){ r.addEventListener('change', update); });
   document.getElementById('shellyAddon').addEventListener('change', update);
+  // How many Shellys is finished in the shop (18 Dec 2026). A ticked add-on goes into the cart now.
   document.getElementById('shellyAdd').addEventListener('click', function(){
-    var cart; try { cart = JSON.parse(localStorage.getItem('si-cart') || '{}'); } catch(e) { cart = {}; }
-    var p = SH[sel()];
-    if (cart[p.product]) cart[p.product].qty++;
-    else cart[p.product] = { price: p.price, color: 'var(--gateway)', label: p.label, qty: 1 };
     if (document.getElementById('shellyAddon').checked) {
+      var cart; try { cart = JSON.parse(localStorage.getItem('si-cart') || '{}'); } catch(e) { cart = {}; }
       if (cart[ADDON.product]) cart[ADDON.product].qty++;
       else cart[ADDON.product] = { price: ADDON.price, color: 'var(--gateway)', label: ADDON.label, qty: 1 };
+      localStorage.setItem('si-cart', JSON.stringify(cart));
     }
-    localStorage.setItem('si-cart', JSON.stringify(cart));
-    if (typeof gtag === 'function') gtag('event', 'add_to_cart', { currency: 'ZAR', value: p.price/100, items: [{ item_name: p.product }] });
-    window.location.href = '/cart';
+    window.location.href = '/shop?qty=' + sel() + '#shelly-1pm';
   });
   update();
 })();
@@ -375,7 +362,7 @@
   <div class="wrap" style="max-width:820px;">
     <p class="section-label">Questions</p>
     <div class="faq">
-      <details><summary>I already have Shelly switches. Do I need the pack?</summary><p>No. Buy the <a href="/si-gateway#buy" style="color:var(--gateway);">SI Gateway on its own</a> and add the Shellys you have from the SI app.</p></details>
+      <details><summary>I already have Shelly switches. Do I need the pack?</summary><p>No. Buy the <a href="/shop#si-gateway" style="color:var(--gateway);">SI Gateway on its own</a> and add the Shellys you have from the SI app.</p></details>
       <details><summary>I already have an SI Gateway. Can I buy just Shellys?</summary><p>Yes. <a href="#shellys" style="color:var(--gateway);">Shellys on their own</a> come singly, in a 2-pack or a 4-pack, with the temperature add-on as an option.</p></details>
       <details><summary>Will it run my geyser?</summary><p>Yes. A standard 3 kW geyser draws about 13 A, inside the Shelly 1PM Gen4&rsquo;s 16 A rating. For anything bigger, the Shelly drives a contactor.</p></details>
       <details><summary>Does it need the internet?</summary><p>No. The gateway and your Shellys talk on your home WiFi, so ECM keeps switching your loads if the internet drops. The app needs internet only to see things when you&rsquo;re away from home.</p></details>
@@ -419,26 +406,15 @@
   }
   document.querySelectorAll('input[name="pack"]').forEach(function(r){ r.addEventListener('change', update); });
   document.getElementById('addonCheck').addEventListener('change', update);
-  document.getElementById('packInverter').addEventListener('change', function(){
-    this.style.borderColor='var(--line)'; document.getElementById('packError').style.display='none';
-  });
+  // The pack and inverter are finished in the shop (18 Dec 2026). A ticked add-on goes into the cart now.
   document.getElementById('packAdd').addEventListener('click', function(){
-    var inv = document.getElementById('packInverter');
-    if (!inv.value) {
-      inv.style.borderColor='#f87171'; document.getElementById('packError').style.display='block';
-      inv.scrollIntoView({behavior:'smooth',block:'center'}); inv.focus(); return;
-    }
-    var cart; try { cart = JSON.parse(localStorage.getItem('si-cart') || '{}'); } catch(e) { cart = {}; }
-    var p = PACKS[sel()], key = p.product + '::' + inv.value;
-    if (cart[key]) cart[key].qty++;
-    else cart[key] = { price: p.price, color: 'var(--gateway)', label: p.label, variant: inv.value, qty: 1 };
     if (document.getElementById('addonCheck').checked) {
+      var cart; try { cart = JSON.parse(localStorage.getItem('si-cart') || '{}'); } catch(e) { cart = {}; }
       if (cart[ADDON.product]) cart[ADDON.product].qty++;
       else cart[ADDON.product] = { price: ADDON.price, color: 'var(--gateway)', label: ADDON.label, qty: 1 };
+      localStorage.setItem('si-cart', JSON.stringify(cart));
     }
-    localStorage.setItem('si-cart', JSON.stringify(cart));
-    if (typeof gtag === 'function') gtag('event', 'add_to_cart', { currency: 'ZAR', value: p.price/100, items: [{ item_name: p.product }] });
-    window.location.href = '/cart';
+    window.location.href = '/shop?pack=' + sel() + '#smart-pack';
   });
   update();
 })();
@@ -456,6 +432,7 @@
     <div class="footer-col">
       <h4>Products</h4>
       <ul>
+        <li><a href="/shop">Shop</a></li>
         <li><a href="si-gateway.html">SI Gateway</a></li>
         <li><a href="si-pool.html">SI Pool</a></li>
         <li><a href="si-water.html">SI Water</a></li>

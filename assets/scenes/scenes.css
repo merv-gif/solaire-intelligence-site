@@ -1,0 +1,97 @@
+/* ════════════════════════════════════════════════════════════════════════
+   SI app scenes on the website (18 Dec 2026).
+   The SI app's own live diagrams (SI Portal: EnergyFlow, WaterFlow, PoolFlow,
+   RelayFlow) rendered with demo numbers. Animated with SVG alone (SMIL), so no
+   script. Generated from solaire-portal: regenerate rather than hand-edit.
+   ════════════════════════════════════════════════════════════════════════ */
+.si-scene {
+  color: rgb(var(--si-zinc-300));
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color-scheme: dark;
+
+    /* Zinc ramp — "petrol ink" (23 Nov 2026). Same lightness steps as
+       Tailwind's zinc so every contrast pairing in the app still holds,
+       but tinted toward the logo's petrol instead of near-black: the
+       night theme reads deep blue-green, not black. */
+    --si-zinc-50: 248 250 250;
+    --si-zinc-100: 241 244 245;
+    --si-zinc-200: 226 232 234;
+    --si-zinc-300: 205 214 218;
+    --si-zinc-400: 157 172 179;
+    --si-zinc-500: 108 126 135;
+    --si-zinc-600: 74 92 102;
+    --si-zinc-700: 53 70 80;
+    --si-zinc-800: 34 49 58;
+    --si-zinc-900: 23 35 40;
+    --si-zinc-950: 13 21 25;
+
+    /* SI petrol tints used as text/rings on dark surfaces */
+    --si-brand-200: 168 209 225;
+    --si-brand-300: 116 180 207;
+    --si-brand-400: 86 163 196;
+
+    /* Accent tints — Tailwind defaults */
+    --si-amber-200: 253 230 138;
+    --si-amber-300: 252 211 77;
+    --si-amber-400: 251 191 36;
+    --si-red-300: 252 165 165;
+    --si-red-400: 248 113 113;
+    --si-emerald-300: 110 231 183;
+    --si-emerald-400: 52 211 153;
+    --si-green-400: 74 222 128;
+    --si-orange-400: 251 146 60;
+    --si-blue-300: 147 197 253;
+    --si-blue-400: 96 165 250;
+    --si-cyan-300: 103 232 249;
+    --si-cyan-400: 34 211 238;
+    --si-teal-300: 94 234 212;
+    --si-yellow-200: 254 240 138;
+    --si-yellow-300: 253 224 71;
+    --si-yellow-400: 250 204 21;
+    --si-violet-200: 221 214 254;
+    --si-violet-300: 196 181 253;
+    --si-violet-400: 167 139 250;
+
+    /* Inline-style tokens (gauges, chips) */
+    --si-ring-track: #22313a;
+    --si-surface-muted: #22313a;
+    --si-border-muted: #354650;
+
+    /* App background + browser chrome. Flat — the amber glow at the top
+       of every page was the most "AI template" thing in the app. */
+    --si-grad-app: #0d1519;
+    --si-theme-bar: #0d1519;
+}
+.si-scene .absolute{position:absolute}.si-scene .relative{position:relative}.si-scene .inset-0{inset:0}.si-scene .inset-y-0{top:0;bottom:0}.si-scene .bottom-1{bottom:.25rem}.si-scene .left-0{left:0}.si-scene .left-1{left:.25rem}.si-scene .left-1\/2{left:50%}.si-scene .left-\[27\%\]{left:27%}.si-scene .left-\[50\%\]{left:50%}.si-scene .left-\[73\%\]{left:73%}.si-scene .right-1{right:.25rem}.si-scene .top-1{top:.25rem}.si-scene .top-\[62\%\]{top:62%}.si-scene .top-\[76\%\]{top:76%}.si-scene .mt-1{margin-top:.25rem}.si-scene .h-\[3px\]{height:3px}.si-scene .h-full{height:100%}.si-scene .w-full{width:100%}.si-scene .max-w-\[30\%\]{max-width:30%}.si-scene .-translate-x-1\/2{--tw-translate-x:-50%}.si-scene .-translate-x-1\/2,.si-scene .transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.si-scene .select-none{-webkit-user-select:none;-moz-user-select:none;user-select:none}.si-scene .overflow-hidden,.si-scene .truncate{overflow:hidden}.si-scene .truncate{text-overflow:ellipsis;white-space:nowrap}.si-scene .rounded-full{border-radius:9999px}.si-scene .rounded-lg{border-radius:.5rem}.si-scene .border{border-width:1px}.si-scene .border-zinc-800{--tw-border-opacity:1;border-color:rgb(var(--si-zinc-800)/var(--tw-border-opacity,1))}.si-scene .bg-zinc-800{--tw-bg-opacity:1;background-color:rgb(var(--si-zinc-800)/var(--tw-bg-opacity,1))}.si-scene .bg-zinc-900\/85{background-color:rgb(var(--si-zinc-900)/.85)}.si-scene .px-2{padding-left:.5rem;padding-right:.5rem}.si-scene .px-2\.5{padding-left:.625rem;padding-right:.625rem}.si-scene .px-3{padding-left:.75rem;padding-right:.75rem}.si-scene .py-1{padding-top:.25rem;padding-bottom:.25rem}.si-scene .py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.si-scene .text-center{text-align:center}.si-scene .font-mono{font-family:JetBrains Mono,Fira Code,Cascadia Code,Menlo,monospace}.si-scene .text-\[0\.5625rem\]{font-size:.5625rem}.si-scene .text-sm{font-size:.875rem;line-height:1.25rem}.si-scene .text-xs{font-size:.75rem;line-height:1rem}.si-scene .font-bold{font-weight:700}.si-scene .font-medium{font-weight:500}.si-scene .font-normal{font-weight:400}.si-scene .font-semibold{font-weight:600}.si-scene .uppercase{text-transform:uppercase}.si-scene .leading-tight{line-height:1.25}.si-scene .tracking-widest{letter-spacing:.1em}.si-scene .text-cyan-400{--tw-text-opacity:1;color:rgb(var(--si-cyan-400)/var(--tw-text-opacity,1))}.si-scene .text-emerald-400{--tw-text-opacity:1;color:rgb(var(--si-emerald-400)/var(--tw-text-opacity,1))}.si-scene .text-orange-400{--tw-text-opacity:1;color:rgb(var(--si-orange-400)/var(--tw-text-opacity,1))}.si-scene .text-zinc-100{--tw-text-opacity:1;color:rgb(var(--si-zinc-100)/var(--tw-text-opacity,1))}.si-scene .text-zinc-200{--tw-text-opacity:1;color:rgb(var(--si-zinc-200)/var(--tw-text-opacity,1))}.si-scene .text-zinc-300{--tw-text-opacity:1;color:rgb(var(--si-zinc-300)/var(--tw-text-opacity,1))}.si-scene .text-zinc-400{--tw-text-opacity:1;color:rgb(var(--si-zinc-400)/var(--tw-text-opacity,1))}.si-scene .text-zinc-500{--tw-text-opacity:1;color:rgb(var(--si-zinc-500)/var(--tw-text-opacity,1))}.si-scene .text-zinc-600{--tw-text-opacity:1;color:rgb(var(--si-zinc-600)/var(--tw-text-opacity,1))}.si-scene .text-zinc-700{--tw-text-opacity:1;color:rgb(var(--si-zinc-700)/var(--tw-text-opacity,1))}.si-scene .text-zinc-800{--tw-text-opacity:1;color:rgb(var(--si-zinc-800)/var(--tw-text-opacity,1))}.si-scene .backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.si-scene .transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.si-scene .duration-700{transition-duration:.7s}
+
+/* The app's card, dark in either site theme (it is a picture of the app) */
+.app-card { background: #0d1519; border: 1px solid #22313a; border-radius: 18px; padding: 14px 14px 10px; box-shadow: 0 18px 40px rgba(0,0,0,.28); }
+.app-card-head { display: flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #8aa0ab; margin: 0 2px 8px; }
+.app-card-head .demo { margin-left: auto; font-weight: 600; letter-spacing: .04em; color: #5d727c; }
+.app-live { width: 7px; height: 7px; border-radius: 50%; background: #10b981; flex: none; animation: app-live 2s ease-in-out infinite; }
+@keyframes app-live { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+@media (prefers-reduced-motion: reduce) { .app-live { animation: none; } }
+
+/* Home page: gateway on top, water and pool under it */
+.si-dash { display: grid; gap: 12px; width: min(560px, 100%); }
+@media (min-width: 769px) { .hero-dash { width: 470px; } .si-dash { width: 470px; } .si-dash > .app-card .si-scene { zoom: .88; } .si-dash-row .si-scene { zoom: .52; } }
+.si-dash-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.si-dash .app-card { padding: 10px 10px 6px; border-radius: 16px; }
+@media (max-width: 768px) { .hero-dash { margin-top: 32px; } .si-dash { width: 100%; } }
+
+/* Product pages: one scene under the hero */
+.scene-section .scene-card { max-width: 760px; margin: 0 auto; }
+.scene-section .scene-intro { text-align: center; max-width: 640px; margin: 0 auto 22px; }
+.scene-section .scene-intro h2 { font-size: clamp(22px, 3vw, 30px); font-weight: 800; letter-spacing: -0.02em; margin: 6px 0 8px; }
+.scene-section .scene-intro p { color: var(--muted); font-size: 15px; line-height: 1.6; margin: 0; }
+
+/* The app's labels are sized for a phone screen, so the small dashboard cards (and the
+   gateway card on a phone) are shown as scaled-down miniatures of the real thing. */
+.si-dash-row .app-card-head .demo { display: none; }
+.si-dash-row .si-scene { zoom: .6; }
+@media (max-width: 768px) {
+  .si-dash .si-scene { zoom: .78; }
+  .si-dash-row .si-scene { zoom: .46; }
+  .si-dash-row .app-card-head { font-size: 10px; letter-spacing: .05em; }
+  .scene-section .si-scene { zoom: .8; }
+}

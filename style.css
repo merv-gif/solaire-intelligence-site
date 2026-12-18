@@ -787,3 +787,7 @@ footer {
   .report-frame { max-width: 420px; margin: 0 auto; }
   .report-frame img { transform: none; }
 }
+
+/* Menu (18 Dec 2026): portal login sits in the burger menu on phones only (the button is hidden there) */
+.nav-links > li.nav-mobile-only { display: none; }
+@media (max-width: 768px) { .nav-links > li.nav-mobile-only { display: block; } }

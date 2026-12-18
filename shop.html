@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shop — Solaire Intelligence</title>
+  <meta name="description" content="Buy the SI Gateway, SI Smart Pack, SI Water, SI Pool and Shelly switches. Prices incl. VAT, secure checkout by Yoco, delivery across South Africa." />
+  <link rel="canonical" href="https://solaire-intelligence.co.za/shop" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .shop-wrap { max-width: var(--max-w); margin: 0 auto; padding: 40px 24px 80px; }
+    .shop-head h1 { font-size: clamp(26px, 4vw, 38px); font-weight: 800; letter-spacing: -0.02em; margin: 6px 0 10px; }
+    .shop-sub { color: var(--muted); font-size: 15px; line-height: 1.6; max-width: 640px; margin: 0 0 22px; }
+    .shop-filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 26px; }
+    .chip { background: var(--panel); border: 1px solid var(--line); color: var(--muted); font: 600 14px var(--sans); text-transform: none; letter-spacing: 0; padding: 8px 16px; border-radius: 99px; cursor: pointer; }
+    .chip:hover { color: var(--text); border-color: var(--accent); }
+    .chip.is-on { background: var(--panel-2); color: var(--text); border-color: var(--accent); }
+
+    .shop-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 18px; }
+    .tile { --c: var(--gateway); display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; scroll-margin-top: calc(var(--nav-h) + 16px); transition: border-color .15s; }
+    .tile:hover, .tile:target { border-color: var(--c); }
+    .tile[hidden] { display: none; }
+    .tile-img { position: relative; aspect-ratio: 4 / 3; background: var(--bg); display: flex; align-items: center; justify-content: center; border-bottom: 1px solid var(--line); }
+    .tile-img { overflow: hidden; }
+    .tile-img picture { display: block; width: 100%; height: 100%; }
+    .tile-img img { display: block; width: 100%; height: 100%; object-fit: contain; padding: 14px; box-sizing: border-box; }
+    .tile-flag { position: absolute; top: 12px; left: 12px; background: var(--c); color: #0b1220; font: 800 11px var(--sans); letter-spacing: .04em; text-transform: uppercase; padding: 4px 9px; border-radius: 99px; }
+    .tile-body { display: flex; flex-direction: column; gap: 10px; padding: 18px; flex: 1; }
+    .tile-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .tile-cat { font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--c); }
+    .stock { font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 99px; border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
+    .stock.in { color: var(--ok); border-color: rgba(60,224,143,.35); }
+    .stock.low { color: var(--warn); border-color: rgba(255,181,71,.4); }
+    .stock.out, .stock.order { color: var(--muted); }
+    .tile h2 { font-size: 19px; font-weight: 800; letter-spacing: -0.01em; margin: 0; }
+    .tile-line { color: var(--muted); font-size: 14px; line-height: 1.5; margin: 0; }
+    .tile-price { font-family: var(--mono); font-size: 28px; font-weight: 800; color: var(--text); line-height: 1.1; margin-top: 4px; }
+    .tile-price small { font-family: var(--sans); font-size: 12px; font-weight: 600; color: var(--muted); margin-left: 6px; }
+    .tile-ship { font-size: 12.5px; color: var(--muted); margin: -4px 0 0; }
+    .tile label.opt { font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); display: block; margin-bottom: 6px; }
+    .tile select { width: 100%; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; color: var(--text); font: 14px var(--sans); }
+    .tile select.bad { border-color: #f87171; }
+    .tile .err { font-size: 12px; color: #f87171; margin: 6px 0 0; }
+    .tile-actions { display: flex; align-items: center; gap: 12px; margin-top: auto; padding-top: 6px; }
+    .add { flex: 1; background: var(--c); color: #0b1220; font: 800 15px var(--sans); padding: 13px 16px; border: none; border-radius: 10px; cursor: pointer; }
+    .add:hover { filter: brightness(1.08); }
+    .more { font-size: 14px; font-weight: 600; color: var(--muted); text-decoration: none; white-space: nowrap; }
+    .more:hover { color: var(--text); }
+    .shop-foot { color: var(--muted); font-size: 14px; line-height: 1.6; margin-top: 36px; max-width: 720px; }
+    .shop-foot a { color: var(--accent); }
+
+    .shop-toast { position: fixed; right: 20px; bottom: 20px; z-index: 9999; display: flex; align-items: center; gap: 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; font-size: 14px; font-weight: 600; color: var(--text); box-shadow: var(--shadow); opacity: 0; pointer-events: none; transform: translateY(8px); transition: opacity .2s, transform .2s; }
+    .shop-toast.show { opacity: 1; pointer-events: auto; transform: none; }
+    .shop-toast a { color: var(--accent); font-weight: 800; text-decoration: none; }
+    @media (max-width: 520px) { .shop-toast { left: 12px; right: 12px; } }
+    .nav-links a.nav-shop { color: var(--text); font-weight: 700; }
+  </style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-17542095019"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'AW-17542095019');
+  gtag('config', 'AW-18387154604'); // Solaire Power Systems 679-031-6356 (SI Gateway campaign)
+</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-TZGPQ1FGH1"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag("js", new Date());
+  gtag("config", "G-TZGPQ1FGH1");
+</script>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a class="nav-brand" href="index.html">
+      <img src="/assets/si-logo.png" alt="SI" style="width:36px;height:36px;object-fit:contain;flex-shrink:0;" />
+      <span class="nav-name">Solaire <span>Intelligence</span></span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="/shop" class="nav-shop active">Shop</a></li>
+      <li>
+        <button class="nav-link" aria-haspopup="true">Products ▾</button>
+        <div class="nav-dropdown">
+          <a href="si-gateway.html"><span class="dd-dot" style="background:var(--gateway)"></span>SI Gateway</a>
+          <a href="/smart-pack"><span class="dd-dot" style="background:var(--gateway)"></span>SI Smart Pack</a>
+          <a href="si-water.html"><span class="dd-dot" style="background:var(--water)"></span>SI Water</a>
+          <a href="si-pool.html"><span class="dd-dot" style="background:var(--pool)"></span>SI Pool</a>
+          <a href="/shelly"><span class="dd-dot" style="background:var(--gateway)"></span>Works with Shelly</a>
+        </div>
+      </li>
+      <li>
+        <button class="nav-link" aria-haspopup="true">Learn ▾</button>
+        <div class="nav-dropdown">
+          <a href="ecm.html">How ECM works</a>
+          <a href="learn.html">Guides</a>
+          <a href="/videos">Videos</a>
+          <a href="docs.html">Documents and manuals</a>
+        </div>
+      </li>
+      <li><a href="/installers">Installers</a></li>
+      <li><a href="/#contact">Contact</a></li>
+      <li class="nav-mobile-only"><a href="https://portal.solaire-intelligence.co.za/login">⬡ Portal login</a></li>
+    </ul>
+    <div class="nav-spacer"></div>
+    <a class="nav-cart-btn" href="cart.html" aria-label="Cart">
+      🛒 <span class="cart-label">Cart</span> <span class="nav-cart-badge" id="navBadge"></span>
+    </a>
+    <a class="nav-cta" href="https://portal.solaire-intelligence.co.za/login">⬡ Portal Login</a>
+    <button class="nav-burger" id="navBurger" aria-label="Menu">☰</button>
+  </div>
+</nav>
+
+<main class="shop-wrap">
+  <header class="shop-head">
+    <p class="section-label">Shop</p>
+    <h1>Everything SI sells, in one place</h1>
+    <p class="shop-sub">Prices include VAT. Pay by card, Apple Pay, Google Pay or instant EFT, secured by Yoco. Each product's page has the full details.</p>
+    <div class="shop-filters" role="group" aria-label="Show">
+      <button type="button" class="chip is-on" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" class="chip" data-filter="solar" aria-pressed="false">Solar</button>
+      <button type="button" class="chip" data-filter="water" aria-pressed="false">Water and pool</button>
+      <button type="button" class="chip" data-filter="switch" aria-pressed="false">Switches and add-ons</button>
+    </div>
+  </header>
+
+  <div class="shop-grid" id="shopGrid"></div>
+
+  <p class="shop-foot">Not sure what fits your setup? Ask Maria (bottom right), WhatsApp us on <a href="https://wa.me/27664179672?text=Hi%2C%20I%27m%20looking%20at%20the%20SI%20shop%20and%20have%20a%20question.">066 417 9672</a> or email <a href="mailto:sales@solairesa.co.za">sales@solairesa.co.za</a>. Installers: <a href="/installers">apply for installer pricing</a>.</p>
+</main>
+
+<div class="shop-toast" id="shopToast" role="status" aria-live="polite"></div>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a class="nav-brand" href="index.html" style="margin-bottom:12px;display:inline-flex;">
+        <img src="/assets/si-logo.png" alt="SI" style="width:36px;height:36px;object-fit:contain;flex-shrink:0;" />
+        <span class="nav-name" style="margin-left:10px;">Solaire <span>Intelligence</span></span>
+      </a>
+      <p>Local-first infrastructure intelligence for South African homes.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Products</h4>
+      <ul>
+        <li><a href="/shop">Shop</a></li>
+        <li><a href="si-gateway.html">SI Gateway</a></li>
+        <li><a href="si-pool.html">SI Pool</a></li>
+        <li><a href="si-water.html">SI Water</a></li>
+        <li><a href="/shelly">Works with Shelly</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Resources</h4>
+      <ul>
+        <li><a href="learn.html">Learning Centre</a></li>
+        <li><a href="/sunsynk-wifi-dongle-alternative">Sunsynk dongle alternative</a></li>
+        <li><a href="/smart-pack">SI Smart Pack</a></li>
+        <li><a href="/sunsynk-deye-home-assistant">Home Assistant guide</a></li>
+        <li><a href="/videos">Videos</a></li>
+        <li><a href="docs.html">Documents</a></li>
+        <li><a href="https://portal.solaire-intelligence.co.za/login">Portal Login</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="index.html#contact">Contact</a></li>
+        <li><a href="mailto:sales@solairesa.co.za">sales@solairesa.co.za</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Solaire Intelligence · Made in South Africa</span>
+    <span><a href="/privacy" style="color:var(--muted);text-decoration:none;">Privacy Policy</a> · solaire-intelligence.co.za</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // The shop (18 Dec 2026). Prices here are a fallback only: they are refreshed from
+  // /.netlify/functions/prices (lib/prices.js), and checkout always charges the server's price.
+  var INVERTERS = [
+    ['Sunsynk/Deye 5.5kW single phase', 'Sunsynk / Deye 5.5 kW: single phase'],
+    ['Sunsynk/Deye 8kW single phase', 'Sunsynk / Deye 8 kW: single phase'],
+    ['Sunsynk/Deye 10kW single phase', 'Sunsynk / Deye 10 kW: single phase'],
+    ['Sunsynk/Deye 12kW single phase', 'Sunsynk / Deye 12 kW: single phase'],
+    ['Sunsynk/Deye 16kW single phase', 'Sunsynk / Deye 16 kW: single phase'],
+    ['Sunsynk/Deye 12kW three phase', 'Sunsynk / Deye 12 kW: three phase'],
+    ['Sunsynk/Deye 50kW three phase HV', 'Sunsynk / Deye 50 kW: three phase (HV)'],
+    ['Other Sunsynk or Deye model', "Another Sunsynk or Deye model (we'll confirm before shipping)"]
+  ];
+  var PRICE = {
+    'SI Gateway': 185000, 'SI Water': 789900, 'SI Pool': 720000,
+    'SI Smart Pack (1 Shelly)': 239900, 'SI Smart Pack (2 Shellys)': 289900,
+    'SI Smart Pack (3 Shellys)': 349900, 'SI Smart Pack (4 Shellys)': 399900,
+    'Shelly Temp Add-on': 49900, 'Shelly 1PM Gen4': 59900,
+    'Shelly 1PM Gen4 2-Pack': 114900, 'Shelly 1PM Gen4 4-Pack': 229900
+  };
+  var SMALL = 'Free with a gateway or pack. On its own: R100 in Gauteng, R150 elsewhere.';
+
+  // One tile per product. `options` become a select; `inverter` asks which inverter (the gateway is built to match).
+  var TILES = [
+    { id: 'si-gateway', cat: 'solar', catLabel: 'Solar', color: 'var(--gateway)', flag: 'Free delivery',
+      name: 'SI Gateway', img: '/assets/products/si-gateway-kit-v2',
+      line: 'Live, local monitoring of your Sunsynk or Deye, in the SI app and Home Assistant. No subscription.',
+      ship: 'Free delivery in South Africa.', stock: 'SI Gateway', inverter: true,
+      options: [{ product: 'SI Gateway', label: 'SI Gateway kit', cartLabel: 'SI Gateway Kit' }],
+      more: '/si-gateway.html' },
+    { id: 'smart-pack', cat: 'solar', catLabel: 'Solar', color: 'var(--gateway)', flag: 'Best value',
+      name: 'SI Smart Pack', img: '/assets/products/si-gateway-device-v2',
+      line: 'An SI Gateway with Shelly switches, so your geyser, pool pump or borehole runs on solar.',
+      ship: 'Free delivery in South Africa.', stock: 'SI Gateway', inverter: true, optLabel: 'Pack', start: 3,
+      options: [
+        { product: 'SI Smart Pack (1 Shelly)', label: 'Gateway + 1 Shelly', cartLabel: 'SI Smart Pack · Gateway + 1 Shelly' },
+        { product: 'SI Smart Pack (2 Shellys)', label: 'Gateway + 2 Shellys', cartLabel: 'SI Smart Pack · Gateway + 2 Shellys' },
+        { product: 'SI Smart Pack (3 Shellys)', label: 'Gateway + 3 Shellys', cartLabel: 'SI Smart Pack · Gateway + 3 Shellys' },
+        { product: 'SI Smart Pack (4 Shellys)', label: 'Gateway + 4 Shellys', cartLabel: 'SI Smart Pack · Gateway + 4 Shellys' }
+      ],
+      more: '/smart-pack' },
+    { id: 'si-water', cat: 'water', catLabel: 'Water', color: 'var(--water)',
+      name: 'SI Water', img: '/assets/products/si-relay-assembled',
+      line: 'Tank level, pump control and dry-run protection for borehole and rainwater tanks.',
+      ship: 'Delivery R160.', stock: 'SI Water',
+      options: [{ product: 'SI Water', label: 'SI Water kit', cartLabel: 'SI Water Kit' }],
+      more: '/si-water.html' },
+    { id: 'si-pool', cat: 'water', catLabel: 'Pool', color: 'var(--pool)',
+      name: 'SI Pool', img: '/assets/products/si-relay-enclosed',
+      line: 'Pump, heat pump and light on schedules that follow your solar, with water temperature in the app.',
+      ship: 'Delivery R160.', stock: 'SI Pool',
+      options: [{ product: 'SI Pool', label: 'SI Pool kit', cartLabel: 'SI Pool Kit' }],
+      more: '/si-pool.html' },
+    { id: 'shelly-1pm', cat: 'switch', catLabel: 'Switch', color: 'var(--gateway)',
+      name: 'Shelly 1PM Gen4', img: '/assets/products/shelly/shelly-1pm-gen4',
+      line: 'Switches one load up to 16 A and measures its power. For when you already have an SI Gateway.',
+      ship: SMALL, order: true, optLabel: 'How many',
+      options: [
+        { product: 'Shelly 1PM Gen4', label: '1 × Shelly 1PM Gen4', cartLabel: 'Shelly 1PM Gen4' },
+        { product: 'Shelly 1PM Gen4 2-Pack', label: '2-pack', cartLabel: 'Shelly 1PM Gen4 · 2-pack' },
+        { product: 'Shelly 1PM Gen4 4-Pack', label: '4-pack', cartLabel: 'Shelly 1PM Gen4 · 4-pack' }
+      ],
+      more: '/smart-pack#shellys' },
+    { id: 'shelly-temp', cat: 'switch', catLabel: 'Add-on', color: 'var(--gateway)',
+      name: 'Temperature add-on', img: '/assets/products/shelly/shelly-addon-on-1pm',
+      line: 'Shelly Plus Add-on with a DS18B20 probe. Clips onto a Shelly 1PM Gen4 for geyser, pool or pond temperature.',
+      ship: SMALL, order: true,
+      options: [{ product: 'Shelly Temp Add-on', label: 'Add-on + probe', cartLabel: 'Shelly Plus Add-on + temperature probe' }],
+      more: '/smart-pack#shellys' }
+  ];
+
+  var fmt = function (c) { return 'R' + Math.round(c / 100).toLocaleString('en-ZA').replace(/\s/g, ','); };
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+
+  var params = new URLSearchParams(location.search);
+  var grid = document.getElementById('shopGrid');
+  grid.innerHTML = TILES.map(function (t) {
+    var pick = Math.min(Math.max(parseInt(params.get(t.id === 'smart-pack' ? 'pack' : 'qty') || '', 10) - 1, 0), t.options.length - 1);
+    var start = location.hash === '#' + t.id && !isNaN(pick) ? pick : (t.start || 0);
+    var opts = t.options.length > 1
+      ? '<div><label class="opt" for="o-' + t.id + '">' + esc(t.optLabel || 'Option') + '</label><select id="o-' + t.id + '" data-role="opt">' +
+          t.options.map(function (o, i) { return '<option value="' + i + '"' + (i === start ? ' selected' : '') + '>' + esc(o.label) + ' · ' + fmt(PRICE[o.product]) + '</option>'; }).join('') +
+        '</select></div>'
+      : '';
+    var inv = t.inverter
+      ? '<div><label class="opt" for="i-' + t.id + '">Your inverter</label><select id="i-' + t.id + '" data-role="inv"><option value="">Choose your inverter…</option>' +
+          INVERTERS.map(function (v) { return '<option value="' + esc(v[0]) + '">' + esc(v[1]) + '</option>'; }).join('') +
+        '</select><p class="err" hidden>Choose your inverter first: single-phase and three-phase gateways are built differently.</p></div>'
+      : '';
+    return '<article class="tile" id="' + t.id + '" data-cat="' + t.cat + '" data-start="' + start + '" style="--c:' + t.color + '">' +
+      '<a class="tile-img" href="' + t.more + '" aria-label="' + esc(t.name) + ' details">' +
+        (t.flag ? '<span class="tile-flag">' + esc(t.flag) + '</span>' : '') +
+        '<picture><source srcset="' + t.img + '.webp" type="image/webp"><img src="' + t.img + (t.img.indexOf('addon') > -1 || t.img.indexOf('kit') > -1 ? '.jpg' : '.png') + '" alt="' + esc(t.name) + '" loading="lazy"></picture>' +
+      '</a>' +
+      '<div class="tile-body">' +
+        '<div class="tile-top"><span class="tile-cat">' + esc(t.catLabel) + '</span><span class="stock' + (t.order ? ' order">Ordered in · 3–5 days' : '" data-stock="' + esc(t.stock) + '" hidden>') + '</span></div>' +
+        '<h2>' + esc(t.name) + '</h2>' +
+        '<p class="tile-line">' + esc(t.line) + '</p>' +
+        '<div class="tile-price" data-role="price">' + fmt(PRICE[t.options[start].product]) + '<small>incl. VAT</small></div>' +
+        '<p class="tile-ship">' + esc(t.ship) + '</p>' +
+        opts + inv +
+        '<div class="tile-actions"><button type="button" class="add" data-role="add">Add to cart</button><a class="more" href="' + t.more + '">Details →</a></div>' +
+      '</div></article>';
+  }).join('');
+
+  function tileOf(el) { return TILES.filter(function (t) { return t.id === el.closest('.tile').id; })[0]; }
+  function choice(tile, el) {
+    var sel = el.querySelector('[data-role="opt"]');
+    return tile.options[sel ? parseInt(sel.value, 10) : 0];
+  }
+  function showPrice(el) {
+    var t = tileOf(el);
+    el.querySelector('[data-role="price"]').firstChild.nodeValue = fmt(PRICE[choice(t, el).product]);
+  }
+
+  grid.addEventListener('change', function (e) {
+    var tileEl = e.target.closest('.tile');
+    if (e.target.dataset.role === 'opt') showPrice(tileEl);
+    if (e.target.dataset.role === 'inv' && e.target.value) {
+      e.target.classList.remove('bad');
+      tileEl.querySelector('.err').hidden = true;
+    }
+  });
+
+  grid.addEventListener('click', function (e) {
+    if (!e.target.closest('[data-role="add"]')) return;
+    var tileEl = e.target.closest('.tile');
+    var t = tileOf(tileEl);
+    var o = choice(t, tileEl);
+    var invSel = tileEl.querySelector('[data-role="inv"]');
+    var variant = invSel ? invSel.value : '';
+    if (invSel && !variant) {
+      invSel.classList.add('bad');
+      tileEl.querySelector('.err').hidden = false;
+      invSel.focus();
+      return;
+    }
+    var cart; try { cart = JSON.parse(localStorage.getItem('si-cart') || '{}'); } catch (err) { cart = {}; }
+    var key = variant ? o.product + '::' + variant : o.product;
+    if (cart[key]) cart[key].qty++;
+    else cart[key] = variant
+      ? { price: PRICE[o.product], color: t.color, label: o.cartLabel, variant: variant, qty: 1 }
+      : { price: PRICE[o.product], color: t.color, label: o.cartLabel, qty: 1 };
+    localStorage.setItem('si-cart', JSON.stringify(cart));
+    badge();
+    if (typeof gtag === 'function') gtag('event', 'add_to_cart', { currency: 'ZAR', value: PRICE[o.product] / 100, items: [{ item_name: o.product }] });
+    toast(o.cartLabel + ' added');
+  });
+
+  // Filters
+  document.querySelectorAll('.shop-filters .chip').forEach(function (b) {
+    b.addEventListener('click', function () {
+      document.querySelectorAll('.shop-filters .chip').forEach(function (x) { x.classList.toggle('is-on', x === b); x.setAttribute('aria-pressed', x === b); });
+      var f = b.dataset.filter;
+      grid.querySelectorAll('.tile').forEach(function (el) { el.hidden = f !== 'all' && el.dataset.cat !== f; });
+    });
+  });
+
+  function badge() {
+    var cart; try { cart = JSON.parse(localStorage.getItem('si-cart') || '{}'); } catch (err) { cart = {}; }
+    var n = Object.keys(cart).reduce(function (s, k) { return s + (cart[k].qty || 0); }, 0);
+    var b = document.getElementById('navBadge');
+    if (b) { b.textContent = n; b.style.display = n > 0 ? 'flex' : 'none'; }
+  }
+  var toastTimer;
+  function toast(text) {
+    var el = document.getElementById('shopToast');
+    el.innerHTML = '✓ ' + esc(text) + ' <a href="/cart">View cart →</a>';
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove('show'); }, 4500);
+  }
+  badge();
+
+  // Live prices (same list checkout charges)
+  fetch('/.netlify/functions/prices').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+    if (!d || !d.products) return;
+    d.products.forEach(function (p) { if (PRICE[p.name] !== undefined) PRICE[p.name] = Math.round(p.price_rand * 100); });
+    grid.querySelectorAll('.tile').forEach(function (el) {
+      showPrice(el);
+      var t = tileOf(el);
+      el.querySelectorAll('[data-role="opt"] option').forEach(function (op, i) { op.textContent = t.options[i].label + ' · ' + fmt(PRICE[t.options[i].product]); });
+    });
+  }).catch(function () {});
+
+  // Stock
+  fetch('/.netlify/functions/stock').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+    if (!d) return;
+    var words = { in: 'In stock', low: 'Low stock', out: 'Available to order' };
+    grid.querySelectorAll('[data-stock]').forEach(function (el) {
+      var s = d[el.dataset.stock];
+      if (!s) return;
+      el.className = 'stock ' + (s.status || 'in');
+      el.textContent = words[s.status] || words.in;
+      if (s.status === 'out' && s.lead_time) el.textContent += ' · ' + s.lead_time;
+      el.hidden = false;
+    });
+  }).catch(function () {});
+
+  // Arriving on /shop#si-gateway: bring that tile into view.
+  if (location.hash) { var el = document.getElementById(location.hash.slice(1)); if (el) setTimeout(function () { el.scrollIntoView({ block: 'center' }); }, 50); }
+})();
+</script>
+<script>
+  document.getElementById('navBurger').addEventListener('click', () => {
+    document.getElementById('navLinks').classList.toggle('open');
+  });
+</script>
+<script src="/maria-chat.js" defer></script>
+</body>
+</html>

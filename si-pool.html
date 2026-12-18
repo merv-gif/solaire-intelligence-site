@@ -21,6 +21,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="/assets/scenes/scenes.css" />
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=AW-17542095019"></script>
 <script>
@@ -48,23 +49,29 @@
       <span class="nav-name">Solaire <span>Intelligence</span></span>
     </a>
     <ul class="nav-links" id="navLinks">
+      <li><a href="/shop" class="nav-shop">Shop</a></li>
       <li>
         <button class="nav-link" aria-haspopup="true">Products ▾</button>
         <div class="nav-dropdown">
           <a href="si-gateway.html"><span class="dd-dot" style="background:var(--gateway)"></span>SI Gateway</a>
-          <a href="si-pool.html"><span class="dd-dot" style="background:var(--pool)"></span>SI Pool</a>
-          <a href="si-water.html"><span class="dd-dot" style="background:var(--water)"></span>SI Water</a>
-          <a href="/shelly"><span class="dd-dot" style="background:var(--gateway)"></span>Works with Shelly</a>
           <a href="/smart-pack"><span class="dd-dot" style="background:var(--gateway)"></span>SI Smart Pack</a>
+          <a href="si-water.html"><span class="dd-dot" style="background:var(--water)"></span>SI Water</a>
+          <a href="si-pool.html"><span class="dd-dot" style="background:var(--pool)"></span>SI Pool</a>
+          <a href="/shelly"><span class="dd-dot" style="background:var(--gateway)"></span>Works with Shelly</a>
         </div>
       </li>
-      <li><a href="ecm.html">ECM</a></li>
-      <li><a href="learn.html">Learn</a></li>
-      <li><a href="/videos">Videos</a></li>
-      <li><a href="docs.html">Documents</a></li>
+      <li>
+        <button class="nav-link" aria-haspopup="true">Learn ▾</button>
+        <div class="nav-dropdown">
+          <a href="ecm.html">How ECM works</a>
+          <a href="learn.html">Guides</a>
+          <a href="/videos">Videos</a>
+          <a href="docs.html">Documents and manuals</a>
+        </div>
+      </li>
       <li><a href="/installers">Installers</a></li>
-      <li><a href="index.html#contact">Contact</a></li>
-      <li><a href="https://portal.solaire-intelligence.co.za/login">⬡ Portal Login</a></li>
+      <li><a href="/#contact">Contact</a></li>
+      <li class="nav-mobile-only"><a href="https://portal.solaire-intelligence.co.za/login">⬡ Portal login</a></li>
     </ul>
     <div class="nav-spacer"></div>
     <a href="cart.html" id="navCartBtn" class="nav-cart-btn" aria-label="Cart">
@@ -88,7 +95,7 @@
       Assistant discovery. One IP65 unit. Properly installed. Reliably deployed.
     </p>
     <div class="hero-actions">
-      <a class="btn btn-primary" href="#buy" onclick="event.preventDefault();document.getElementById('buy').scrollIntoView({behavior:'smooth'});" style="background:linear-gradient(135deg,var(--pool),var(--pool-2));color:#041425;">Buy Now →</a>
+      <a class="btn btn-primary" href="/shop#si-pool" style="background:linear-gradient(135deg,var(--pool),var(--pool-2));color:#041425;">Buy Now →</a>
       <a class="btn btn-ghost" href="docs.html">Download installer spec →</a>
     </div>
 
@@ -127,6 +134,20 @@
         </div>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- ── Live in the SI app (the app's own scene, demo figures) ──────────────── -->
+<section class="scene-section">
+  <div class="wrap">
+    <div class="scene-intro">
+      <p class="section-label">Live in the SI app</p>
+      <h2>Your pool, running on solar</h2>
+      <p>Pump, filter, heat pump and water temperature in one picture, with the ECM score deciding when to run.</p>
+    </div>
+    <div class="app-card scene-card"><div class="app-card-head"><span class="app-live"></span>SI Pool<span class="demo">Demo figures</span></div><div class="si-scene"><div class="relative w-full select-none"><div class="relative" style="aspect-ratio:440 / 300"><svg viewBox="0 0 440 300" class="absolute inset-0 w-full h-full" role="img" aria-label="Pool diagram: pump running, heat pump heating, light off"><defs><linearGradient id="pf-water-sipoolR0" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#22d3ee" stop-opacity="0.34"></stop><stop offset="100%" stop-color="#2563eb" stop-opacity="0.42"></stop></linearGradient><radialGradient id="pf-light-sipoolR0"><stop offset="0%" stop-color="#fde68a" stop-opacity="0.85"></stop><stop offset="45%" stop-color="#fde68a" stop-opacity="0.3"></stop><stop offset="100%" stop-color="#fde68a" stop-opacity="0"></stop></radialGradient><radialGradient id="pf-heat-sipoolR0"><stop offset="0%" stop-color="#fb923c" stop-opacity="0.55"></stop><stop offset="100%" stop-color="#fb923c" stop-opacity="0"></stop></radialGradient><clipPath id="pf-clip-sipoolR0"><path d="M 23.8 182 L 28 248 Q 30 262 44 262 L 178 262 Q 192 262 194 248 L 198.2 182 Z"></path></clipPath></defs><line x1="8" y1="170" x2="22" y2="170" stroke="currentColor" stroke-width="1.5" class="text-zinc-700" stroke-linecap="round"></line><line x1="200" y1="170" x2="432" y2="170" stroke="currentColor" stroke-width="1.5" class="text-zinc-700" stroke-linecap="round"></line><g><path d="M 420 170 L 420 284 L 10 284 L 10 204 L 25 204" fill="none" stroke="var(--si-ring-track)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"></path><g><path d="M 420 170 L 420 284 L 10 284 L 10 204 L 25 204" fill="none" stroke="#fb923c" stroke-opacity="0.35" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path><circle r="2.6" fill="#fb923c" style="filter:drop-shadow(0 0 3px #fb923c)"><animateMotion dur="6.5s" begin="-6.50s" repeatCount="indefinite" path="M 420 170 L 420 284 L 10 284 L 10 204 L 25 204"></animateMotion></circle><circle r="2.6" fill="#fb923c" style="filter:drop-shadow(0 0 3px #fb923c)"><animateMotion dur="6.5s" begin="-5.42s" repeatCount="indefinite" path="M 420 170 L 420 284 L 10 284 L 10 204 L 25 204"></animateMotion></circle><circle r="2.6" fill="#fb923c" style="filter:drop-shadow(0 0 3px #fb923c)"><animateMotion dur="6.5s" begin="-4.33s" repeatCount="indefinite" path="M 420 170 L 420 284 L 10 284 L 10 204 L 25 204"></animateMotion></circle><circle r="2.6" fill="#fb923c" style="filter:drop-shadow(0 0 3px #fb923c)"><animateMotion dur="6.5s" begin="-3.25s" repeatCount="indefinite" path="M 420 170 L 420 284 L 10 284 L 10 204 L 25 204"></animateMotion></circle><circle r="2.6" fill="#fb923c" style="filter:drop-shadow(0 0 3px #fb923c)"><animateMotion dur="6.5s" begin="-2.17s" repeatCount="indefinite" path="M 420 170 L 420 284 L 10 284 L 10 204 L 25 204"></animateMotion></circle><circle r="2.6" fill="#fb923c" style="filter:drop-shadow(0 0 3px #fb923c)"><animateMotion dur="6.5s" begin="-1.08s" repeatCount="indefinite" path="M 420 170 L 420 284 L 10 284 L 10 204 L 25 204"></animateMotion></circle></g></g><g><path d="M 23.8 182 L 28 248 Q 30 262 44 262 L 178 262 Q 192 262 194 248 L 198.2 182 Z" fill="url(#pf-water-sipoolR0)" style="transition:all 0.6s ease"></path><g clip-path="url(#pf-clip-sipoolR0)"><ellipse cx="40" cy="242" rx="92" ry="46" fill="url(#pf-light-sipoolR0)" opacity="0" style="transition:opacity 0.8s ease"></ellipse><ellipse cx="30" cy="204" rx="46" ry="26" fill="url(#pf-heat-sipoolR0)" opacity="1" style="transition:opacity 0.8s ease"></ellipse></g><path d="M 26 182 q 9.5 -4 19 0 t 19 0 t 19 0 t 19 0 t 19 0 t 19 0 t 19 0 t 19 0 t 19 0" fill="none" stroke="#22d3ee" stroke-width="1.4" stroke-linecap="round" stroke-opacity="0.85"><animateTransform attributeName="transform" type="translate" values="0 0; -4 0.6; 0 0" dur="3.5s" repeatCount="indefinite"></animateTransform></path><path d="M 22 170 L 28 248 Q 30 262 44 262 L 178 262 Q 192 262 194 248 L 200 170" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" class="text-zinc-500"></path><rect x="14" y="166" width="14" height="6" rx="1.5" style="fill:var(--si-surface-muted)" stroke="currentColor" stroke-width="1" class="text-zinc-500"></rect><rect x="194" y="166" width="14" height="6" rx="1.5" style="fill:var(--si-surface-muted)" stroke="currentColor" stroke-width="1" class="text-zinc-500"></rect><circle cx="28.4" cy="244" r="4.2" fill="var(--si-surface-muted)" stroke="currentColor" stroke-width="1.2" class="text-zinc-500" style="transition:fill 0.6s ease"></circle><text x="110" y="224" text-anchor="middle" font-family="ui-monospace, monospace" font-size="24" font-weight="800" fill="currentColor" class="text-zinc-100">27.5°</text><text x="110" y="243" text-anchor="middle" font-size="10" fill="currentColor" class="text-zinc-300" letter-spacing="0.06em">TARGET 29°</text></g><g><path d="M 192 236 L 206 236 L 206 152 L 214 152" fill="none" stroke="var(--si-ring-track)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"></path><g><path d="M 192 236 L 206 236 L 206 152 L 214 152" fill="none" stroke="#22d3ee" stroke-opacity="0.35" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path><circle r="2.6" fill="#22d3ee" style="filter:drop-shadow(0 0 3px #22d3ee)"><animateMotion dur="2.4s" begin="-2.40s" repeatCount="indefinite" path="M 192 236 L 206 236 L 206 152 L 214 152"></animateMotion></circle><circle r="2.6" fill="#22d3ee" style="filter:drop-shadow(0 0 3px #22d3ee)"><animateMotion dur="2.4s" begin="-1.60s" repeatCount="indefinite" path="M 192 236 L 206 236 L 206 152 L 214 152"></animateMotion></circle><circle r="2.6" fill="#22d3ee" style="filter:drop-shadow(0 0 3px #22d3ee)"><animateMotion dur="2.4s" begin="-0.80s" repeatCount="indefinite" path="M 192 236 L 206 236 L 206 152 L 214 152"></animateMotion></circle></g></g><g><path d="M 228 138 L 228 86 L 309 86 L 309 92" fill="none" stroke="var(--si-ring-track)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"></path><g><path d="M 228 138 L 228 86 L 309 86 L 309 92" fill="none" stroke="#22d3ee" stroke-opacity="0.35" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path><circle r="2.6" fill="#22d3ee" style="filter:drop-shadow(0 0 3px #22d3ee)"><animateMotion dur="2.6s" begin="-2.60s" repeatCount="indefinite" path="M 228 138 L 228 86 L 309 86 L 309 92"></animateMotion></circle><circle r="2.6" fill="#22d3ee" style="filter:drop-shadow(0 0 3px #22d3ee)"><animateMotion dur="2.6s" begin="-1.73s" repeatCount="indefinite" path="M 228 138 L 228 86 L 309 86 L 309 92"></animateMotion></circle><circle r="2.6" fill="#22d3ee" style="filter:drop-shadow(0 0 3px #22d3ee)"><animateMotion dur="2.6s" begin="-0.87s" repeatCount="indefinite" path="M 228 138 L 228 86 L 309 86 L 309 92"></animateMotion></circle></g></g><g><path d="M 317 98 L 330 98 L 330 124 L 340 124" fill="none" stroke="var(--si-ring-track)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"></path><g><path d="M 317 98 L 330 98 L 330 124 L 340 124" fill="none" stroke="#22d3ee" stroke-opacity="0.35" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path><circle r="2.6" fill="#22d3ee" style="filter:drop-shadow(0 0 3px #22d3ee)"><animateMotion dur="1.4s" begin="-1.40s" repeatCount="indefinite" path="M 317 98 L 330 98 L 330 124 L 340 124"></animateMotion></circle><circle r="2.6" fill="#22d3ee" style="filter:drop-shadow(0 0 3px #22d3ee)"><animateMotion dur="1.4s" begin="-0.70s" repeatCount="indefinite" path="M 317 98 L 330 98 L 330 124 L 340 124"></animateMotion></circle></g></g><g><rect x="210" y="167" width="70" height="4" rx="1.5" class="text-zinc-600" fill="currentColor"></rect><rect x="240" y="140" width="36" height="26" rx="6" style="fill:var(--si-surface-muted)" stroke="currentColor" stroke-width="1.5" class="text-zinc-400"></rect><g stroke="currentColor" stroke-width="1" class="text-zinc-600" stroke-linecap="round"><line x1="248" y1="146" x2="248" y2="160"></line><line x1="254" y1="146" x2="254" y2="160"></line><line x1="260" y1="146" x2="260" y2="160"></line></g><circle cx="228" cy="152" r="14" style="fill:var(--si-surface-muted)" stroke="currentColor" stroke-width="1.5" class="text-zinc-400"></circle><g stroke="#22d3ee" stroke-width="1.6" stroke-linecap="round" style="transition:stroke 0.5s ease"><path d="M 228 152 L 228 144
+                        M 228 152 L 235 156
+                        M 228 152 L 221 156"></path><animateTransform attributeName="transform" type="rotate" from="0 228 152" to="360 228 152" dur="0.9s" repeatCount="indefinite"></animateTransform></g><circle cx="269" cy="134" r="3.4" fill="#10b981" fill-opacity="1" style="filter:drop-shadow(0 0 4px #10b981);transition:fill 0.5s ease"></circle></g><g><rect x="292" y="104" width="34" height="62" rx="14" style="fill:var(--si-surface-muted)" stroke="currentColor" stroke-width="1.5" class="text-zinc-400"></rect><rect x="296" y="112" width="26" height="22" rx="8" fill="#22d3ee" fill-opacity="0.22" style="transition:fill-opacity 0.6s ease"></rect><rect x="296" y="134" width="26" height="28" rx="8" fill="#d6b98c" fill-opacity="0.45"></rect><g fill="#a8845a" fill-opacity="0.55"><circle cx="300" cy="146" r="1.1"></circle><circle cx="308" cy="152" r="1.1"></circle><circle cx="316" cy="144" r="1.1"></circle><circle cx="304" cy="158" r="1.1"></circle><circle cx="314" cy="159" r="1.1"></circle><circle cx="311" cy="140" r="1.1"></circle></g><rect x="296" y="134" width="26" height="0" rx="2" fill="#78350f" fill-opacity="0.7" style="transition:height 0.8s ease"></rect><rect x="301" y="92" width="16" height="12" rx="3" style="fill:var(--si-surface-muted)" stroke="currentColor" stroke-width="1.3" class="text-zinc-400"></rect><line x1="309" y1="92" x2="309" y2="88" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="text-zinc-500"></line><g stroke="currentColor" stroke-width="1.5" stroke-linecap="round" class="text-zinc-500"><line x1="298" y1="166" x2="296" y2="170"></line><line x1="320" y1="166" x2="322" y2="170"></line></g><circle cx="319" cy="113" r="3" fill="#10b981" fill-opacity="1" style="filter:drop-shadow(0 0 4px #10b981);transition:fill 0.5s ease"></circle></g><g><rect x="340" y="74" width="88" height="96" rx="8" style="fill:color-mix(in srgb, #fb923c 12%, var(--si-surface-muted));transition:fill 0.6s ease" stroke="currentColor" stroke-width="1.5" class="text-zinc-400"></rect><circle cx="384" cy="114" r="28" fill="none" stroke="currentColor" stroke-width="1.3" class="text-zinc-600"></circle><circle cx="384" cy="114" r="20" fill="none" stroke="currentColor" stroke-width="0.8" class="text-zinc-700"></circle><g fill="#fb923c" fill-opacity="0.75" style="transition:fill 0.5s ease"><path d="M 384 114 C 390 106, 402 100, 406 108 C 400 112, 392 116, 384 114 Z" transform="rotate(0 384 114)"></path><path d="M 384 114 C 390 106, 402 100, 406 108 C 400 112, 392 116, 384 114 Z" transform="rotate(120 384 114)"></path><path d="M 384 114 C 390 106, 402 100, 406 108 C 400 112, 392 116, 384 114 Z" transform="rotate(240 384 114)"></path><animateTransform attributeName="transform" type="rotate" from="0 384 114" to="360 384 114" dur="1.4s" repeatCount="indefinite"></animateTransform></g><circle cx="384" cy="114" r="3.5" fill="currentColor" class="text-zinc-500"></circle><g stroke="currentColor" stroke-width="1" class="text-zinc-600" stroke-linecap="round"><line x1="350" y1="146" x2="350" y2="160"></line><line x1="358" y1="146" x2="358" y2="160"></line><line x1="366" y1="146" x2="366" y2="160"></line><line x1="374" y1="146" x2="374" y2="160"></line><line x1="382" y1="146" x2="382" y2="160"></line><line x1="390" y1="146" x2="390" y2="160"></line><line x1="398" y1="146" x2="398" y2="160"></line><line x1="406" y1="146" x2="406" y2="160"></line><line x1="414" y1="146" x2="414" y2="160"></line></g><circle cx="419" cy="84" r="3.4" fill="#10b981" fill-opacity="1" style="filter:drop-shadow(0 0 4px #10b981);transition:fill 0.5s ease"></circle></g></svg><div class="absolute left-1 top-1 rounded-lg border backdrop-blur-sm text-center px-3 py-1.5" style="background:color-mix(in srgb, #10b981 10%, rgb(var(--si-zinc-900) / 0.85));border-color:#10b98145"><div class="text-[0.5625rem] uppercase tracking-widest text-zinc-500 font-medium leading-tight">ECM</div><div class="font-mono font-bold leading-tight text-sm" style="color:#10b981">17<span class="text-zinc-500 font-normal"> / 20</span></div><div class="text-[0.5625rem] font-semibold leading-tight" style="color:#10b981">Excellent</div><div class="relative h-[3px] rounded-full bg-zinc-800 overflow-hidden mt-1" style="width:72px"><div class="absolute inset-y-0 left-0 rounded-full transition-all duration-700" style="width:85%;background:linear-gradient(to right, #ef4444 0%, #f97316 25%, #f59e0b 50%, #22c55e 75%, #10b981 100%)"></div></div></div><div class="absolute right-1 top-1 rounded-lg border border-zinc-800 bg-zinc-900/85 backdrop-blur-sm px-2.5 py-1.5"><div class="text-[0.5625rem] uppercase tracking-widest text-zinc-500 font-medium leading-tight">Heat pump</div><div class="font-mono font-bold leading-tight text-sm " style="color:#fb923c">1.42 kVA</div><div class="text-[0.5625rem] leading-tight text-orange-400">Heating</div></div><div class="absolute left-[50%] top-[62%] rounded-lg border border-zinc-800 bg-zinc-900/85 backdrop-blur-sm px-2.5 py-1.5"><div class="text-[0.5625rem] uppercase tracking-widest text-zinc-500 font-medium leading-tight">Pump</div><div class="font-mono font-bold leading-tight text-sm " style="color:#22d3ee">780 W</div><div class="text-[0.5625rem] leading-tight text-cyan-400">Running</div></div><div class="absolute left-[73%] top-[62%] rounded-lg border border-zinc-800 bg-zinc-900/85 backdrop-blur-sm px-2.5 py-1.5"><div class="text-[0.5625rem] uppercase tracking-widest text-zinc-500 font-medium leading-tight">Filter</div><div class="font-mono font-bold leading-tight text-sm " style="color:#10b981">Clean</div><div class="text-[0.5625rem] leading-tight text-zinc-500">Flowing freely</div></div></div></div></div></div>
   </div>
 </section>
 
@@ -372,14 +393,9 @@
           </li>
         </ul>
         <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
-          <button onclick="addToCart('SI Pool')"
-             style="display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,var(--pool),var(--pool-2));color:#041425;font-size:16px;font-weight:800;padding:16px 32px;border-radius:var(--radius);border:none;cursor:pointer;letter-spacing:-0.01em;">
-            Add to Cart &nbsp;→
-          </button>
-          <button onclick="openModal()" style="background:none;border:none;color:var(--muted);font-size:13px;cursor:pointer;text-decoration:underline;padding:4px;">Buy directly</button>
+          <a href="/shop#si-pool" style="display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,var(--pool),var(--pool-2));color:#0b1220;font-size:16px;font-weight:800;padding:16px 32px;border-radius:var(--radius);text-decoration:none;letter-spacing:-0.01em;">Buy in the shop &nbsp;→</a>
         </div>
-        <p style="font-size:12px;color:var(--muted);margin-top:12px;">Secured by Yoco · Card &amp; instant EFT accepted</p>
-        <p style="font-size:12px;color:var(--muted);margin-top:4px;">Enter delivery details, then pay securely via Yoco.</p>
+        <p style="font-size:12px;color:var(--muted);margin-top:12px;">Secured by Yoco · Card, Apple Pay, Google Pay &amp; instant EFT</p>
       </div>
       <!-- Device image -->
       <div style="flex-shrink:0;max-width:360px;min-width:220px;">
@@ -419,6 +435,7 @@
     <div class="footer-col">
       <h4>Products</h4>
       <ul>
+        <li><a href="/shop">Shop</a></li>
         <li><a href="si-gateway.html">SI Gateway</a></li>
         <li><a href="si-pool.html">SI Pool</a></li>
         <li><a href="si-water.html">SI Water</a></li>
