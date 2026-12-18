@@ -41,7 +41,8 @@ export function unitsInOrder(meta = {}) {
     if (prod) out[prod] = (out[prod] || 0) + n;
   };
   if (meta.items) {
-    for (const part of String(meta.items).split(/,\s*(?=SI |Shelly )/)) {
+    // Every item starts with a capital (SI …, Shelly …, RJ45 Splitter …), so split before each one.
+    for (const part of String(meta.items).split(/,\s*(?=[A-Z])/)) {
       const m = part.match(/×\s*(\d+)\s*$/);
       add(part.trim(), m ? parseInt(m[1], 10) : 1);
     }

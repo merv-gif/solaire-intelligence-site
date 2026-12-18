@@ -19,7 +19,32 @@ export const PRICES = {
   'Shelly 1PM Gen4':           59900,
   'Shelly 1PM Gen4 2-Pack':   114900,
   'Shelly 1PM Gen4 4-Pack':   229900,
+  // Gateway accessories (18 Dec 2026) — the same price for everyone, trade included.
+  'RJ45 Splitter':             25000,   // parallel inverters onto one gateway
+  'CAN/RS485 Splitter':        45000,   // battery and gateway sharing a combined CAN/485/BMS port
+  'Ethernet Cable':            19000,   // an extra lead, when the one in the box won't do
 };
+
+// Trade desk (18 Dec 2026, Merv): what an approved installer pays, cents incl VAT.
+// Shown excl VAT on the trade desk. Anything not listed here sells at PRICES.
+//   Gateway R1,400 · Water R4,900 · Pool R5,400 · Shellys (and the Shelly add-on) list price less 15%
+//   Smart Packs = gateway trade + the Shellys less 15% (3 Shellys = a 2-pack + a single)
+//   Splitters and cable: the same as everyone.
+const less15 = (c) => Math.round(c * 0.85);
+export const TRADE_PRICES = {
+  'SI Gateway': 140000,
+  'SI Water':   490000,
+  'SI Pool':    540000,
+  'Shelly 1PM Gen4':        less15(59900),    // 50915
+  'Shelly 1PM Gen4 2-Pack': less15(114900),   // 97665
+  'Shelly 1PM Gen4 4-Pack': less15(229900),   // 195415
+  'Shelly Temp Add-on':     less15(49900),    // 42415
+  'SI Smart Pack (1 Shelly)':  140000 + less15(59900),                    // 190915
+  'SI Smart Pack (2 Shellys)': 140000 + less15(114900),                   // 237665
+  'SI Smart Pack (3 Shellys)': 140000 + less15(114900) + less15(59900),   // 288580
+  'SI Smart Pack (4 Shellys)': 140000 + less15(229900),                   // 335415
+};
+export const tradePriceOf = (product) => TRADE_PRICES[product] ?? PRICES[product];
 
 // Delivery, in cents, per product. SI Gateway ships free (launch promo).
 // A mixed cart pays the highest single shipping charge, not the sum.
@@ -38,7 +63,8 @@ export const SHIPPING_BY_PRODUCT = {
 };
 export const DEFAULT_SHIPPING = 16000;
 
-// The temperature add-on and Shellys ride free with anything else in the box.
-export const RIDES_FREE = new Set(['Shelly Temp Add-on', 'Shelly 1PM Gen4', 'Shelly 1PM Gen4 2-Pack', 'Shelly 1PM Gen4 4-Pack']);
+// Small things ride free with anything else in the box.
+export const RIDES_FREE = new Set(['Shelly Temp Add-on', 'Shelly 1PM Gen4', 'Shelly 1PM Gen4 2-Pack', 'Shelly 1PM Gen4 4-Pack',
+  'RJ45 Splitter', 'CAN/RS485 Splitter', 'Ethernet Cable']);
 // Small parcels ship by courier at R100 in Gauteng, R150 elsewhere (15 Dec 2026).
-export const SMALL_PARCEL = new Set(['Shelly Temp Add-on', 'Shelly 1PM Gen4', 'Shelly 1PM Gen4 2-Pack', 'Shelly 1PM Gen4 4-Pack']);
+export const SMALL_PARCEL = new Set([...RIDES_FREE]);

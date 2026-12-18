@@ -1,5 +1,6 @@
 import { recordCheckout, resumeUrlFor } from "./lib/db.js";
-import { PRICES, SHIPPING_BY_PRODUCT, DEFAULT_SHIPPING, RIDES_FREE, SMALL_PARCEL } from "./lib/prices.js";
+import { PRICES, SHIPPING_BY_PRODUCT, DEFAULT_SHIPPING, RIDES_FREE, SMALL_PARCEL, tradePriceOf } from "./lib/prices.js";
+import { installerFromToken } from "./lib/trade.js";
 
 export async function handler(event) {
   if (event.httpMethod !== 'POST') {
@@ -51,14 +52,26 @@ export async function handler(event) {
         return { statusCode: 400, body: JSON.stringify({ error: `Invalid qty for ${item.product}` }) };
       }
     }
+    // Trade desk (18 Dec 2026): an approved installer signed in with their SI app login pays trade.
+    // A trade cart whose sign-in has lapsed is refused, never quietly charged retail.
+    let trade = null;
+    if (body.tradeToken) {
+      trade = await installerFromToken(body.tradeToken).catch(() => null);
+      if (!trade || trade.notInstaller) {
+        return { statusCode: 401, body: JSON.stringify({ error: 'Your trade sign-in has expired. Sign in again on the shop page, then check out.' }) };
+      }
+    }
+    const priceOf = (p) => (trade ? tradePriceOf(p) : PRICES[p]);
     const SHIPPING = shippingFor(items.map((i) => i.product), province);
-    const amount = items.reduce((s, i) => s + PRICES[i.product] * i.qty, 0) + SHIPPING;
+    const amount = items.reduce((s, i) => s + priceOf(i.product) * i.qty, 0) + SHIPPING;
     // The cart as SI POS needs it to raise the invoice (18 Dec 2026): one line per product, price incl VAT.
-    const lines = items.map((i) => ({ product: i.product, variant: i.variant || '', qty: i.qty, unitCents: PRICES[i.product] }));
+    const lines = items.map((i) => ({ product: i.product, variant: i.variant || '', qty: i.qty, unitCents: priceOf(i.product) }));
     const itemSummary = items.map(i => {
       const variantStr = i.variant ? ` (${i.variant})` : '';
       return `${i.product}${variantStr} ×${i.qty}`;
     }).join(', ');
+    // What SI POS and the order mails show. Kept apart from itemSummary, which stock counting reads.
+    const orderLabel = trade ? `${itemSummary} — TRADE: ${trade.company || trade.name || trade.email}` : itemSummary;
 
     const origin = 'https://solaire-intelligence.co.za';
 
@@ -71,7 +84,7 @@ export async function handler(event) {
         body: new URLSearchParams({
           'form-name': 'si-cart-order',
           status: 'CHECKOUT STARTED — payment NOT confirmed. A paid order arrives separately from the Yoco webhook.',
-          items: itemSummary,
+          items: orderLabel,
           total: `R${(amount / 100).toFixed(2)}`,
           name, email, phone, address, city, province, postal_code,
         }).toString(),
@@ -95,6 +108,7 @@ export async function handler(event) {
           cancelUrl:  `${origin}/cart`,
           // lines/shipping ride along so the webhook can still file the order if the checkout row below never saved.
           metadata: { items: itemSummary, name, email, phone, address, city, province, postal_code,
+                      ...(trade ? { trade: trade.company || trade.email } : {}),
                       lines: JSON.stringify(lines), shipping: String(SHIPPING) },
         }),
       });
@@ -107,7 +121,7 @@ export async function handler(event) {
 
       // Order record + the basis for the unpaid-cart nudge. Never blocks the customer.
       if (!IS_LOCAL) await recordCheckout({
-        checkout_id: data.id, items: itemSummary, amount_cents: amount,
+        checkout_id: data.id, items: orderLabel, amount_cents: amount,
         customer_name: name, email, phone, address, city, province, postal_code,
         resume_url: resumeUrlFor(itemSummary), lines, shipping_cents: SHIPPING,
       });

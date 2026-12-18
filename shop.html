@@ -54,6 +54,24 @@
     .shop-toast a { color: var(--accent); font-weight: 800; text-decoration: none; }
     @media (max-width: 520px) { .shop-toast { left: 12px; right: 12px; } }
     .nav-links a.nav-shop { color: var(--text); font-weight: 700; }
+    .tile-note { font-size: 11.5px; color: var(--muted); margin: -4px 0 0; }
+    .tile-price .trade-sub { display: block; font-family: var(--sans); font-size: 12.5px; font-weight: 600; color: var(--muted); margin-top: 4px; }
+    .tile-price .trade-sub s { opacity: .8; }
+    .trade-bar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; background: var(--panel); border: 1px solid var(--gateway); border-radius: 12px; padding: 12px 16px; margin: -6px 0 24px; font-size: 14px; }
+    .trade-bar strong { color: var(--gateway); }
+    .trade-bar button, .trade-link { background: none; border: none; color: var(--accent); font: 600 14px var(--sans); cursor: pointer; padding: 0; text-decoration: underline; }
+    .trade-in { margin: -8px 0 22px; font-size: 14px; color: var(--muted); }
+    .trade-modal { position: fixed; inset: 0; z-index: 10000; background: rgba(4,10,20,.6); display: flex; align-items: center; justify-content: center; padding: 20px; }
+    .trade-modal[hidden] { display: none; }
+    .trade-card { width: min(420px, 100%); background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 24px; box-shadow: var(--shadow); }
+    .trade-card h2 { font-size: 20px; font-weight: 800; margin: 0 0 6px; }
+    .trade-card p { color: var(--muted); font-size: 14px; line-height: 1.55; margin: 0 0 16px; }
+    .trade-card label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin: 0 0 6px; }
+    .trade-card input { width: 100%; box-sizing: border-box; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 11px 12px; color: var(--text); font: 15px var(--sans); margin-bottom: 14px; }
+    .trade-card .err { color: #f87171; font-size: 13px; margin: -4px 0 12px; }
+    .trade-card .row { display: flex; gap: 10px; align-items: center; }
+    .trade-card .go { flex: 1; background: var(--gateway); color: #0b1220; font: 800 15px var(--sans); border: none; border-radius: 10px; padding: 12px; cursor: pointer; }
+    .trade-card .go:disabled { opacity: .6; }
   </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=AW-17542095019"></script>
@@ -125,15 +143,34 @@
       <button type="button" class="chip" data-filter="solar" aria-pressed="false">Solar</button>
       <button type="button" class="chip" data-filter="water" aria-pressed="false">Water and pool</button>
       <button type="button" class="chip" data-filter="switch" aria-pressed="false">Switches and add-ons</button>
+      <button type="button" class="chip" data-filter="acc" aria-pressed="false">Accessories</button>
     </div>
   </header>
 
+  <div id="tradeBox"></div>
   <div class="shop-grid" id="shopGrid"></div>
 
   <p class="shop-foot">Not sure what fits your setup? Ask Maria (bottom right), WhatsApp us on <a href="https://wa.me/27664179672?text=Hi%2C%20I%27m%20looking%20at%20the%20SI%20shop%20and%20have%20a%20question.">066 417 9672</a> or email <a href="mailto:sales@solairesa.co.za">sales@solairesa.co.za</a>. Installers: <a href="/installers">apply for installer pricing</a>.</p>
 </main>
 
 <div class="shop-toast" id="shopToast" role="status" aria-live="polite"></div>
+
+<div class="trade-modal" id="tradeModal" hidden role="dialog" aria-modal="true" aria-labelledby="tradeTitle">
+  <form class="trade-card" id="tradeForm">
+    <h2 id="tradeTitle">Installer sign-in</h2>
+    <p>Use the same email and password as the SI app. Approved SI installers see trade prices, excl. VAT.</p>
+    <label for="tEmail">Email</label>
+    <input id="tEmail" type="email" autocomplete="username" required />
+    <label for="tPass">Password</label>
+    <input id="tPass" type="password" autocomplete="current-password" required />
+    <p class="err" id="tErr" hidden></p>
+    <div class="row">
+      <button type="submit" class="go" id="tGo">Sign in</button>
+      <button type="button" class="trade-link" id="tCancel">Cancel</button>
+    </div>
+    <p style="margin:16px 0 0;font-size:13px;">Not an SI installer yet? <a href="/installers" style="color:var(--accent);">Apply for installer pricing</a>. Forgotten your password? Reset it in the SI app.</p>
+  </form>
+</div>
 
 <footer>
   <div class="footer-inner">
@@ -180,6 +217,7 @@
   </div>
 </footer>
 
+<script src="/assets/trade.js"></script>
 <script>
 (function () {
   // The shop (18 Dec 2026). Prices here are a fallback only: they are refreshed from
@@ -199,7 +237,8 @@
     'SI Smart Pack (1 Shelly)': 239900, 'SI Smart Pack (2 Shellys)': 289900,
     'SI Smart Pack (3 Shellys)': 349900, 'SI Smart Pack (4 Shellys)': 399900,
     'Shelly Temp Add-on': 49900, 'Shelly 1PM Gen4': 59900,
-    'Shelly 1PM Gen4 2-Pack': 114900, 'Shelly 1PM Gen4 4-Pack': 229900
+    'Shelly 1PM Gen4 2-Pack': 114900, 'Shelly 1PM Gen4 4-Pack': 229900,
+    'RJ45 Splitter': 25000, 'CAN/RS485 Splitter': 45000, 'Ethernet Cable': 19000
   };
   var SMALL = 'Free with a gateway or pack. On its own: R100 in Gauteng, R150 elsewhere.';
 
@@ -249,11 +288,42 @@
       line: 'Shelly Plus Add-on with a DS18B20 probe. Clips onto a Shelly 1PM Gen4 for geyser, pool or pond temperature.',
       ship: SMALL, order: true,
       options: [{ product: 'Shelly Temp Add-on', label: 'Add-on + probe', cartLabel: 'Shelly Plus Add-on + temperature probe' }],
-      more: '/smart-pack#shellys' }
+      more: '/smart-pack#shellys' },
+    { id: 'rj45-splitter', cat: 'acc', catLabel: 'Accessory', color: 'var(--accent)', note: true,
+      name: 'RJ45 splitter', img: '/assets/products/accessories/rj45-splitter',
+      line: 'Joins two inverters in parallel to one SI Gateway.',
+      ship: SMALL,
+      options: [{ product: 'RJ45 Splitter', label: 'RJ45 splitter', cartLabel: 'RJ45 splitter' }],
+      more: '/si-gateway' },
+    { id: 'can-rs485-splitter', cat: 'acc', catLabel: 'Accessory', color: 'var(--accent)', note: true,
+      name: 'CAN/RS485 splitter', img: '/assets/products/accessories/can-rs485-splitter',
+      line: 'For inverters with one combined CAN/485 port: the battery and the SI Gateway share it.',
+      ship: SMALL,
+      options: [{ product: 'CAN/RS485 Splitter', label: 'CAN/RS485 splitter', cartLabel: 'CAN/RS485 splitter' }],
+      more: '/si-gateway' },
+    { id: 'ethernet-cable', cat: 'acc', catLabel: 'Accessory', color: 'var(--accent)', svg: true, note: true,
+      name: 'Extra Ethernet cable', img: '/assets/products/accessories/ethernet-cable',
+      line: 'An extra RJ45 lead, for a second inverter or a gateway mounted further away.',
+      ship: SMALL,
+      options: [{ product: 'Ethernet Cable', label: 'Ethernet cable', cartLabel: 'Extra Ethernet cable' }],
+      more: '/si-gateway' }
   ];
 
   var fmt = function (c) { return 'R' + Math.round(c / 100).toLocaleString('en-ZA').replace(/\s/g, ','); };
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+
+  // Trade desk: an approved installer who is signed in sees trade prices, excl. VAT. Checkout charges them.
+  function tradePrice(product) { return window.SITrade ? SITrade.price(product) : null; }
+  function priceHtml(product) {
+    var tp = tradePrice(product), rrp = PRICE[product];
+    if (tp == null) return fmt(rrp) + '<small>incl. VAT</small>';
+    return SITrade.fmt2(SITrade.excl(tp)) + '<small>excl. VAT</small><span class="trade-sub">' + SITrade.fmt2(tp) + ' incl. VAT' +
+      (tp < rrp ? ' · <s>RRP ' + fmt(rrp) + '</s>' : '') + '</span>';
+  }
+  function optLabel(o) {
+    var tp = tradePrice(o.product);
+    return o.label + ' · ' + (tp == null ? fmt(PRICE[o.product]) : SITrade.fmt2(SITrade.excl(tp)) + ' excl.');
+  }
 
   var params = new URLSearchParams(location.search);
   var grid = document.getElementById('shopGrid');
@@ -262,7 +332,7 @@
     var start = location.hash === '#' + t.id && !isNaN(pick) ? pick : (t.start || 0);
     var opts = t.options.length > 1
       ? '<div><label class="opt" for="o-' + t.id + '">' + esc(t.optLabel || 'Option') + '</label><select id="o-' + t.id + '" data-role="opt">' +
-          t.options.map(function (o, i) { return '<option value="' + i + '"' + (i === start ? ' selected' : '') + '>' + esc(o.label) + ' · ' + fmt(PRICE[o.product]) + '</option>'; }).join('') +
+          t.options.map(function (o, i) { return '<option value="' + i + '"' + (i === start ? ' selected' : '') + '>' + esc(optLabel(o)) + '</option>'; }).join('') +
         '</select></div>'
       : '';
     var inv = t.inverter
@@ -273,14 +343,17 @@
     return '<article class="tile" id="' + t.id + '" data-cat="' + t.cat + '" data-start="' + start + '" style="--c:' + t.color + '">' +
       '<a class="tile-img" href="' + t.more + '" aria-label="' + esc(t.name) + ' details">' +
         (t.flag ? '<span class="tile-flag">' + esc(t.flag) + '</span>' : '') +
-        '<picture><source srcset="' + t.img + '.webp" type="image/webp"><img src="' + t.img + (t.img.indexOf('addon') > -1 || t.img.indexOf('kit') > -1 ? '.jpg' : '.png') + '" alt="' + esc(t.name) + '" loading="lazy"></picture>' +
+        (t.svg
+          ? '<picture><img src="' + t.img + '.svg" alt="' + esc(t.name) + '" loading="lazy"></picture>'
+          : '<picture><source srcset="' + t.img + '.webp" type="image/webp"><img src="' + t.img + (t.img.indexOf('addon') > -1 || t.img.indexOf('kit') > -1 ? '.jpg' : '.png') + '" alt="' + esc(t.name) + '" loading="lazy"></picture>') +
       '</a>' +
       '<div class="tile-body">' +
-        '<div class="tile-top"><span class="tile-cat">' + esc(t.catLabel) + '</span><span class="stock' + (t.order ? ' order">Ordered in · 3–5 days' : '" data-stock="' + esc(t.stock) + '" hidden>') + '</span></div>' +
-        '<h2>' + esc(t.name) + '</h2>' +
+        '<div class="tile-top"><span class="tile-cat">' + esc(t.catLabel) + '</span>' + (t.order ? '<span class="stock order">Ordered in · 3–5 days</span>' : t.stock ? '<span class="stock" data-stock="' + esc(t.stock) + '" hidden></span>' : '') + '</div>' +
+        '<h2>' + esc(t.name) + (t.note ? '*' : '') + '</h2>' +
         '<p class="tile-line">' + esc(t.line) + '</p>' +
-        '<div class="tile-price" data-role="price">' + fmt(PRICE[t.options[start].product]) + '<small>incl. VAT</small></div>' +
+        '<div class="tile-price" data-role="price">' + priceHtml(t.options[start].product) + '</div>' +
         '<p class="tile-ship">' + esc(t.ship) + '</p>' +
+        (t.note ? '<p class="tile-note">*Image may differ from the actual device.</p>' : '') +
         opts + inv +
         '<div class="tile-actions"><button type="button" class="add" data-role="add">Add to cart</button><a class="more" href="' + t.more + '">Details →</a></div>' +
       '</div></article>';
@@ -293,7 +366,7 @@
   }
   function showPrice(el) {
     var t = tileOf(el);
-    el.querySelector('[data-role="price"]').firstChild.nodeValue = fmt(PRICE[choice(t, el).product]);
+    el.querySelector('[data-role="price"]').innerHTML = priceHtml(choice(t, el).product);
   }
 
   grid.addEventListener('change', function (e) {
@@ -355,6 +428,39 @@
   }
   badge();
 
+  function repriceAll() {
+    grid.querySelectorAll('.tile').forEach(function (el) {
+      showPrice(el);
+      var t = tileOf(el);
+      el.querySelectorAll('[data-role="opt"] option').forEach(function (op, i) { op.textContent = optLabel(t.options[i]); });
+    });
+  }
+  var modal = document.getElementById('tradeModal');
+  function tradeBox() {
+    var box = document.getElementById('tradeBox');
+    var t = window.SITrade && SITrade.current();
+    box.innerHTML = t
+      ? '<div class="trade-bar"><span>Trade prices for <strong>' + esc(t.installer.company || t.installer.name || t.installer.email) + '</strong>, shown excl. VAT. Checkout charges them incl. VAT.</span><button type="button" id="tradeOut">Sign out</button></div>'
+      : '<p class="trade-in">SI installer? <button type="button" class="trade-link" id="tradeOpen">Sign in for trade prices</button></p>';
+    var o = document.getElementById('tradeOpen'), x = document.getElementById('tradeOut');
+    if (o) o.onclick = function () { modal.hidden = false; document.getElementById('tEmail').focus(); };
+    if (x) x.onclick = function () { SITrade.signOut(); tradeBox(); repriceAll(); toast('Signed out of trade prices'); };
+  }
+  document.getElementById('tCancel').onclick = function () { modal.hidden = true; };
+  modal.addEventListener('click', function (e) { if (e.target === modal) modal.hidden = true; });
+  document.getElementById('tradeForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var go = document.getElementById('tGo'), err = document.getElementById('tErr');
+    go.disabled = true; go.textContent = 'Signing in…'; err.hidden = true;
+    SITrade.signIn(document.getElementById('tEmail').value.trim(), document.getElementById('tPass').value).then(function (r) {
+      go.disabled = false; go.textContent = 'Sign in';
+      if (!r.ok) { err.textContent = (r.data && (r.data.message || r.data.error)) || "That didn't work. Check the email and password."; err.hidden = false; return; }
+      document.getElementById('tPass').value = '';
+      modal.hidden = true; tradeBox(); repriceAll(); toast('Trade prices on');
+    }).catch(function () { go.disabled = false; go.textContent = 'Sign in'; err.textContent = "Can't reach the trade desk. Try again in a minute."; err.hidden = false; });
+  });
+  if (window.SITrade) SITrade.fresh().then(function () { tradeBox(); repriceAll(); }); else tradeBox();
+
   // Live prices (same list checkout charges)
   fetch('/.netlify/functions/prices').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
     if (!d || !d.products) return;
@@ -362,7 +468,7 @@
     grid.querySelectorAll('.tile').forEach(function (el) {
       showPrice(el);
       var t = tileOf(el);
-      el.querySelectorAll('[data-role="opt"] option').forEach(function (op, i) { op.textContent = t.options[i].label + ' · ' + fmt(PRICE[t.options[i].product]); });
+      el.querySelectorAll('[data-role="opt"] option').forEach(function (op, i) { op.textContent = optLabel(t.options[i]); });
     });
   }).catch(function () {});
 

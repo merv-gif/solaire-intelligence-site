@@ -139,6 +139,7 @@
   <div id="cartContent" class="cart-grid">
     <!-- Items -->
     <div>
+      <p id="tradeNote" hidden style="background:var(--panel);border:1px solid var(--gateway);border-radius:10px;padding:10px 14px;font-size:13.5px;margin:0 0 14px;"></p>
       <div id="cartItems"></div>
     </div>
 
@@ -267,6 +268,7 @@
   </div>
 </footer>
 
+<script src="/assets/trade.js"></script>
 <script>
   const PRODUCTS = {
     'SI Gateway': { price: 185000, label: 'SI Gateway Kit',  color: 'var(--gateway)' },
@@ -280,6 +282,9 @@
     'Shelly 1PM Gen4':           { price: 59900,  label: 'Shelly 1PM Gen4',          color: 'var(--gateway)' },
     'Shelly 1PM Gen4 2-Pack':    { price: 114900, label: 'Shelly 1PM Gen4 · 2-pack', color: 'var(--gateway)' },
     'Shelly 1PM Gen4 4-Pack':    { price: 229900, label: 'Shelly 1PM Gen4 · 4-pack', color: 'var(--gateway)' },
+    'RJ45 Splitter':             { price: 25000,  label: 'RJ45 splitter',            color: 'var(--accent)' },
+    'CAN/RS485 Splitter':        { price: 45000,  label: 'CAN/RS485 splitter',       color: 'var(--accent)' },
+    'Ethernet Cable':            { price: 19000,  label: 'Extra Ethernet cable',     color: 'var(--accent)' },
   };
 
   // Delivery per product, in cents. SI Gateway ships free (launch promo).
@@ -290,7 +295,8 @@
     'Shelly 1PM Gen4': 16000, 'Shelly 1PM Gen4 2-Pack': 16000, 'Shelly 1PM Gen4 4-Pack': 16000 };
   const DEFAULT_SHIPPING = 16000;
   // The temperature add-on rides free with anything else in the box (same rule as the server).
-  const RIDES_FREE = new Set(['Shelly Temp Add-on', 'Shelly 1PM Gen4', 'Shelly 1PM Gen4 2-Pack', 'Shelly 1PM Gen4 4-Pack']);
+  const RIDES_FREE = new Set(['Shelly Temp Add-on', 'Shelly 1PM Gen4', 'Shelly 1PM Gen4 2-Pack', 'Shelly 1PM Gen4 4-Pack',
+    'RJ45 Splitter', 'CAN/RS485 Splitter', 'Ethernet Cable']);
   // Small parcels: R100 in Gauteng, R150 elsewhere (same rule as the server).
   const SMALL_PARCEL = RIDES_FREE;
   function provinceNow() { const el = document.querySelector('select[name="province"]'); return el ? el.value : ''; }
@@ -301,6 +307,15 @@
   function fmtPrice(cents) {
     return 'R' + (cents / 100).toLocaleString('en-ZA', { minimumFractionDigits: 0 });
   }
+
+  // Trade desk: a signed-in SI installer pays trade prices. Lines show excl. VAT; checkout charges incl.
+  const trade = () => (window.SITrade ? SITrade.current() : null);
+  function unitOf(key, item) {
+    const base = key.includes('::') ? key.split('::')[0] : key;
+    const tp = window.SITrade ? SITrade.price(base) : null;
+    return tp != null ? tp : item.price;
+  }
+  const money = (cents) => trade() ? SITrade.fmt2(SITrade.excl(cents)) : fmtPrice(cents);
 
   function getCart() {
     try { return JSON.parse(localStorage.getItem('si-cart') || '{}'); } catch { return {}; }
@@ -318,7 +333,7 @@
   function renderCart() {
     const cart = getCart();
     const keys = Object.keys(cart);
-    const total = keys.reduce((s, k) => s + cart[k].price * cart[k].qty, 0);
+    const total = keys.reduce((s, k) => s + unitOf(k, cart[k]) * cart[k].qty, 0);
 
     // Nav badge
     const count = keys.reduce((s, k) => s + cart[k].qty, 0);
@@ -337,7 +352,7 @@
     // Items
     document.getElementById('cartItems').innerHTML = keys.map(k => {
       const item = cart[k];
-      const lineTotal = item.price * item.qty;
+      const lineTotal = unitOf(k, item) * item.qty;
       // Base product name for stock lookup (strip variant suffix if present)
       const baseProduct = k.includes('::') ? k.split('::')[0] : k;
       const s = stockData[baseProduct];
@@ -362,7 +377,7 @@
           <div class="cart-item-name">
             <div style="display:flex;align-items:center;flex-wrap:wrap;">${item.label}${stockBadge}</div>
             ${variantLine}
-            <div style="font-size:12px;color:var(--muted);font-weight:400;margin-top:2px;">${fmtPrice(item.price)} each</div>
+            <div style="font-size:12px;color:var(--muted);font-weight:400;margin-top:2px;">${money(unitOf(k, item))} each${trade() ? ' excl. VAT' : ''}</div>
             ${leadLine}
           </div>
           <div class="qty-ctrl">
@@ -370,7 +385,7 @@
             <span class="qty-num">${item.qty}</span>
             <button class="qty-btn" onclick="setQty('${k}', ${item.qty + 1})">+</button>
           </div>
-          <div class="cart-item-price">${fmtPrice(lineTotal)}</div>
+          <div class="cart-item-price">${money(lineTotal)}</div>
           <button class="remove-btn" onclick="setQty('${k}', 0)" title="Remove">✕</button>
         </div>`;
     }).join('');
@@ -378,7 +393,7 @@
     // Summary
     document.getElementById('summaryLines').innerHTML = keys.map(k => {
       const item = cart[k];
-      return `<div class="summary-row"><span>${item.label} × ${item.qty}</span><span>${fmtPrice(item.price * item.qty)}</span></div>`;
+      return `<div class="summary-row"><span>${item.label} × ${item.qty}</span><span>${money(unitOf(k, item) * item.qty)}</span></div>`;
     }).join('');
     const prods = keys.map(k => k.includes('::') ? k.split('::')[0] : k);
     const others = prods.filter(p => !RIDES_FREE.has(p));
@@ -392,9 +407,26 @@
       shipEl.innerHTML = SHIPPING === 0
         ? '<span style="color:#4ade80;">FREE</span>'
         : (smallOnly && !province) ? '<span style="font-size:12px;">R100 Gauteng · R150 elsewhere</span>'
-        : fmtPrice(SHIPPING);
+        : money(SHIPPING);
     }
-    document.getElementById('summaryTotal').textContent = fmtPrice(total + SHIPPING);
+    const t = trade();
+    const grand = total + SHIPPING;
+    const vatRow = document.getElementById('summaryVat');
+    if (vatRow) vatRow.remove();
+    const tradeNote = document.getElementById('tradeNote');
+    if (t) {
+      const row = document.createElement('div');
+      row.className = 'summary-row'; row.id = 'summaryVat';
+      row.innerHTML = '<span>VAT (15%)</span><span style="font-family:var(--mono);font-weight:600;">' + SITrade.fmt2(grand - SITrade.excl(grand)) + '</span>';
+      shipEl.parentElement.after(row);
+      document.getElementById('summaryTotal').textContent = SITrade.fmt2(grand);
+    } else {
+      document.getElementById('summaryTotal').textContent = fmtPrice(grand);
+    }
+    if (tradeNote) {
+      tradeNote.hidden = !t;
+      if (t) tradeNote.innerHTML = 'Trade prices for <strong>' + (t.installer.company || t.installer.name || t.installer.email).replace(/[&<>"]/g, '') + '</strong>, shown excl. VAT. <a href="/shop" style="color:var(--accent);">Sign out in the shop</a>';
+    }
   }
   // Delivery depends on the province for small parcels — redraw when it changes.
   document.addEventListener('change', (e) => { if (e.target && e.target.name === 'province') renderCart(); });
@@ -453,6 +485,16 @@
       province:    fd.get('province'),
       postal_code: fd.get('postal_code'),
     };
+    if (window.SITrade && SITrade.current()) {
+      const t = await SITrade.fresh();
+      if (!t) {
+        btn.textContent = 'Continue to payment →'; btn.disabled = false;
+        alert('Your trade sign-in has expired. Sign in again in the shop, then come back to the cart.');
+        renderCart();
+        return;
+      }
+      payload.tradeToken = t.session.access_token;
+    }
 
     try {
       const res  = await fetch('/.netlify/functions/create-checkout', {
