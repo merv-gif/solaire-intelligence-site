@@ -242,20 +242,20 @@
     'Shelly 1PM Gen4 2-Pack': 114900, 'Shelly 1PM Gen4 4-Pack': 229900,
     'RJ45 Splitter': 25000, 'CAN/RS485 Splitter': 45000, 'Ethernet Cable': 19000
   };
-  var SMALL = 'Free with a gateway or pack. On its own: R100 in Gauteng, R150 elsewhere.';
+  var SMALL = 'Free shipping with a gateway or Smart Pack. Shipped on its own: R100 in Gauteng, R150 elsewhere.';
 
   // One tile per product. `options` become a select; `inverter` asks which inverter (the gateway is built to match).
   var TILES = [
     { id: 'si-gateway', cat: 'solar', catLabel: 'Solar', color: 'var(--gateway)', flag: 'Free delivery',
       name: 'SI Gateway', img: '/assets/products/si-gateway-kit-v2',
       line: 'Live, local monitoring of your Sunsynk or Deye, in the SI app and Home Assistant. No subscription.',
-      ship: 'Free delivery in South Africa.', stock: 'SI Gateway', inverter: true,
+      ship: 'Free shipping in South Africa.', stock: 'SI Gateway', inverter: true,
       options: [{ product: 'SI Gateway', label: 'SI Gateway kit', cartLabel: 'SI Gateway Kit' }],
       more: '/si-gateway.html' },
     { id: 'smart-pack', cat: 'solar', catLabel: 'Solar', color: 'var(--gateway)', flag: 'Best value',
       name: 'SI Smart Pack', img: '/assets/products/si-gateway-device-v2',
       line: 'An SI Gateway with Shelly switches, so your geyser, pool pump or borehole runs on solar.',
-      ship: 'Free delivery in South Africa.', stock: 'SI Gateway', inverter: true, optLabel: 'Pack', start: 3,
+      ship: 'Free shipping in South Africa.', stock: 'SI Gateway', inverter: true, optLabel: 'Pack', start: 3,
       options: [
         { product: 'SI Smart Pack (1 Shelly)', label: 'Gateway + 1 Shelly', cartLabel: 'SI Smart Pack · Gateway + 1 Shelly' },
         { product: 'SI Smart Pack (2 Shellys)', label: 'Gateway + 2 Shellys', cartLabel: 'SI Smart Pack · Gateway + 2 Shellys' },
@@ -266,13 +266,13 @@
     { id: 'si-water', cat: 'water', catLabel: 'Water', color: 'var(--water)',
       name: 'SI Water', img: '/assets/products/si-relay-assembled',
       line: 'Tank level, pump control and dry-run protection for borehole and rainwater tanks.',
-      ship: 'Delivery R160.', stock: 'SI Water',
+      ship: 'Shipping R160.', stock: 'SI Water',
       options: [{ product: 'SI Water', label: 'SI Water kit', cartLabel: 'SI Water Kit' }],
       more: '/si-water.html' },
     { id: 'si-pool', cat: 'water', catLabel: 'Pool', color: 'var(--pool)',
       name: 'SI Pool', img: '/assets/products/si-relay-enclosed',
       line: 'Pump, heat pump and light on schedules that follow your solar, with water temperature in the app.',
-      ship: 'Delivery R160.', stock: 'SI Pool',
+      ship: 'Shipping R160.', stock: 'SI Pool',
       options: [{ product: 'SI Pool', label: 'SI Pool kit', cartLabel: 'SI Pool Kit' }],
       more: '/si-pool.html' },
     { id: 'shelly-1pm', cat: 'switch', catLabel: 'Switch', color: 'var(--gateway)',
