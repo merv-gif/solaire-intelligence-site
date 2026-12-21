@@ -1,6 +1,10 @@
 // Customer-facing order emails, in the site's brand.
 // Sent through Resend from noreply@solaire-intelligence.co.za, same as the contact form.
 
+// Same line as the shop tiles (shop.html, GATEWAY_WAIT). Set to "" once the new boards are here.
+const GATEWAY_WAIT = "delivery after the holidays";
+const isGateway = (items) => /SI (Gateway|Smart Pack)/i.test(items || "");
+
 const BRAND = {
   bg:      "#0b1220",
   panel:   "#111a2e",
@@ -97,7 +101,7 @@ export function pendingPaymentEmail({ name, items, total, resumeUrl = `${SITE}/c
     p(`You started an order with us but the payment didn't go through, so nothing has been charged and nothing has shipped. Your order is held here, ready to go.`),
     summary({ items, total }),
     button(resumeUrl, "Complete your payment →"),
-    p(`<span style="color:${BRAND.muted};font-size:14px;">${freeDelivery ? "Free delivery anywhere in South Africa · " : ""}12-month warranty · most orders ship within 1–2 business days.</span>`),
+    p(`<span style="color:${BRAND.muted};font-size:14px;">${freeDelivery ? "Free delivery anywhere in South Africa · " : ""}12-month warranty · ${isGateway(items) && GATEWAY_WAIT ? GATEWAY_WAIT : "most orders ship within 1–2 business days"}.</span>`),
     p(`If the payment page gave you trouble, or you'd rather pay by EFT, just reply to this email and we'll sort it out.`),
     p(`<span style="color:${BRAND.muted};font-size:14px;">Merv<br>Solaire Intelligence</span>`),
   ].join("");
@@ -124,7 +128,7 @@ export function paymentReceivedEmail({ name, items, total, address }) {
 
   const body = [
     p(`Hi ${esc(first)},`),
-    p(`Thank you, your payment has come through. We're getting your order ready and we'll WhatsApp you as soon as it's on its way.`),
+    p(`Thank you, your payment has come through. We're getting your order ready and we'll WhatsApp you as soon as it's on its way.${isGateway(items) && GATEWAY_WAIT ? " Your gateway will be delivered after the holidays." : ""}`),
     summary({ items, total }),
     addr ? p(`<span style="color:${BRAND.muted};font-size:13px;text-transform:uppercase;letter-spacing:0.8px;font-weight:700;">Delivering to</span><br>${addr}`) : "",
     ...(/SI (Gateway|Smart Pack)/i.test(items || "") ? [

@@ -310,6 +310,9 @@
     return SMALL_PARCEL.has(p) ? (province === 'Gauteng' ? 10000 : 15000) : (SHIPPING_BY_PRODUCT[p] ?? DEFAULT_SHIPPING);
   }
 
+  // Same line as the shop tiles (shop.html, GATEWAY_WAIT). Set to '' once the new boards are here.
+  const GATEWAY_WAIT = 'Delivery after the holidays';
+
   function fmtPrice(cents) {
     return 'R' + (cents / 100).toLocaleString('en-ZA', { minimumFractionDigits: 0 });
   }
@@ -362,9 +365,12 @@
       // Base product name for stock lookup (strip variant suffix if present)
       const baseProduct = k.includes('::') ? k.split('::')[0] : k;
       const s = stockData[baseProduct];
+      const wait = /^SI (Gateway|Smart Pack)/.test(baseProduct) ? GATEWAY_WAIT : '';
       let stockBadge = '';
       let leadLine = '';
-      if (s) {
+      if (wait) {
+        stockBadge = `<span style="background:rgba(251,191,36,0.15);color:#fbbf24;font-size:11px;font-weight:700;padding:2px 8px;border-radius:20px;margin-left:8px;">${wait}</span>`;
+      } else if (s) {
         if (s.status === 'out') {
           stockBadge = `<span style="background:rgba(248,113,113,0.15);color:#f87171;font-size:11px;font-weight:700;padding:2px 8px;border-radius:20px;margin-left:8px;">Out of Stock</span>`;
         } else if (s.status === 'low') {

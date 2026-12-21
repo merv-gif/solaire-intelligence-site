@@ -821,7 +821,7 @@
         </h2>
         <p style="color:var(--muted);font-size:15px;margin-bottom:8px;line-height:1.65;">
           R1,850 incl. VAT, free delivery anywhere in South Africa, 12-month warranty and no subscription.
-          Ordered today ships from Johannesburg.
+          Order now for delivery after the holidays.
         </p>
         <p style="color:var(--muted);font-size:15px;margin-bottom:24px;line-height:1.65;">
           Not sure your inverter is a match? Send us the make and model on
@@ -1134,6 +1134,9 @@
       badge.style.cssText += styles[s.status] || styles.in;
       badge.textContent = labels[s.status] || labels.in;
       badge.style.display = 'inline-block';
+      // Same line as the shop tiles (shop.html, GATEWAY_WAIT). Set to '' once the new boards are here.
+      const GATEWAY_WAIT = 'Delivery after the holidays';
+      if (GATEWAY_WAIT) { badge.style.cssText += styles.low; badge.textContent = GATEWAY_WAIT; return; }
       if (s.lead_time) {
         document.getElementById('leadTimeText').textContent = s.lead_time;
         document.getElementById('leadTimeLine').style.display = 'block';
