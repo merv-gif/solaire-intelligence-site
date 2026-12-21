@@ -244,18 +244,22 @@
   };
   var SMALL = 'Free shipping with a gateway or Smart Pack. Shipped on its own: R100 in Gauteng, R150 elsewhere.';
 
+  // Gateways ordered now are delivered after the holidays (Merv, 21 Dec 2026). Shown instead of the stock level.
+  // Set it to '' once the new boards are here, and the stock level comes back by itself.
+  var GATEWAY_WAIT = 'Delivery after the holidays';
+
   // One tile per product. `options` become a select; `inverter` asks which inverter (the gateway is built to match).
   var TILES = [
     { id: 'si-gateway', cat: 'solar', catLabel: 'Solar', color: 'var(--gateway)', flag: 'Free delivery',
       name: 'SI Gateway', img: '/assets/products/si-gateway-kit-v2',
       line: 'Live, local monitoring of your Sunsynk or Deye, in the SI app and Home Assistant. No subscription.',
-      ship: 'Free shipping in South Africa.', stock: 'SI Gateway', inverter: true,
+      ship: 'Free shipping in South Africa.', stock: 'SI Gateway', wait: GATEWAY_WAIT, inverter: true,
       options: [{ product: 'SI Gateway', label: 'SI Gateway kit', cartLabel: 'SI Gateway Kit' }],
       more: '/si-gateway.html' },
     { id: 'smart-pack', cat: 'solar', catLabel: 'Solar', color: 'var(--gateway)', flag: 'Best value',
       name: 'SI Smart Pack', img: '/assets/products/si-gateway-device-v2',
       line: 'An SI Gateway with Shelly switches, so your geyser, pool pump or borehole runs on solar.',
-      ship: 'Free shipping in South Africa.', stock: 'SI Gateway', inverter: true, optLabel: 'Pack', start: 3,
+      ship: 'Free shipping in South Africa.', stock: 'SI Gateway', wait: GATEWAY_WAIT, inverter: true, optLabel: 'Pack', start: 3,
       options: [
         { product: 'SI Smart Pack (1 Shelly)', label: 'Gateway + 1 Shelly', cartLabel: 'SI Smart Pack · Gateway + 1 Shelly' },
         { product: 'SI Smart Pack (2 Shellys)', label: 'Gateway + 2 Shellys', cartLabel: 'SI Smart Pack · Gateway + 2 Shellys' },
@@ -350,7 +354,7 @@
           : '<picture><source srcset="' + t.img + '.webp" type="image/webp"><img src="' + t.img + (t.img.indexOf('addon') > -1 || t.img.indexOf('kit') > -1 ? '.jpg' : '.png') + '" alt="' + esc(t.name) + '" loading="lazy"></picture>') +
       '</a>' +
       '<div class="tile-body">' +
-        '<div class="tile-top"><span class="tile-cat">' + esc(t.catLabel) + '</span>' + (t.order ? '<span class="stock order">Ordered in · 3–5 days</span>' : t.stock ? '<span class="stock" data-stock="' + esc(t.stock) + '" hidden></span>' : '') + '</div>' +
+        '<div class="tile-top"><span class="tile-cat">' + esc(t.catLabel) + '</span>' + (t.wait ? '<span class="stock low">' + esc(t.wait) + '</span>' : t.order ? '<span class="stock order">Ordered in · 3–5 days</span>' : t.stock ? '<span class="stock" data-stock="' + esc(t.stock) + '" hidden></span>' : '') + '</div>' +
         '<h2>' + esc(t.name) + (t.note ? '*' : '') + '</h2>' +
         '<p class="tile-line">' + esc(t.line) + '</p>' +
         '<div class="tile-price" data-role="price">' + priceHtml(t.options[start].product) + '</div>' +
