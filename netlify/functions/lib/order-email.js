@@ -2,7 +2,7 @@
 // Sent through Resend from noreply@solaire-intelligence.co.za, same as the contact form.
 
 // Same line as the shop tiles (shop.html, GATEWAY_WAIT). Set to "" once the new boards are here.
-const GATEWAY_WAIT = "delivery after the holidays";
+const GATEWAY_WAIT = "delivery from Monday 18 January";
 const isGateway = (items) => /SI (Gateway|Smart Pack)/i.test(items || "");
 
 const BRAND = {
@@ -128,7 +128,7 @@ export function paymentReceivedEmail({ name, items, total, address }) {
 
   const body = [
     p(`Hi ${esc(first)},`),
-    p(`Thank you, your payment has come through. We're getting your order ready and we'll WhatsApp you as soon as it's on its way.${isGateway(items) && GATEWAY_WAIT ? " Your gateway will be delivered after the holidays." : ""}`),
+    p(`Thank you, your payment has come through. We're getting your order ready and we'll WhatsApp you as soon as it's on its way.${isGateway(items) && GATEWAY_WAIT ? " We're taking a short festive break, so your gateway will be delivered from Monday 18 January." : ""}`),
     summary({ items, total }),
     addr ? p(`<span style="color:${BRAND.muted};font-size:13px;text-transform:uppercase;letter-spacing:0.8px;font-weight:700;">Delivering to</span><br>${addr}`) : "",
     ...(/SI (Gateway|Smart Pack)/i.test(items || "") ? [
