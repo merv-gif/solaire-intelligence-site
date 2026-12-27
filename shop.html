@@ -232,6 +232,7 @@
     ['Sunsynk/Deye 12kW three phase', 'Sunsynk / Deye 12 kW: three phase'],
     ['Sunsynk/Deye 50kW three phase HV', 'Sunsynk / Deye 50 kW: three phase (HV)'],
     ['Other Sunsynk or Deye model', "Another Sunsynk or Deye model (we'll confirm before shipping)"],
+    ['LuxPower SNA single phase', "LuxPower SNA: single phase (we'll confirm your cable before shipping)"],
     ['Victron with GX (early access)', 'Victron with a Cerbo GX or other GX device (early access)']
   ];
   var PRICE = {
@@ -242,6 +243,8 @@
     'Shelly 1PM Gen4 2-Pack': 114900, 'Shelly 1PM Gen4 4-Pack': 229900,
     'RJ45 Splitter': 25000, 'CAN/RS485 Splitter': 45000, 'Ethernet Cable': 19000
   };
+  var CALC = 'Delivery worked out at checkout.';
+  var SMALL_CALC = 'No extra delivery with a gateway or Smart Pack. On its own, worked out at checkout.';
   var SMALL = 'Free shipping with a gateway or Smart Pack. Shipped on its own: R100 in Gauteng, R150 elsewhere.';
 
   // We're open and taking orders; gateways ship in January (Merv, 21 Dec 2026). No date, no "closed". Shown instead of the stock level.
@@ -252,7 +255,7 @@
   var TILES = [
     { id: 'si-gateway', cat: 'solar', catLabel: 'Solar', color: 'var(--gateway)', flag: 'Free delivery',
       name: 'SI Gateway', img: '/assets/products/si-gateway-kit-v2',
-      line: 'Live, local monitoring of your Sunsynk or Deye, in the SI app and Home Assistant. No subscription.',
+      line: 'Live, local monitoring of your Sunsynk, Deye or LuxPower, in the SI app and Home Assistant. No subscription.',
       ship: 'Free shipping in South Africa.', stock: 'SI Gateway', wait: GATEWAY_WAIT, inverter: true,
       options: [{ product: 'SI Gateway', label: 'SI Gateway kit', cartLabel: 'SI Gateway Kit' }],
       more: '/si-gateway.html' },
@@ -348,7 +351,7 @@
       : '';
     return '<article class="tile" id="' + t.id + '" data-cat="' + t.cat + '" data-start="' + start + '" style="--c:' + t.color + '">' +
       '<a class="tile-img" href="' + t.more + '" aria-label="' + esc(t.name) + ' details">' +
-        (t.flag ? '<span class="tile-flag">' + esc(t.flag) + '</span>' : '') +
+        (t.flag ? '<span class="tile-flag"' + (t.flag === 'Free delivery' ? ' data-free=""' : '') + '>' + esc(t.flag) + '</span>' : '') +
         (t.svg
           ? '<picture><img src="' + t.img + '.svg" alt="' + esc(t.name) + '" loading="lazy"></picture>'
           : '<picture><source srcset="' + t.img + '.webp" type="image/webp"><img src="' + t.img + (t.img.indexOf('addon') > -1 || t.img.indexOf('kit') > -1 ? '.jpg' : '.png') + '" alt="' + esc(t.name) + '" loading="lazy"></picture>') +
@@ -358,7 +361,7 @@
         '<h2>' + esc(t.name) + (t.note ? '*' : '') + '</h2>' +
         '<p class="tile-line">' + esc(t.line) + '</p>' +
         '<div class="tile-price" data-role="price">' + priceHtml(t.options[start].product) + '</div>' +
-        '<p class="tile-ship">' + esc(t.ship) + '</p>' +
+        '<p class="tile-ship" ' + (/^Free shipping in/.test(t.ship) ? 'data-free' : 'data-calc') + '="' + (t.ship === SMALL ? SMALL_CALC : CALC) + '">' + esc(t.ship) + '</p>' +
         (t.note ? '<p class="tile-note">*Image may differ from the actual device.</p>' : '') +
         opts + inv +
         '<div class="tile-actions"><button type="button" class="add" data-role="add">Add to cart</button><a class="more" href="' + t.more + '">Details →</a></div>' +
@@ -502,5 +505,6 @@
   });
 </script>
 <script src="/maria-chat.js" defer></script>
+<script src="/assets/delivery.js" defer></script>
 </body>
 </html>
