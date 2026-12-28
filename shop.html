@@ -53,6 +53,17 @@
     .shop-toast.show { opacity: 1; pointer-events: auto; transform: none; }
     .shop-toast a { color: var(--accent); font-weight: 800; text-decoration: none; }
     @media (max-width: 520px) { .shop-toast { left: 12px; right: 12px; } }
+    .shop-rating { margin: -8px 0 18px; font-size: 14px; }
+    .shop-rating a { color: var(--muted); text-decoration: none; }
+    .shop-rating span { color: #fbbc04; letter-spacing: 1px; }
+    .shop-reviews { padding: 44px 0 0; }
+    .shop-reviews h2 { font-size: 20px; font-weight: 800; letter-spacing: -0.01em; margin: 0 0 16px; }
+    .shop-reviews p { margin: 14px 0 0; font-size: 14px; }
+    .shop-rev-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
+    .shop-rev-grid figure { margin: 0; padding: 18px 20px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; }
+    .shop-rev-grid blockquote { margin: 0 0 10px; font-size: 14.5px; line-height: 1.6; color: var(--text); }
+    .shop-rev-grid figcaption { font-size: 13px; font-weight: 700; color: var(--text); }
+    .shop-rev-grid figcaption span { font-weight: 400; color: var(--muted); }
     .nav-links a.nav-shop { color: var(--text); font-weight: 700; }
     .tile .inv-note { font-size: 12.5px; line-height: 1.5; color: #fbbf24; margin: 8px 0 0; }
     .tile-note { font-size: 11.5px; color: var(--muted); margin: -4px 0 0; }
@@ -139,6 +150,7 @@
     <p class="section-label">Shop</p>
     <h1>Everything SI sells, in one place</h1>
     <p class="shop-sub">Prices include VAT. Pay by card, Apple Pay, Google Pay or instant EFT, secured by Yoco. Each product's page has the full details.</p>
+    <p class="shop-rating"><a href="#shop-reviews"><span aria-hidden="true">★★★★★</span> 5.0 on Google. See what customers say &darr;</a></p>
     <div class="shop-filters" role="group" aria-label="Show">
       <button type="button" class="chip is-on" data-filter="all" aria-pressed="true">All</button>
       <button type="button" class="chip" data-filter="solar" aria-pressed="false">Solar</button>
@@ -150,6 +162,25 @@
 
   <div id="tradeBox"></div>
   <div class="shop-grid" id="shopGrid"></div>
+
+  <section class="shop-reviews" id="shop-reviews" aria-label="Reviews">
+    <h2>What customers say</h2>
+    <div class="shop-rev-grid">
+      <figure>
+        <blockquote>The daily reports help with streamlining the system and due to that we have not bought any electricity for the last 3 months.</blockquote>
+        <figcaption>Paul S. <span>· SI reseller · Google review, shortened</span></figcaption>
+      </figure>
+      <figure>
+        <blockquote>The app is intuitive and easy to understand, even for users who are not technically inclined.</blockquote>
+        <figcaption>Jacqui v. R. <span>· Google review, shortened</span></figcaption>
+      </figure>
+      <figure>
+        <blockquote>Amazing app and product! Highly recommend for any solar and home automation users. Awesome personal service as well.</blockquote>
+        <figcaption>Alex P. <span>· Google review</span></figcaption>
+      </figure>
+    </div>
+    <p><a href="https://www.google.com/maps/search/?api=1&amp;query=Solaire%20Intelligence%20Roodepoort" target="_blank" rel="noopener">Read them on Google &rarr;</a></p>
+  </section>
 
   <p class="shop-foot">Not sure what fits your setup? Ask Maria (bottom right), WhatsApp us on <a href="https://wa.me/27664179672?text=Hi%2C%20I%27m%20looking%20at%20the%20SI%20shop%20and%20have%20a%20question.">066 417 9672</a> or email <a href="mailto:sales@solairesa.co.za">sales@solairesa.co.za</a>. Installers: <a href="/installers">apply for installer pricing</a>.</p>
 </main>
