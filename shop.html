@@ -54,6 +54,7 @@
     .shop-toast a { color: var(--accent); font-weight: 800; text-decoration: none; }
     @media (max-width: 520px) { .shop-toast { left: 12px; right: 12px; } }
     .nav-links a.nav-shop { color: var(--text); font-weight: 700; }
+    .tile .inv-note { font-size: 12.5px; line-height: 1.5; color: #fbbf24; margin: 8px 0 0; }
     .tile-note { font-size: 11.5px; color: var(--muted); margin: -4px 0 0; }
     .tile-price .trade-sub { display: block; font-family: var(--sans); font-size: 12.5px; font-weight: 600; color: var(--muted); margin-top: 4px; }
     .tile-price .trade-sub s { opacity: .8; }
@@ -233,6 +234,8 @@
     ['Sunsynk/Deye 50kW three phase HV', 'Sunsynk / Deye 50 kW: three phase (HV)'],
     ['Other Sunsynk or Deye model', "Another Sunsynk or Deye model (we'll confirm before shipping)"],
     ['LuxPower SNA single phase', "LuxPower SNA: single phase (we'll confirm your cable before shipping)"],
+    ['Axpert type (first batch, date to be confirmed)', 'Axpert, Kodak, Mecer or similar (first batch)', 'rs232'],
+    ['Growatt SPF (first batch, date to be confirmed)', 'Growatt SPF (first batch)', 'rs232'],
     ['Victron with GX (early access)', 'Victron with a Cerbo GX or other GX device (early access)']
   ];
   var PRICE = {
@@ -255,7 +258,7 @@
   var TILES = [
     { id: 'si-gateway', cat: 'solar', catLabel: 'Solar', color: 'var(--gateway)', flag: 'Free delivery',
       name: 'SI Gateway', img: '/assets/products/si-gateway-kit-v2',
-      line: 'Live, local monitoring of your Sunsynk, Deye or LuxPower, in the SI app and Home Assistant. No subscription.',
+      line: 'Live, local monitoring of your Sunsynk, Deye, LuxPower, Axpert or Growatt SPF, in the SI app and Home Assistant. No subscription.',
       ship: 'Free shipping in South Africa.', stock: 'SI Gateway', wait: GATEWAY_WAIT, inverter: true,
       options: [{ product: 'SI Gateway', label: 'SI Gateway kit', cartLabel: 'SI Gateway Kit' }],
       more: '/si-gateway.html' },
@@ -347,7 +350,7 @@
     var inv = t.inverter
       ? '<div><label class="opt" for="i-' + t.id + '">Your inverter</label><select id="i-' + t.id + '" data-role="inv"><option value="">Choose your inverter…</option>' +
           INVERTERS.map(function (v) { return '<option value="' + esc(v[0]) + '">' + esc(v[1]) + '</option>'; }).join('') +
-        '</select><p class="err" hidden>Choose your inverter first: single-phase and three-phase gateways are built differently.</p></div>'
+        '</select><p class="err" hidden>Choose your inverter first: single-phase and three-phase gateways are built differently.</p><p class="inv-note" data-role="inv-note" hidden></p></div>'
       : '';
     return '<article class="tile" id="' + t.id + '" data-cat="' + t.cat + '" data-start="' + start + '" style="--c:' + t.color + '">' +
       '<a class="tile-img" href="' + t.more + '" aria-label="' + esc(t.name) + ' details">' +
@@ -381,6 +384,14 @@
   grid.addEventListener('change', function (e) {
     var tileEl = e.target.closest('.tile');
     if (e.target.dataset.role === 'opt') showPrice(tileEl);
+    if (e.target.dataset.role === 'inv') {
+      // Axpert and Growatt (28 Dec 2026): new RS232 board, so no January promise. Neither can push solar into the main DB.
+      var picked = INVERTERS.filter(function (v) { return v[0] === e.target.value; })[0];
+      var note = tileEl.querySelector('[data-role="inv-note"]');
+      note.hidden = !(picked && picked[2] === 'rs232');
+      note.textContent = note.hidden ? '' : 'New: be among the first. We confirm your model and delivery date with you before it ships.' +
+        (tileEl.id === 'smart-pack' ? ' On these inverters, solar runs the loads wired to the inverter\u2019s own output.' : '');
+    }
     if (e.target.dataset.role === 'inv' && e.target.value) {
       e.target.classList.remove('bad');
       tileEl.querySelector('.err').hidden = true;

@@ -365,7 +365,7 @@
       // Base product name for stock lookup (strip variant suffix if present)
       const baseProduct = k.includes('::') ? k.split('::')[0] : k;
       const s = stockData[baseProduct];
-      const wait = /^SI (Gateway|Smart Pack)/.test(baseProduct) ? GATEWAY_WAIT : '';
+      const wait = /^SI (Gateway|Smart Pack)/.test(baseProduct) ? (/^(Axpert|Growatt)/.test(item.variant || '') ? 'Date to be confirmed' : GATEWAY_WAIT) : '';
       let stockBadge = '';
       let leadLine = '';
       if (wait) {
