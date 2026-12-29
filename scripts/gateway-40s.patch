@@ -1,0 +1,79 @@
+--- a/shop.html	2026-12-29 05:42:29.865000634 +0000
++++ b/shop.html	2026-12-29 05:42:29.865000634 +0000
+@@ -33,6 +33,9 @@
+     .stock.low { color: var(--warn); border-color: rgba(255,181,71,.4); }
+     .stock.out, .stock.order { color: var(--muted); }
+     .tile h2 { font-size: 19px; font-weight: 800; letter-spacing: -0.01em; margin: 0; }
++    .tile-watch { align-self: flex-start; display: inline-flex; align-items: center; gap: 9px; min-height: 44px; background: transparent; border: 1px solid var(--c); color: var(--text); font: 700 14px var(--sans); padding: 8px 16px 8px 12px; border-radius: 99px; cursor: pointer; }
++    .tile-watch::before { content: ''; border-left: 11px solid var(--c); border-top: 7px solid transparent; border-bottom: 7px solid transparent; }
++    .tile-watch:hover { background: var(--panel-2); }
+     .tile-line { color: var(--muted); font-size: 14px; line-height: 1.5; margin: 0; }
+     .tile-price { font-family: var(--mono); font-size: 28px; font-weight: 800; color: var(--text); line-height: 1.1; margin-top: 4px; }
+     .tile-price small { font-family: var(--sans); font-size: 12px; font-weight: 600; color: var(--muted); margin-left: 6px; }
+@@ -292,6 +295,7 @@
+       line: 'Live, local monitoring of your Sunsynk, Deye, LuxPower, Axpert or Growatt SPF, in the SI app and Home Assistant. No subscription.',
+       ship: 'Free shipping in South Africa.', stock: 'SI Gateway', wait: GATEWAY_WAIT, inverter: true,
+       options: [{ product: 'SI Gateway', label: 'SI Gateway kit', cartLabel: 'SI Gateway Kit' }],
++      watch: '/assets/videos/gateway-40s.mp4', watchLabel: 'See it in 40 seconds',
+       more: '/si-gateway.html' },
+     { id: 'smart-pack', cat: 'solar', catLabel: 'Solar', color: 'var(--gateway)', flag: 'Best value',
+       name: 'SI Smart Pack', img: '/assets/products/si-gateway-device-v2',
+@@ -394,6 +398,7 @@
+         '<div class="tile-top"><span class="tile-cat">' + esc(t.catLabel) + '</span>' + (t.wait ? '<span class="stock low">' + esc(t.wait) + '</span>' : t.order ? '<span class="stock order">Ordered in · 3–5 days</span>' : t.stock ? '<span class="stock" data-stock="' + esc(t.stock) + '" hidden></span>' : '') + '</div>' +
+         '<h2>' + esc(t.name) + (t.note ? '*' : '') + '</h2>' +
+         '<p class="tile-line">' + esc(t.line) + '</p>' +
++        (t.watch ? '<button type="button" class="tile-watch" data-watch="' + t.watch + '" data-title="' + esc(t.name) + '">' + esc(t.watchLabel) + '</button>' : '') +
+         '<div class="tile-price" data-role="price">' + priceHtml(t.options[start].product) + '</div>' +
+         '<p class="tile-ship" ' + (/^Free shipping in/.test(t.ship) ? 'data-free' : 'data-calc') + '="' + (t.ship === SMALL ? SMALL_CALC : CALC) + '">' + esc(t.ship) + '</p>' +
+         (t.note ? '<p class="tile-note">*Image may differ from the actual device.</p>' : '') +
+@@ -547,6 +552,7 @@
+   });
+ </script>
+ <script src="/maria-chat.js" defer></script>
++<script src="/assets/watch.js" defer></script>
+ <script src="/assets/delivery.js" defer></script>
+ </body>
+ </html>
+--- a/si-gateway.html	2026-12-29 05:42:29.877000634 +0000
++++ b/si-gateway.html	2026-12-29 05:42:29.878000634 +0000
+@@ -108,6 +108,7 @@
+     </p>
+     <div class="hero-actions">
+       <a class="btn btn-primary" href="/shop#si-gateway" style="background:linear-gradient(135deg,var(--gateway),#ffcc44);color:#0b1220;border:none;">Buy now — R1,850 →</a>
++      <button type="button" class="btn btn-ghost" data-watch="/assets/videos/gateway-40s.mp4" data-title="SI Gateway in 40 seconds" style="cursor:pointer;">▶ See it in 40 seconds</button>
+       <a class="btn btn-ghost hol-offer" data-d="inline-flex" href="https://wa.me/27664179672?text=Hi%20Solaire%2C%20I%27m%20going%20away%20this%20December%20and%20would%20like%20an%20SI%20Gateway%20installed%20before%20I%20leave.%0ASuburb%3A%20%0AInverter%20make%20and%20model%3A%20" target="_blank" rel="noopener" style="display:none;background:#e8f8ee;border:1px solid #25a35a;color:#14532d;font-weight:700;">💬 Install it before I go →</a>
+       <a class="btn btn-ghost" href="#setup">Set it up in 30 minutes →</a>
+     </div>
+@@ -1184,5 +1185,6 @@
+   })();
+ </script>
+ <script src="/maria-chat.js" defer></script>
++<script src="/assets/watch.js" defer></script>
+ </body>
+ </html>
+--- a/videos.html	2026-12-29 05:42:29.888000634 +0000
++++ b/videos.html	2026-12-29 05:42:29.888000634 +0000
+@@ -135,6 +135,10 @@
+     <p class="section-label">SI Gateway</p>
+     <div class="vid-grid" style="margin-top:18px;">
+       <div class="vid-card">
++        <video src="/assets/videos/gateway-40s.mp4" poster="/assets/videos/gateway-40s.jpg" controls playsinline preload="none"></video>
++        <div class="vc-body"><div class="vc-len">0:43</div><h3>SI Gateway in 40 seconds</h3><p>What it is, how it plugs in, and what you see on your phone.</p></div>
++      </div>
++      <div class="vid-card">
+         <video src="/assets/videos/gateway-install.mp4" poster="/assets/videos/gateway-install.jpg" controls playsinline preload="none"></video>
+         <div class="vc-body"><div class="vc-len">0:47</div><h3>Installing an SI Gateway, box to savings</h3><p>Eleven steps: the RS485 port, mounting, power, what the light means, the app, Shellys, ECM levels and Maria.</p></div>
+       </div>
+--- a/scripts/fragments/videos-body.html	2026-12-29 05:42:29.901000634 +0000
++++ b/scripts/fragments/videos-body.html	2026-12-29 05:42:29.901000634 +0000
+@@ -45,6 +45,10 @@
+     <p class="section-label">SI Gateway</p>
+     <div class="vid-grid" style="margin-top:18px;">
+       <div class="vid-card">
++        <video src="/assets/videos/gateway-40s.mp4" poster="/assets/videos/gateway-40s.jpg" controls playsinline preload="none"></video>
++        <div class="vc-body"><div class="vc-len">0:43</div><h3>SI Gateway in 40 seconds</h3><p>What it is, how it plugs in, and what you see on your phone.</p></div>
++      </div>
++      <div class="vid-card">
+         <video src="/assets/videos/gateway-install.mp4" poster="/assets/videos/gateway-install.jpg" controls playsinline preload="none"></video>
+         <div class="vc-body"><div class="vc-len">0:47</div><h3>Installing an SI Gateway, box to savings</h3><p>Eleven steps: the RS485 port, mounting, power, what the light means, the app, Shellys, ECM levels and Maria.</p></div>
+       </div>

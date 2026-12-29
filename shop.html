@@ -33,6 +33,9 @@
     .stock.low { color: var(--warn); border-color: rgba(255,181,71,.4); }
     .stock.out, .stock.order { color: var(--muted); }
     .tile h2 { font-size: 19px; font-weight: 800; letter-spacing: -0.01em; margin: 0; }
+    .tile-watch { align-self: flex-start; display: inline-flex; align-items: center; gap: 9px; min-height: 44px; background: transparent; border: 1px solid var(--c); color: var(--text); font: 700 14px var(--sans); padding: 8px 16px 8px 12px; border-radius: 99px; cursor: pointer; }
+    .tile-watch::before { content: ''; border-left: 11px solid var(--c); border-top: 7px solid transparent; border-bottom: 7px solid transparent; }
+    .tile-watch:hover { background: var(--panel-2); }
     .tile-line { color: var(--muted); font-size: 14px; line-height: 1.5; margin: 0; }
     .tile-price { font-family: var(--mono); font-size: 28px; font-weight: 800; color: var(--text); line-height: 1.1; margin-top: 4px; }
     .tile-price small { font-family: var(--sans); font-size: 12px; font-weight: 600; color: var(--muted); margin-left: 6px; }
@@ -292,6 +295,7 @@
       line: 'Live, local monitoring of your Sunsynk, Deye, LuxPower, Axpert or Growatt SPF, in the SI app and Home Assistant. No subscription.',
       ship: 'Free shipping in South Africa.', stock: 'SI Gateway', wait: GATEWAY_WAIT, inverter: true,
       options: [{ product: 'SI Gateway', label: 'SI Gateway kit', cartLabel: 'SI Gateway Kit' }],
+      watch: '/assets/videos/gateway-40s.mp4', watchLabel: 'See it in 40 seconds',
       more: '/si-gateway.html' },
     { id: 'smart-pack', cat: 'solar', catLabel: 'Solar', color: 'var(--gateway)', flag: 'Best value',
       name: 'SI Smart Pack', img: '/assets/products/si-gateway-device-v2',
@@ -394,6 +398,7 @@
         '<div class="tile-top"><span class="tile-cat">' + esc(t.catLabel) + '</span>' + (t.wait ? '<span class="stock low">' + esc(t.wait) + '</span>' : t.order ? '<span class="stock order">Ordered in · 3–5 days</span>' : t.stock ? '<span class="stock" data-stock="' + esc(t.stock) + '" hidden></span>' : '') + '</div>' +
         '<h2>' + esc(t.name) + (t.note ? '*' : '') + '</h2>' +
         '<p class="tile-line">' + esc(t.line) + '</p>' +
+        (t.watch ? '<button type="button" class="tile-watch" data-watch="' + t.watch + '" data-title="' + esc(t.name) + '">' + esc(t.watchLabel) + '</button>' : '') +
         '<div class="tile-price" data-role="price">' + priceHtml(t.options[start].product) + '</div>' +
         '<p class="tile-ship" ' + (/^Free shipping in/.test(t.ship) ? 'data-free' : 'data-calc') + '="' + (t.ship === SMALL ? SMALL_CALC : CALC) + '">' + esc(t.ship) + '</p>' +
         (t.note ? '<p class="tile-note">*Image may differ from the actual device.</p>' : '') +
@@ -547,6 +552,7 @@
   });
 </script>
 <script src="/maria-chat.js" defer></script>
+<script src="/assets/watch.js" defer></script>
 <script src="/assets/delivery.js" defer></script>
 </body>
 </html>
