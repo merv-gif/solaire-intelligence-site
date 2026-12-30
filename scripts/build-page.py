@@ -60,3 +60,7 @@ if loc + "<" not in s:
     s = s.replace("</urlset>", f"  <url><loc>{loc}</loc><lastmod>{today}</lastmod><priority>0.8</priority></url>\n</urlset>")
     sm.write_text(s, encoding="utf-8")
     print("ok sitemap.xml")
+
+# The brand is written "Si": see scripts/brand.py
+import subprocess
+subprocess.run([sys.executable, str(root / "scripts/brand.py")], check=True)

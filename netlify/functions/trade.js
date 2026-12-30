@@ -1,4 +1,4 @@
-// Trade desk: installers sign in with their SI app login and get trade prices (18 Dec 2026).
+// Trade desk: installers sign in with their Si app login and get trade prices (18 Dec 2026).
 // POST { action: "login", email, password }  → session + trade price list
 // POST { action: "refresh", refresh_token }   → a fresh session (tokens last an hour)
 // POST { action: "me" } with Authorization: Bearer <token> → who, + trade price list
@@ -8,7 +8,7 @@ import { installerFromToken, passwordSignIn, refreshSession } from "./lib/trade.
 import { PRICES, TRADE_PRICES } from "./lib/prices.js";
 
 const json = (statusCode, body) => ({ statusCode, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" }, body: JSON.stringify(body) });
-const NOT_INSTALLER = "This login isn't an approved SI installer yet. Apply at solaire-intelligence.co.za/installers and Merv will call you.";
+const NOT_INSTALLER = "This login isn't an approved Si installer yet. Apply at solaire-intelligence.co.za/installers and Merv will call you.";
 
 function tradeList() {
   const out = {};
@@ -37,7 +37,7 @@ export async function handler(event) {
       const password = String(body.password || "");
       if (!email || !password) return json(400, { error: "INVALID", message: "Enter your email and password." });
       const r = await passwordSignIn(email, password);
-      if (!r.ok) return json(401, { error: "SIGN_IN", message: "Incorrect email or password. It's the same login as the SI app." });
+      if (!r.ok) return json(401, { error: "SIGN_IN", message: "Incorrect email or password. It's the same login as the Si app." });
       return sessionAnswer(r.data);
     }
     if (body.action === "refresh") {

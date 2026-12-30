@@ -3,6 +3,8 @@
 
 // Same line as the shop tiles (shop.html, GATEWAY_WAIT). Set to "" once the new boards are here.
 const GATEWAY_WAIT = "ships in January";
+// Items arrive as product keys ("SI Gateway ..."); customers read "Si". See scripts/brand.py.
+const brandText = (s) => String(s || "").replace(/\bSI (?=Gateway|Water|Pool|Smart Pack|Switch)/g, "Si ");
 const isGateway = (items) => /SI (Gateway|Smart Pack)/i.test(items || "");
 
 const BRAND = {
@@ -68,7 +70,7 @@ function summary({ items, total }) {
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${BRAND.panel2};border:1px solid ${BRAND.line};border-radius:10px;margin:4px 0 22px;">
     <tr><td style="padding:16px 18px;">
       <div style="font-size:11px;letter-spacing:0.8px;text-transform:uppercase;color:${BRAND.muted};font-weight:700;margin-bottom:8px;">Your order</div>
-      <div style="font-size:15px;color:${BRAND.text};font-weight:600;line-height:1.5;">${esc(items)}</div>
+      <div style="font-size:15px;color:${BRAND.text};font-weight:600;line-height:1.5;">${esc(brandText(items))}</div>
       <div style="margin-top:12px;padding-top:12px;border-top:1px solid ${BRAND.line};font-size:15px;color:${BRAND.text};">
         <span style="color:${BRAND.muted};">Total</span>
         <span style="float:right;font-weight:700;">${esc(total)}</span>
@@ -92,7 +94,7 @@ function button(href, label) {
 export function pendingPaymentEmail({ name, items, total, resumeUrl = `${SITE}/cart` }) {
   const first = String(name || "").trim().split(/\s+/)[0] || "there";
   // Subject uses a short product label: "SI Gateway (Sunsynk/Deye 16kW) \u00d71" -> "SI Gateway"
-  const short = String(items || "order").split(/\s*[(\u00d7,]/)[0].trim() || "order";
+  const short = brandText(items || "order").split(/\s*[(\u00d7,]/)[0].trim() || "order";
   // Free delivery: SI Gateway launch promo and the SI Smart Pack — Switch, Water and Pool pay R160.
   const freeDelivery = /SI (Gateway|Smart Pack)/i.test(items || "") && !/SI (Switch|Water|Pool)/i.test(items || "");
 
@@ -123,7 +125,7 @@ export function pendingPaymentEmail({ name, items, total, resumeUrl = `${SITE}/c
  */
 export function paymentReceivedEmail({ name, items, total, address }) {
   const first = String(name || "").trim().split(/\s+/)[0] || "there";
-  const short = String(items || "order").split(/\s*[(\u00d7,]/)[0].trim() || "order";
+  const short = brandText(items || "order").split(/\s*[(\u00d7,]/)[0].trim() || "order";
   const addr = (address || []).filter(Boolean).map(esc).join("<br>");
 
   const body = [

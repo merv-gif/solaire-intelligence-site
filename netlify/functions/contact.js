@@ -33,7 +33,7 @@ export async function handler(event) {
 
   const html = `
     <div style="font-family:sans-serif;max-width:600px;color:#111;">
-      <h2 style="margin-bottom:4px;">New SI Enquiry</h2>
+      <h2 style="margin-bottom:4px;">New Si Enquiry</h2>
       <p style="color:#666;font-size:14px;margin-top:0;">${type || "General enquiry"}</p>
       <table style="width:100%;border-collapse:collapse;font-size:14px;margin-top:16px;">
         <tr><td style="padding:8px 0;color:#666;width:100px;">Name</td><td style="padding:8px 0;font-weight:600;">${name}</td></tr>
@@ -56,7 +56,7 @@ export async function handler(event) {
         from:     "Solaire Intelligence <noreply@solaire-intelligence.co.za>",
         to:       ["sales@solairesa.co.za"],
         reply_to: email,
-        subject:  `SI Enquiry — ${type || "General"} (${name})`,
+        subject:  `Si Enquiry — ${type || "General"} (${name})`,
         html,
       }),
     });

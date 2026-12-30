@@ -59,8 +59,8 @@
     }
   }, true);
 
-  var DEVICES = ["SI Gateway", "SI Water", "Shelly switch", "Sonoff switch", "Something else"];
-  var TOPICS = ["Will it work with my inverter?", "How does SI work?", "Something isn't working", "Prices & buying", "Talk to a person"];
+  var DEVICES = ["Si Gateway", "Si Water", "Shelly switch", "Sonoff switch", "Something else"];
+  var TOPICS = ["Will it work with my inverter?", "How does Si work?", "Something isn't working", "Prices & buying", "Talk to a person"];
 
   var state = load() || { open: false, stage: "open", device: "", id: null, key: null, msgs: [], rated: false };
   var busy = false;
@@ -118,7 +118,7 @@
     '    <button class="x" aria-label="Close">×</button><button class="r" title="Start again">New chat</button></div>' +
     '  <div class="body" aria-live="polite"></div>' +
     '  <div class="ft"><form class="in"><textarea maxlength="2000" placeholder="Ask Maria anything…" aria-label="Message"></textarea><button type="submit">Send</button></form>' +
-    '  <div class="note">Here Maria can\'t see your system. Signed in to the SI app, she can. Urgent? <a href="' + WA + '" target="_blank" rel="noopener" style="color:inherit">WhatsApp 066 417 9672</a></div></div>' +
+    '  <div class="note">Here Maria can\'t see your system. Signed in to the Si app, she can. Urgent? <a href="' + WA + '" target="_blank" rel="noopener" style="color:inherit">WhatsApp 066 417 9672</a></div></div>' +
     "</div>";
 
   var fab = root.querySelector(".fab");
@@ -173,7 +173,7 @@
     state.msgs.forEach(function (m, i) {
       if (m.role === "maria") replies++;
       html += '<div class="row ' + (m.role === "me" ? "me" : "maria") + '"><div><div class="b">' + rich(m.text) + "</div>";
-      if (m.whatsapp) html += '<a class="wa" href="' + esc(m.whatsapp) + '" target="_blank" rel="noopener">Message the SI team on WhatsApp</a>';
+      if (m.whatsapp) html += '<a class="wa" href="' + esc(m.whatsapp) + '" target="_blank" rel="noopener">Message the Si team on WhatsApp</a>';
       if (i === last && m.choices && m.choices.length && !busy) {
         html += '<div class="ch">' + m.choices.map(function (c) { return '<button type="button" data-c="' + esc(c) + '">' + esc(c) + "</button>"; }).join("") + "</div>";
       }
@@ -198,7 +198,7 @@
   function choose(c) {
     if (c === "Talk to a person") {
       say({ role: "me", text: c });
-      say({ role: "maria", text: "Of course. Tap below to WhatsApp the SI team, or email sales@solairesa.co.za.", whatsapp: WA });
+      say({ role: "maria", text: "Of course. Tap below to WhatsApp the Si team, or email sales@solairesa.co.za.", whatsapp: WA });
       return;
     }
     if (state.stage === "open") {
@@ -250,7 +250,7 @@
       })
       .catch(function () {
         busy = false;
-        say({ role: "maria", text: "Sorry — I can't reach my desk right now. Please WhatsApp the SI team on 066 417 9672, or try again in a moment.", whatsapp: WA });
+        say({ role: "maria", text: "Sorry — I can't reach my desk right now. Please WhatsApp the Si team on 066 417 9672, or try again in a moment.", whatsapp: WA });
       })
       .then(function () { if (timer) clearTimeout(timer); });
   }
@@ -266,7 +266,7 @@
   // phone and opened Maria here, on a second screen, to read the steps. Start
   // straight in that walk-through. ?maria=open just opens the chat.
   // The parameters are removed from the address so a reload doesn't restart it.
-  var CODES = { gw: "SI Gateway", water: "SI Water", shelly: "Shelly switch", sonoff: "Sonoff switch" };
+  var CODES = { gw: "Si Gateway", water: "Si Water", shelly: "Shelly switch", sonoff: "Sonoff switch" };
   var linked = false;
   try {
     var q = new URLSearchParams(location.search);

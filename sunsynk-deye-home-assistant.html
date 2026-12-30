@@ -15,7 +15,7 @@
   <meta property="og:url" content="https://solaire-intelligence.co.za/sunsynk-deye-home-assistant" />
   <meta property="og:image" content="https://solaire-intelligence.co.za/assets/products/si-gateway-device-v2.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can Home Assistant read a Sunsynk inverter without the cloud?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Reading the inverter over its RS485 port, either with a DIY ESP32 or Raspberry Pi reader or a ready-made gateway, gets the data over your own network, without the manufacturer's cloud."}}, {"@type": "Question", "name": "Does the same method work for Deye inverters?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Sunsynk and Deye hybrid inverters use the same Modbus register maps, so the RS485 routes work on both. Single-phase and three-phase models need different configurations."}}, {"@type": "Question", "name": "How often does the data update?", "acceptedAnswer": {"@type": "Answer", "text": "The cloud route updates when the dongle uploads, typically every 1 to 5 minutes. A local RS485 reader updates every few seconds; the SI Gateway reads every 5 seconds."}}, {"@type": "Question", "name": "Do I need Home Assistant to use the SI Gateway?", "acceptedAnswer": {"@type": "Answer", "text": "No. The SI app and web portal work on their own, and the gateway's load control runs on the device. Home Assistant is optional."}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can Home Assistant read a Sunsynk inverter without the cloud?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Reading the inverter over its RS485 port, either with a DIY ESP32 or Raspberry Pi reader or a ready-made gateway, gets the data over your own network, without the manufacturer's cloud."}}, {"@type": "Question", "name": "Does the same method work for Deye inverters?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Sunsynk and Deye hybrid inverters use the same Modbus register maps, so the RS485 routes work on both. Single-phase and three-phase models need different configurations."}}, {"@type": "Question", "name": "How often does the data update?", "acceptedAnswer": {"@type": "Answer", "text": "The cloud route updates when the dongle uploads, typically every 1 to 5 minutes. A local RS485 reader updates every few seconds; the Si Gateway reads every 5 seconds."}}, {"@type": "Question", "name": "Do I need Home Assistant to use the Si Gateway?", "acceptedAnswer": {"@type": "Answer", "text": "No. The Si app and web portal work on their own, and the gateway's load control runs on the device. Home Assistant is optional."}}]}</script>
 <!-- SEO:END -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -44,7 +44,7 @@
 <nav>
   <div class="nav-inner">
     <a class="nav-brand" href="index.html">
-      <img src="/assets/si-logo.png" alt="SI" style="width:36px;height:36px;object-fit:contain;flex-shrink:0;" />
+      <img src="/assets/si-logo.png" alt="Si" style="width:36px;height:36px;object-fit:contain;flex-shrink:0;" />
       <span class="nav-name">Solaire <span>Intelligence</span></span>
     </a>
     <ul class="nav-links" id="navLinks">
@@ -52,10 +52,10 @@
       <li>
         <button class="nav-link" aria-haspopup="true">Products ▾</button>
         <div class="nav-dropdown">
-          <a href="si-gateway.html"><span class="dd-dot" style="background:var(--gateway)"></span>SI Gateway</a>
-          <a href="/smart-pack"><span class="dd-dot" style="background:var(--gateway)"></span>SI Smart Pack</a>
-          <a href="si-water.html"><span class="dd-dot" style="background:var(--water)"></span>SI Water</a>
-          <a href="si-pool.html"><span class="dd-dot" style="background:var(--pool)"></span>SI Pool</a>
+          <a href="si-gateway.html"><span class="dd-dot" style="background:var(--gateway)"></span>Si Gateway</a>
+          <a href="/smart-pack"><span class="dd-dot" style="background:var(--gateway)"></span>Si Smart Pack</a>
+          <a href="si-water.html"><span class="dd-dot" style="background:var(--water)"></span>Si Water</a>
+          <a href="si-pool.html"><span class="dd-dot" style="background:var(--pool)"></span>Si Pool</a>
           <a href="/shelly"><span class="dd-dot" style="background:var(--gateway)"></span>Works with Shelly</a>
         </div>
       </li>
@@ -162,20 +162,20 @@
     <h2 style="font-size:clamp(20px,3vw,28px);font-weight:800;letter-spacing:-0.02em;margin-bottom:14px;line-height:1.2;">A ready-made local gateway</h2>
     <p style="color:var(--muted);font-size:15px;line-height:1.7;margin-bottom:14px;">
       If you want the local, real-time result without the build, a finished gateway does the RS485 side for you. Our own is the
-      <a href="/si-gateway" style="color:var(--gateway);">SI Gateway</a>: it reads the inverter every 5 seconds, runs ESPHome
+      <a href="/si-gateway" style="color:var(--gateway);">Si Gateway</a>: it reads the inverter every 5 seconds, runs ESPHome
       underneath, and Home Assistant discovers it on your network as a native ESPHome device. No add-on, no API key and no
       cloud account.
     </p>
     <p style="color:var(--muted);font-size:15px;line-height:1.7;">Getting it into Home Assistant:</p>
     <ol style="color:var(--muted);font-size:15px;line-height:1.8;margin:8px 0 14px 18px;">
       <li>Mount the gateway next to the inverter and connect it to the RS485 port with the supplied Ethernet cable.</li>
-      <li>Power it up and join it to your WiFi from the SI app.</li>
+      <li>Power it up and join it to your WiFi from the Si app.</li>
       <li>In Home Assistant, open <strong>Settings → Devices &amp; services</strong>. The gateway appears under ESPHome. Select <strong>Add</strong>.</li>
       <li>Load a free ready-made dashboard from <a href="https://github.com/solaire-intelligence/solaire-home-assistant" style="color:var(--gateway);">our GitHub</a>, or build your own from the sensors.</li>
     </ol>
     <p style="color:var(--muted);font-size:15px;line-height:1.7;">
       The automation logic lives on the gateway itself. It calculates a live <a href="/ecm" style="color:var(--gateway);">ECM comfort score</a>
-      that SI Pool and SI Water read directly, so your loads keep running correctly even if Home Assistant is restarting
+      that Si Pool and Si Water read directly, so your loads keep running correctly even if Home Assistant is restarting
       or offline. Home Assistant is a window onto the system, not a single point of failure.
     </p>
   </div>
@@ -201,8 +201,8 @@
     <h2 style="font-size:clamp(20px,3vw,28px);font-weight:800;letter-spacing:-0.02em;margin-bottom:20px;">Common questions</h2>
     <div class="card" style="margin-bottom:12px;"><h3 style="font-size:16px;margin:0 0 6px;">Can Home Assistant read a Sunsynk inverter without the cloud?</h3><p style="color:var(--muted);margin:0;line-height:1.65;">Yes. Reading the inverter over its RS485 port, either with a DIY ESP32 or Raspberry Pi reader or a ready-made gateway, gets the data over your own network, without the manufacturer's cloud.</p></div>
     <div class="card" style="margin-bottom:12px;"><h3 style="font-size:16px;margin:0 0 6px;">Does the same method work for Deye inverters?</h3><p style="color:var(--muted);margin:0;line-height:1.65;">Yes. Sunsynk and Deye hybrid inverters use the same Modbus register maps, so the RS485 routes work on both. Single-phase and three-phase models need different configurations.</p></div>
-    <div class="card" style="margin-bottom:12px;"><h3 style="font-size:16px;margin:0 0 6px;">How often does the data update?</h3><p style="color:var(--muted);margin:0;line-height:1.65;">The cloud route updates when the dongle uploads, typically every 1 to 5 minutes. A local RS485 reader updates every few seconds; the SI Gateway reads every 5 seconds.</p></div>
-    <div class="card"><h3 style="font-size:16px;margin:0 0 6px;">Do I need Home Assistant to use the SI Gateway?</h3><p style="color:var(--muted);margin:0;line-height:1.65;">No. The SI app and web portal work on their own, and the gateway's load control runs on the device. Home Assistant is optional.</p></div>
+    <div class="card" style="margin-bottom:12px;"><h3 style="font-size:16px;margin:0 0 6px;">How often does the data update?</h3><p style="color:var(--muted);margin:0;line-height:1.65;">The cloud route updates when the dongle uploads, typically every 1 to 5 minutes. A local RS485 reader updates every few seconds; the Si Gateway reads every 5 seconds.</p></div>
+    <div class="card"><h3 style="font-size:16px;margin:0 0 6px;">Do I need Home Assistant to use the Si Gateway?</h3><p style="color:var(--muted);margin:0;line-height:1.65;">No. The Si app and web portal work on their own, and the gateway's load control runs on the device. Home Assistant is optional.</p></div>
   </div>
 </section>
 
@@ -211,13 +211,13 @@
   <div class="wrap">
     <h2 style="font-size:clamp(20px,3vw,28px);font-weight:800;letter-spacing:-0.02em;margin-bottom:12px;">Skip the build.</h2>
     <p style="color:var(--muted);font-size:15px;margin-bottom:24px;line-height:1.65;max-width:720px;">
-      The SI Gateway is R1,850 incl. VAT with free delivery in South Africa, a 12-month warranty and no subscription. Not sure it
+      The Si Gateway is R1,850 incl. VAT with free delivery in South Africa, a 12-month warranty and no subscription. Not sure it
       fits your inverter? <a href="https://wa.me/27664179672" style="color:var(--gateway);">WhatsApp 066 417 9672</a>
       or email <a href="mailto:sales@solairesa.co.za" style="color:var(--gateway);">sales@solairesa.co.za</a>.
     </p>
     <div style="display:flex;gap:12px;flex-wrap:wrap;">
-      <a class="btn btn-primary" style="background:linear-gradient(135deg,var(--gateway),#ffcc44);color:#0b1220;border:none;" href="/shop#si-gateway">Buy the SI Gateway — R1,850 →</a>
-      <a class="btn btn-ghost" href="/sunsynk-wifi-dongle-alternative">SI Gateway vs the WiFi dongle →</a>
+      <a class="btn btn-primary" style="background:linear-gradient(135deg,var(--gateway),#ffcc44);color:#0b1220;border:none;" href="/shop#si-gateway">Buy the Si Gateway — R1,850 →</a>
+      <a class="btn btn-ghost" href="/sunsynk-wifi-dongle-alternative">Si Gateway vs the WiFi dongle →</a>
     </div>
   </div>
 </section>
@@ -226,7 +226,7 @@
   <div class="footer-inner">
     <div class="footer-brand">
       <a class="nav-brand" href="index.html" style="margin-bottom:12px;display:inline-flex;">
-        <img src="/assets/si-logo.png" alt="SI" style="width:36px;height:36px;object-fit:contain;flex-shrink:0;" />
+        <img src="/assets/si-logo.png" alt="Si" style="width:36px;height:36px;object-fit:contain;flex-shrink:0;" />
         <span class="nav-name" style="margin-left:10px;">Solaire <span>Intelligence</span></span>
       </a>
       <p>Local-first infrastructure intelligence for South African homes. Energy, water and pool systems — monitored, controlled and automated.</p>
@@ -235,9 +235,9 @@
       <h4>Products</h4>
       <ul>
         <li><a href="/shop">Shop</a></li>
-        <li><a href="si-gateway.html">SI Gateway</a></li>
-        <li><a href="si-pool.html">SI Pool</a></li>
-        <li><a href="si-water.html">SI Water</a></li>
+        <li><a href="si-gateway.html">Si Gateway</a></li>
+        <li><a href="si-pool.html">Si Pool</a></li>
+        <li><a href="si-water.html">Si Water</a></li>
         <li><a href="/shelly">Works with Shelly</a></li>
       </ul>
     </div>
@@ -247,7 +247,7 @@
         <li><a href="learn.html">Learning Centre</a></li>
         <li><a href="/blog">Blog</a></li>
         <li><a href="/sunsynk-wifi-dongle-alternative">Sunsynk dongle alternative</a></li>
-        <li><a href="/smart-pack">SI Smart Pack</a></li>
+        <li><a href="/smart-pack">Si Smart Pack</a></li>
         <li><a href="/sunsynk-deye-home-assistant">Home Assistant guide</a></li>
         <li><a href="/videos">Videos</a></li>
         <li><a href="docs.html">Documents</a></li>
@@ -258,7 +258,7 @@
     <div class="footer-col">
       <h4>Company</h4>
       <ul>
-        <li><a href="/about">About SI</a></li>
+        <li><a href="/about">About Si</a></li>
         <li><a href="/installers">Installers</a></li>
         <li><a href="index.html#contact">Contact</a></li>
         <li><a href="mailto:sales@solairesa.co.za">sales@solairesa.co.za</a></li>
