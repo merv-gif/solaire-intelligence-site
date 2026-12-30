@@ -13,7 +13,7 @@
 //   the webhook-signature header is a space-separated list of "v1,<sig>"
 
 import crypto from "node:crypto";
-import { markPaid, recordPaidOrder } from "./lib/db.js";
+import { markPaid, recordPaidOrder, markQuotePaid } from "./lib/db.js";
 import { paymentReceivedEmail } from "./lib/order-email.js";
 import { unitsInOrder, decrementStock } from "./lib/stock-kv.js";
 
@@ -102,6 +102,7 @@ export async function handler(event) {
         ${row("Email", m.email ? `<a href="mailto:${m.email}">${m.email}</a>` : "")}
         ${row("Phone", m.phone)}
         ${row("Address", [m.address, m.city, m.province, m.postal_code].filter(Boolean).join("<br>"))}
+        ${m.quoteNumber ? row("Quote", m.quoteNumber) : ""}
         ${row("Payment ID", p.id)}
         ${row("Mode", p.mode === "live" ? "LIVE" : (p.mode || "—"))}
       </table>
@@ -126,8 +127,12 @@ export async function handler(event) {
       address: m.address || null, city: m.city || null, province: m.province || null, postal_code: m.postal_code || null,
       lines: Array.isArray(lines) ? lines : null,
       shipping_cents: Number.isFinite(Number(m.shipping)) ? Number(m.shipping) : null,
+      // Only on a quote's payment, so an ordinary order never depends on these columns.
+      ...(m.quoteUuid ? { quote_uuid: m.quoteUuid, quote_number: m.quoteNumber || null } : {}),
     });
   }
+  // Paid from a quote's pay link: its page stops taking payment. Before the retry check, so a retry finishes it.
+  if (m.quoteUuid && p.mode !== "test") await markQuotePaid(m.quoteUuid);
   if (state === "already") {
     console.log("Payment %s already processed — Yoco retry ignored", p.id);
     return { statusCode: 200, body: "already processed" };

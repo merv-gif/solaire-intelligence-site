@@ -26,3 +26,6 @@
 # SI Switch discontinued 14 Dec 2026 — Shelly 1PM Gen4 replaces it.
 /si-switch    /shelly    301!
 /si-switch.html    /shelly    301!
+
+# Pay a quote from Si POS (netlify/functions/pay-quote.js).
+/pay/*    /.netlify/functions/pay-quote?t=:splat    200

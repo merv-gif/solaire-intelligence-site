@@ -5,12 +5,16 @@
 //   ping                         → { ok: true }
 //   pull                         → { orders: [...] }  paid, not yet invoiced, oldest first
 //   ack  { id, invoice }         → { ok: true }       SI POS has raised the invoice (safe to repeat)
+//   quote_link  { quote }        → { url }            a quote the customer can pay online (safe to repeat, same link)
+//   quote_close { quote_uuid }   → { ok: true }       it was invoiced, replaced, voided or has run out
 //
 // Env: POS_ORDERS_KEY (at least 32 characters), SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY
 
 import crypto from "node:crypto";
-import { ordersForPos, markCollected } from "./lib/db.js";
+import { ordersForPos, markCollected, fileQuote, closeQuote } from "./lib/db.js";
+import { cleanQuote, payUrl } from "./lib/quotes.js";
 
+const UUID = /^[0-9a-f-]{36}$/i;
 const json = (statusCode, body) => ({ statusCode, headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
 
 function keyMatches(given, expected) {
@@ -49,6 +53,20 @@ export async function handler(event) {
     if (body.action === "ack") {
       if (typeof body.id !== "string" || !/^[0-9a-f-]{36}$/i.test(body.id)) return json(400, { error: "INVALID", message: "Which order?" });
       await markCollected(body.id, body.invoice);
+      return json(200, { ok: true });
+    }
+
+    if (body.action === "quote_link") {
+      const quote = cleanQuote(body.quote);
+      if (!quote) return json(400, { error: "INVALID", message: "The website couldn't read that quote." });
+      const row = await fileQuote(quote, crypto.randomBytes(18).toString("base64url"));
+      if (!row) return json(409, { error: "PAID", message: "That quote was already paid online." });
+      return json(200, { url: payUrl(row.token) });
+    }
+
+    if (body.action === "quote_close") {
+      if (typeof body.quote_uuid !== "string" || !UUID.test(body.quote_uuid)) return json(400, { error: "INVALID", message: "Which quote?" });
+      await closeQuote(body.quote_uuid);
       return json(200, { ok: true });
     }
 

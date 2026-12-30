@@ -1,0 +1,141 @@
+// node --test scripts/test-pay-quote.mjs     (nothing here calls Yoco, the mailer, the stock store or the database)
+import test from "node:test";
+import assert from "node:assert/strict";
+import crypto from "node:crypto";
+
+const KEY = "k".repeat(40);
+const SECRET = Buffer.from("webhook-test-secret").toString("base64");
+Object.assign(process.env, { SUPABASE_URL: "https://db.test", SUPABASE_SERVICE_ROLE_KEY: "s", POS_ORDERS_KEY: KEY, YOCO_SECRET_KEY: "y", YOCO_WEBHOOK_SECRET: `whsec_${SECRET}` });
+delete process.env.RESEND_API_KEY;
+delete process.env.UPSTASH_REDIS_REST_URL;
+
+let db, yoco, saveCheckouts;
+const reset = () => { db = { web_quotes: [], web_checkouts: [] }; yoco = []; saveCheckouts = true; };
+/** Enough of PostgREST for lib/db.js: eq/neq filters, insert, patch. */
+globalThis.fetch = async (url, init = {}) => {
+  const u = new URL(url);
+  const reply = (b, status = 200) => new Response(b === null ? null : JSON.stringify(b), { status });
+  if (u.host === "payments.yoco.com") {
+    yoco.push(JSON.parse(init.body));
+    return reply({ id: `ch_${yoco.length}`, redirectUrl: `https://c.yoco.com/checkout/ch_${yoco.length}` });
+  }
+  assert.equal(u.host, "db.test", `unexpected call to ${url}`);
+  const table = u.pathname.split("/").pop();
+  const match = (r) => [...u.searchParams].every(([k, v]) => {
+    const m = /^(eq|neq)\.(.*)$/.exec(v);
+    return !m || (m[1] === "eq") === (String(r[k]) === m[2]);
+  });
+  const rows = db[table].filter(match);
+  if (init.method === "POST") {
+    if (table === "web_checkouts" && !saveCheckouts) return reply({ message: "down" }, 500);
+    const r = { id: crypto.randomUUID(), ...(table === "web_checkouts" ? { status: "started" } : {}), ...JSON.parse(init.body) };
+    db[table].push(r);
+    return reply([r]);
+  }
+  if (init.method === "PATCH") { rows.forEach((r) => Object.assign(r, JSON.parse(init.body))); return reply(rows); }
+  return reply(rows);
+};
+
+const { handler: pos } = await import("../netlify/functions/pos-orders.js");
+const { handler: pay } = await import("../netlify/functions/pay-quote.js");
+const { handler: hook } = await import("../netlify/functions/yoco-webhook.js");
+const { unitsInOrder } = await import("../netlify/functions/lib/stock-kv.js");
+const { quoteState } = await import("../netlify/functions/lib/quotes.js");
+
+const call = async (action, body = {}, key = KEY) => {
+  const r = await pos({ httpMethod: "POST", headers: { "x-pos-key": key }, body: JSON.stringify({ action, ...body }) });
+  return { status: r.statusCode, body: JSON.parse(r.body) };
+};
+const UUID = "0b5e1a3e-2222-4222-8333-000000000001";
+const quote = (o = {}) => ({
+  quote_uuid: UUID, number: "QT010692", amount_cents: 230000, valid_until: "2099-01-31",
+  lines: [{ product: "SI Gateway", variant: "Deye <8kW>", qty: 1 }, { product: "Splitter, RJ45", variant: "", qty: 2 }],
+  customer_name: "Anna O'Brien", email: "anna@example.co.za", phone: "0825551234", address: "12 Loerie Street", city: "Pretoria", province: "Gauteng", postal_code: "0181", ...o,
+});
+const open = (url, httpMethod = "GET") => pay({ httpMethod, path: "/.netlify/functions/pay-quote", queryStringParameters: { t: url.split("/pay/")[1] } });
+const yocoSays = (metadata, amount, mode = "live") => {
+  const body = JSON.stringify({ id: "evt", type: "payment.succeeded", payload: { id: "p_1", amount, currency: "ZAR", mode, metadata } });
+  const ts = String(Math.floor(Date.now() / 1000));
+  const sig = crypto.createHmac("sha256", Buffer.from(SECRET, "base64")).update(`m1.${ts}.${body}`).digest("base64");
+  return hook({ httpMethod: "POST", headers: { "webhook-id": "m1", "webhook-timestamp": ts, "webhook-signature": `v1,${sig}` }, body });
+};
+
+test("Si POS files a quote and keeps the same link when it asks again", async () => {
+  reset();
+  const a = await call("quote_link", { quote: quote() });
+  assert.match(a.body.url, /^https:\/\/solaire-intelligence\.co\.za\/pay\/[\w-]{24}$/);
+  await call("quote_close", { quote_uuid: UUID });
+  assert.equal((await call("quote_link", { quote: quote() })).body.url, a.body.url);
+  assert.equal(db.web_quotes.length, 1);
+  assert.equal(db.web_quotes[0].status, "open");
+  assert.equal((await call("quote_link", { quote: quote() }, "wrong")).status, 401);
+  assert.equal((await call("quote_link", { quote: quote({ amount_cents: 0 }) })).status, 400);
+});
+
+test("opening the link shows the quote and starts no payment", async () => {
+  reset();
+  const { url } = (await call("quote_link", { quote: quote() })).body;
+  const r = await open(url);
+  assert.equal(r.statusCode, 200);
+  assert.ok(r.body.includes("QT010692") && r.body.includes("R2 300.00") && r.body.includes("Si Gateway"));
+  assert.ok(r.body.includes("Deye &lt;8kW&gt;") && r.body.includes("Anna O&#39;Brien"), "escaped");
+  assert.equal(yoco.length, 0);
+});
+
+test("paying: the quote's own total, back to Si POS with the quote named, and only once", async () => {
+  reset();
+  const { url } = (await call("quote_link", { quote: quote() })).body;
+  const r = await open(url, "POST");
+  assert.equal(r.statusCode, 303);
+  assert.equal(r.headers.Location, "https://c.yoco.com/checkout/ch_1");
+  assert.equal(yoco[0].amount, 230000);
+  assert.ok(Object.values(yoco[0].metadata).every((v) => typeof v === "string"));
+  assert.deepEqual(unitsInOrder(yoco[0].metadata), { "SI Gateway": 1 });
+  assert.ok(db.web_checkouts[0].reminded_at, "no unpaid-cart email");
+  await yocoSays({ ...yoco[0].metadata, checkoutId: "ch_1" }, 230000);
+  const { orders } = (await call("pull")).body;
+  assert.equal(orders.length, 1);
+  assert.equal(orders[0].quote_uuid, UUID);
+  assert.equal(orders[0].quote_number, "QT010692");
+  assert.equal(orders[0].amount_cents, 230000);
+  assert.match((await open(url)).body, /This quote is paid/);
+  assert.match((await open(url, "POST")).body, /This quote is paid/);
+  assert.equal(yoco.length, 1);
+  assert.equal((await call("quote_link", { quote: quote() })).status, 409);
+  await call("quote_close", { quote_uuid: UUID });
+  assert.equal(db.web_quotes[0].status, "paid");
+});
+
+test("a payment whose checkout row never saved still names the quote", async () => {
+  reset();
+  const { url } = (await call("quote_link", { quote: quote() })).body;
+  saveCheckouts = false;
+  await open(url, "POST");
+  saveCheckouts = true;
+  await yocoSays({ ...yoco[0].metadata, checkoutId: "ch_1" }, 230000);
+  assert.equal((await call("pull")).body.orders[0].quote_uuid, UUID);
+});
+
+test("an ordinary order never touches the quote columns; a Yoco test payment never marks a quote paid", async () => {
+  reset();
+  await yocoSays({ items: "SI Gateway ×1", name: "Jan", email: "j@x.co.za", checkoutId: "ch_9" }, 185000);
+  assert.ok(!("quote_uuid" in db.web_checkouts[0]));
+  await call("quote_link", { quote: quote() });
+  await yocoSays({ quoteUuid: UUID, checkoutId: "ch_8" }, 230000, "test");
+  assert.equal(db.web_quotes[0].status, "open");
+});
+
+test("closed, run out or unknown: nothing to pay", async () => {
+  reset();
+  const { url } = (await call("quote_link", { quote: quote() })).body;
+  await call("quote_close", { quote_uuid: UUID });
+  assert.equal((await open(url, "POST")).statusCode, 410);
+  Object.assign(db.web_quotes[0], { status: "open", valid_until: "2020-01-31" });
+  assert.match((await open(url, "POST")).body, /has run out/);
+  assert.equal((await open("https://x/pay/" + "a".repeat(24))).statusCode, 404);
+  assert.equal((await open("https://x/pay/..")).statusCode, 404);
+  assert.equal(yoco.length, 0);
+  const row = { status: "open", valid_until: "2027-01-29" };
+  assert.equal(quoteState(row, Date.parse("2027-01-29T21:59:00Z")), "open"); // 23:59 on the last day
+  assert.equal(quoteState(row, Date.parse("2027-01-29T22:01:00Z")), "expired");
+});

@@ -106,9 +106,42 @@ export async function ordersForPos(limit = 20) {
     "pos_status=eq.waiting",
     "order=paid_at.asc",
     `limit=${limit}`,
-    "select=id,checkout_id,payment_id,items,lines,shipping_cents,amount_cents,currency,customer_name,email,phone,address,city,province,postal_code,paid_at",
+    "select=id,checkout_id,payment_id,items,lines,shipping_cents,amount_cents,currency,customer_name,email,phone,address,city,province,postal_code,paid_at,quote_uuid,quote_number",
   ].join("&");
   return (await rest(`${TABLE}?${q}`)) || [];
+}
+
+// ── quotes that can be paid online (30 Dec 2026) ───────────────────────────
+const QUOTES = "web_quotes";
+
+/** Si POS files (or files again) a quote. Returns the row with its token, or null when it was already paid. */
+export async function fileQuote(quote, token) {
+  const id = encodeURIComponent(quote.quote_uuid);
+  const row = { ...quote, status: "open", updated_at: new Date().toISOString() };
+  // A quote filed before keeps its link, unless it was paid.
+  const again = await rest(`${QUOTES}?quote_uuid=eq.${id}&status=neq.paid`, { method: "PATCH", body: row, prefer: "return=representation" });
+  if (again && again.length) return again[0];
+  const known = await rest(`${QUOTES}?quote_uuid=eq.${id}&select=status`);
+  if (known && known.length) return null;
+  const made = await rest(QUOTES, { method: "POST", body: { ...row, token }, prefer: "return=representation" });
+  return made[0];
+}
+export async function closeQuote(uuid) {
+  return rest(`${QUOTES}?quote_uuid=eq.${encodeURIComponent(uuid)}&status=eq.open`, {
+    method: "PATCH", body: { status: "closed", updated_at: new Date().toISOString() }, prefer: "return=minimal" });
+}
+export async function quoteByToken(token) {
+  const rows = await rest(`${QUOTES}?token=eq.${encodeURIComponent(token)}&select=*&limit=1`);
+  return rows && rows.length ? rows[0] : null;
+}
+/** The money is in: the page stops taking payment. Never throws; Si POS checks for a second payment as well. */
+export async function markQuotePaid(uuid) {
+  try {
+    await rest(`${QUOTES}?quote_uuid=eq.${encodeURIComponent(uuid)}`, {
+      method: "PATCH", body: { status: "paid", updated_at: new Date().toISOString() }, prefer: "return=minimal" });
+  } catch (err) {
+    console.error("markQuotePaid failed:", err.message);
+  }
 }
 
 /** SI POS has invoiced it. Safe to repeat: a second call changes nothing. */
