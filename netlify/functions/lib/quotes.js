@@ -14,12 +14,16 @@ export function cleanQuote(q) {
   if (!Array.isArray(q.lines) || !q.lines.length || q.lines.length > 200) return null;
   const lines = q.lines.map((l) => ({ product: text(l?.product, 200), variant: text(l?.variant, 200), qty: Number(l?.qty) }));
   if (lines.some((l) => !l.product || !Number.isFinite(l.qty))) return null;
+  // Bank details keep their line breaks.
+  const bank = typeof q.eft?.bank === "string" ? q.eft.bank.split("\n").map((l) => text(l, 120)).filter(Boolean).slice(0, 10).join("\n") : "";
+  const reference = text(q.eft?.reference, 40);
   return {
     quote_uuid: q.quote_uuid,
     number: text(q.number, 40),
     amount_cents: q.amount_cents,
     valid_until: q.valid_until ?? null,
     lines,
+    eft: bank && reference ? { bank, reference } : null,
     customer_name: text(q.customer_name, 120),
     email: text(q.email, 200),
     phone: text(q.phone, 50),

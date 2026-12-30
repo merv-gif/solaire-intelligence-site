@@ -50,7 +50,8 @@ const UUID = "0b5e1a3e-2222-4222-8333-000000000001";
 const quote = (o = {}) => ({
   quote_uuid: UUID, number: "QT010692", amount_cents: 230000, valid_until: "2099-01-31",
   lines: [{ product: "SI Gateway", variant: "Deye <8kW>", qty: 1 }, { product: "Splitter, RJ45", variant: "", qty: 2 }],
-  customer_name: "Anna O'Brien", email: "anna@example.co.za", phone: "0825551234", address: "12 Loerie Street", city: "Pretoria", province: "Gauteng", postal_code: "0181", ...o,
+  customer_name: "Anna O'Brien", email: "anna@example.co.za", phone: "0825551234", address: "12 Loerie Street", city: "Pretoria", province: "Gauteng", postal_code: "0181",
+  eft: { bank: "Example Bank\nAccount 000", reference: "ANNA001" }, ...o,
 });
 const open = (url, httpMethod = "GET") => pay({ httpMethod, path: "/.netlify/functions/pay-quote", queryStringParameters: { t: url.split("/pay/")[1] } });
 const yocoSays = (metadata, amount, mode = "live") => {
@@ -79,7 +80,11 @@ test("opening the link shows the quote and starts no payment", async () => {
   assert.equal(r.statusCode, 200);
   assert.ok(r.body.includes("QT010692") && r.body.includes("R2 300.00") && r.body.includes("Si Gateway"));
   assert.ok(r.body.includes("Deye &lt;8kW&gt;") && r.body.includes("Anna O&#39;Brien"), "escaped");
+  assert.ok(r.body.includes("Example Bank<br>Account 000") && r.body.includes("ANNA001") && r.body.includes("066 417 9672") && r.body.includes("sales@solairesa.co.za"), "EFT and proof of payment");
   assert.equal(yoco.length, 0);
+  reset();
+  const bare = (await call("quote_link", { quote: quote({ eft: null }) })).body.url;
+  assert.ok(!(await open(bare)).body.includes("Or pay by EFT"));
 });
 
 test("paying: the quote's own total, back to Si POS with the quote named, and only once", async () => {

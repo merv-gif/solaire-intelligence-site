@@ -9,6 +9,8 @@ import { quoteByToken, recordCheckout } from "./lib/db.js";
 import { itemsText, payUrl, quoteState, SITE } from "./lib/quotes.js";
 
 const WHATSAPP = "27664179672";
+const WHATSAPP_SHOWN = "066 417 9672";
+const SALES = "sales@solairesa.co.za";
 const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const brand = (s) => String(s || "").replace(/\bSI (?=Gateway|Water|Pool|Smart Pack)/g, "Si ");
 const rands = (c) => "R" + (c / 100).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
@@ -37,7 +39,7 @@ ul{list-style:none;margin:18px 0 0;padding:0}li{display:flex;justify-content:spa
 li small{display:block;color:#8ea1c2;font-size:14px}.q{white-space:nowrap;color:#8ea1c2}
 .total{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid #1f2d51;padding:16px 0 4px}.total b{font-size:26px}
 button{width:100%;min-height:54px;margin:18px 0 10px;border:0;border-radius:10px;background:#2fb5ff;color:#06121f;font-family:inherit;font-size:18px;font-weight:700;cursor:pointer}
-button:focus-visible,a:focus-visible{outline:3px solid #3ce0c3;outline-offset:3px}.to{margin:16px 0 0;font-size:15px}a{color:#2fb5ff}.help{margin-top:20px;text-align:center}
+button:focus-visible,a:focus-visible{outline:3px solid #3ce0c3;outline-offset:3px}.eft{margin-top:22px;border-top:1px solid #1f2d51;padding-top:18px}h2{font-size:18px;margin:0 0 10px}.eft .bank{font-size:15px}dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0 0 14px}dt{color:#8ea1c2}dd{margin:0;font-weight:700;overflow-wrap:anywhere}.to{margin:16px 0 0;font-size:15px}a{color:#2fb5ff}.help{margin-top:20px;text-align:center}
 </style></head><body><main><div class="top"><img src="/assets/si-logo.png" alt="">Solaire <span>Intelligence</span></div>
 <div class="card">${body}</div><p class="help muted">Questions? <a href="${esc(wa)}">WhatsApp us</a></p></main></body></html>`,
   };
@@ -49,6 +51,18 @@ const CLOSED = {
   closed: (q) => page(410, "Quote closed", `<h1>This quote is closed</h1><p>Quote ${esc(q.number)} was changed or has already been invoiced. If you have a newer quote, use the link on that one.</p>`, q.number),
 };
 
+/** The other way to pay: EFT, with the reference and where the proof of payment goes. */
+function eftPanel(q) {
+  if (!q.eft?.bank || !q.eft?.reference) return "";
+  const pop = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(`Hi, here is my proof of payment for quote ${q.number}`)}`;
+  const mail = `mailto:${SALES}?subject=${encodeURIComponent(`Proof of payment for quote ${q.number}`)}`;
+  return `<section class="eft"><h2>Or pay by EFT</h2>
+<p class="bank">${esc(q.eft.bank).replace(/\n/g, "<br>")}</p>
+<dl><dt>Amount</dt><dd>${rands(q.amount_cents)}</dd><dt>Reference</dt><dd>${esc(q.eft.reference)}</dd></dl>
+<p>Then send your proof of payment on <a href="${esc(pop)}">WhatsApp ${WHATSAPP_SHOWN}</a> or to <a href="${esc(mail)}">${SALES}</a>.</p>
+<p class="muted">Your invoice follows once the payment shows in our account.</p></section>`;
+}
+
 function showQuote(q, problem = "") {
   const lines = q.lines.map((l) => `<li><div>${esc(brand(l.product))}${l.variant ? `<small>${esc(l.variant)}</small>` : ""}</div><div class="q">× ${esc(l.qty)}</div></li>`).join("");
   const to = [q.address, q.city, [q.province, q.postal_code].filter(Boolean).join(" ")].filter(Boolean).join(", ");
@@ -56,9 +70,9 @@ function showQuote(q, problem = "") {
 <h1>Quote ${esc(q.number)}</h1><p class="muted">For ${esc(q.customer_name || "you")}${q.valid_until ? `. Valid until ${esc(longDate(q.valid_until))}` : ""}</p>
 <ul>${lines}</ul><div class="total"><span>Total incl VAT</span><b>${rands(q.amount_cents)}</b></div>
 ${problem ? `<p role="alert" style="color:#ffb547;margin-top:14px">${esc(problem)}</p>` : ""}
-<form method="post"><button type="submit">Accept and pay ${rands(q.amount_cents)}</button></form>
+<form method="post"><button type="submit">Pay ${rands(q.amount_cents)} by card</button></form>
 <p class="muted">You pay on Yoco's secure page.${q.email ? " Your invoice follows by email." : ""}</p>
-${to ? `<p class="to"><span class="muted">Your address:</span> ${esc(to)}<br><span class="muted">Not right? WhatsApp us before you pay.</span></p>` : ""}`, q.number);
+${to ? `<p class="to"><span class="muted">Your address:</span> ${esc(to)}<br><span class="muted">Not right? WhatsApp us before you pay.</span></p>` : ""}${eftPanel(q)}`, q.number);
 }
 
 export async function handler(event) {
