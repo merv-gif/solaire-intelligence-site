@@ -16,7 +16,7 @@
   <meta property="og:image" content="https://solaire-intelligence.co.za/assets/videos/good-solar.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Battery full by midday? How to run your geyser and pool pump on excess solar", "description": "Battery full by midday? Your panels are holding back. Here is how to put excess solar into your geyser and pool pump, automatically.", "image": "https://solaire-intelligence.co.za/assets/videos/good-solar.jpg", "mainEntityOfPage": "https://solaire-intelligence.co.za/excess-solar-geyser-pool-pump", "datePublished": "2026-12-30", "dateModified": "2026-12-30", "author": {"@type": "Person", "name": "Mervyn Trollip", "url": "https://solaire-intelligence.co.za/about"}, "publisher": {"@type": "Organization", "name": "Solaire Intelligence", "logo": {"@type": "ImageObject", "url": "https://solaire-intelligence.co.za/assets/si-logo.png"}}}</script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Will the geyser drain my battery?", "acceptedAnswer": {"@type": "Answer", "text": "Not if the level is set sensibly. When the battery drops or the sun goes in, the score falls and the geyser switches off. The reserve you set on your inverter stays in place underneath."}}, {"@type": "Question", "name": "What happens after three days of rain?", "acceptedAnswer": {"@type": "Answer", "text": "Keep a short timer slot as a backup so there is always hot water. Leave the thermostat at 60°C, which also keeps the water in the tank hygienic."}}, {"@type": "Question", "name": "Which inverters does this work with?", "acceptedAnswer": {"@type": "Answer", "text": "Sunsynk, Deye and LuxPower SNA. Axpert types and Growatt SPF are new, and on those the solar runs the loads wired to the inverter's own output, so the geyser has to be on that side."}}, {"@type": "Question", "name": "Do I need a bigger battery instead?", "acceptedAnswer": {"@type": "Answer", "text": "See what you can use during the day first. If the battery is still full by noon with the geyser and pool pump running on solar, you will have real numbers to decide with."}}, {"@type": "Question", "name": "Do I need Home Assistant?", "acceptedAnswer": {"@type": "Answer", "text": "No. Everything runs from the SI app. If you already use it, our Home Assistant guide shows how the two connect."}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Will the geyser drain my battery?", "acceptedAnswer": {"@type": "Answer", "text": "Not if the level is set sensibly. When the battery drops or the sun goes in, the score falls and the geyser switches off. The reserve you set on your inverter stays in place underneath."}}, {"@type": "Question", "name": "What happens after three days of rain?", "acceptedAnswer": {"@type": "Answer", "text": "Keep a short timer slot as a backup so there is always hot water. Leave the thermostat at 60°C, which also keeps the water in the tank hygienic."}}, {"@type": "Question", "name": "Which inverters does this work with?", "acceptedAnswer": {"@type": "Answer", "text": "Sunsynk, Deye and LuxPower SNA. Axpert types and Growatt SPF are new, and on those the solar runs the loads wired to the inverter's own output, so the geyser has to be on that side."}}, {"@type": "Question", "name": "Do I need a bigger battery instead?", "acceptedAnswer": {"@type": "Answer", "text": "See what you can use during the day first. If the battery is still full by noon with the geyser and pool pump running on solar, you will have real numbers to decide with."}}, {"@type": "Question", "name": "Do I need Home Assistant?", "acceptedAnswer": {"@type": "Answer", "text": "No. Everything runs from the Si app. If you already use it, our Home Assistant guide shows how the two connect."}}]}</script>
 <!-- SEO:END -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -156,35 +156,35 @@
 
     <h2>How we solved it: one score for the whole house</h2>
     <p>I built Solaire Intelligence because my own solar plant was not giving me the returns I was promised. The missing piece was simple to describe and hard to build: the house needed to know when it had power to spare.</p>
-    <p>Our answer is the <a href="/ecm">Energy Comfort Model, or ECM</a>. The <a href="/si-gateway">SI Gateway</a> reads your inverter every few seconds and looks at four things: solar, battery, grid and house load. It turns them into one score from 0 to 20. A low score means hold back. A high score means there is power to use.</p>
+    <p>Our answer is the <a href="/ecm">Energy Comfort Model, or ECM</a>. The <a href="/si-gateway">Si Gateway</a> reads your inverter every few seconds and looks at four things: solar, battery, grid and house load. It turns them into one score from 0 to 20. A low score means hold back. A high score means there is power to use.</p>
     <p>You give each appliance its own level. The pool pump might start at a moderate score, and the geyser only when things are comfortable. Each switch reads the score and makes its own decision.</p>
     <figure>
       <video src="/assets/videos/good-solar.mp4" poster="/assets/videos/good-solar.jpg" controls playsinline preload="none"></video>
       <figcaption>A morning in 35 seconds: the battery fills, the score climbs, and the loads come on one by one.</figcaption>
     </figure>
     <p>Remember that a full battery hides what the panels can really do. ECM deals with that by trying. It lets a load come on and watches what happens. If the panels pick it up, the load keeps running. If a cloud comes over, the score drops, the load goes off, and it tries again later. Built-in delays stop anything from flicking on and off.</p>
-    <p>All of this happens inside your home, so it carries on when the internet is down. In my own house, seeing the plant clearly and letting it manage the loads cut our reliance on the grid by a further 30%.</p>
+    <p>All of this happens inside your home, so it carries on when the internet is down. In my own house, it changed how much of our own solar we actually use.</p>
 
     <h2>What you need to set it up</h2>
     <ol>
-      <li><strong>An SI Gateway</strong> connected to your inverter. Your existing Sunsynk or Deye dongle stays where it is.</li>
-      <li><strong>A Shelly switch</strong> for each load. Plus, Pro, Gen3 and Gen4 models all work, so you can use the ones you already have. <a href="/shelly">See how SI works with Shelly</a>.</li>
+      <li><strong>An Si Gateway</strong> connected to your inverter. Your existing Sunsynk or Deye dongle stays where it is.</li>
+      <li><strong>A Shelly switch</strong> for each load. Plus, Pro, Gen3 and Gen4 models all work, so you can use the ones you already have. <a href="/shelly">See how Si works with Shelly</a>.</li>
       <li><strong>An electrician</strong> to wire the geyser and pump switches and issue the CoC. Larger loads should switch through a contactor.</li>
-      <li><strong>A level for each load</strong> in the SI app. You can use a timer, a solar level or both.</li>
+      <li><strong>A level for each load</strong> in the Si app. You can use a timer, a solar level or both.</li>
     </ol>
-    <p>Starting from scratch? The <a href="/smart-pack">SI Smart Pack</a> puts the gateway and the Shelly switches together.</p>
+    <p>Starting from scratch? The <a href="/smart-pack">Si Smart Pack</a> puts the gateway and the Shelly switches together.</p>
 
     <h2>Common questions</h2>
     <div class="card"><h3>Will the geyser drain my battery?</h3><p>Not if the level is set sensibly. When the battery drops or the sun goes in, the score falls and the geyser switches off. The reserve you set on your inverter stays in place underneath.</p></div>
     <div class="card"><h3>What happens after three days of rain?</h3><p>Keep a short timer slot as a backup so there is always hot water. Leave the thermostat at 60°C, which also keeps the water in the tank hygienic.</p></div>
     <div class="card"><h3>Which inverters does this work with?</h3><p>Sunsynk, Deye and LuxPower SNA. Axpert types and Growatt SPF are new, and on those the solar runs the loads wired to the inverter's own output, so the geyser has to be on that side.</p></div>
     <div class="card"><h3>Do I need a bigger battery instead?</h3><p>See what you can use during the day first. If the battery is still full by noon with the geyser and pool pump running on solar, you will have real numbers to decide with.</p></div>
-    <div class="card"><h3>Do I need Home Assistant?</h3><p>No. Everything runs from the SI app. If you already use it, our <a href="/sunsynk-deye-home-assistant">Home Assistant guide</a> shows how the two connect.</p></div>
+    <div class="card"><h3>Do I need Home Assistant?</h3><p>No. Everything runs from the Si app. If you already use it, our <a href="/sunsynk-deye-home-assistant">Home Assistant guide</a> shows how the two connect.</p></div>
 
     <h2>See what your panels could be doing</h2>
-    <p>Open the live demo and watch a plant at work, no login needed. When you are ready, order your SI Gateway or send us a photo of your inverter's label on WhatsApp, and we will tell you what you need.</p>
+    <p>Open the live demo and watch a plant at work, no login needed. When you are ready, order your Si Gateway or send us a photo of your inverter's label on WhatsApp, and we will tell you what you need.</p>
     <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:20px;">
-      <a class="btn btn-primary" style="background:linear-gradient(135deg,var(--gateway),#ffcc44);color:#0b1220;border:none;" href="/shop#si-gateway">Get the SI Gateway →</a>
+      <a class="btn btn-primary" style="background:linear-gradient(135deg,var(--gateway),#ffcc44);color:#0b1220;border:none;" href="/shop#si-gateway">Get the Si Gateway →</a>
       <a class="btn btn-ghost" href="https://portal.solaire-intelligence.co.za/login?demo=1">Try the live demo</a>
       <a class="btn btn-ghost" href="https://wa.me/27664179672?text=Hi%2C%20I%27d%20like%20to%20run%20my%20geyser%20and%20pool%20pump%20on%20excess%20solar.%20Here%27s%20my%20inverter%27s%20label%3A">WhatsApp 066 417 9672</a>
     </div>
