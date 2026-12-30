@@ -3,9 +3,12 @@
 // SI POS sits behind a router, so it always calls out — once a minute — and nothing calls in.
 // One shared key, sent as x-pos-key. POST { action, ... }:
 //   ping                         → { ok: true }
-//   pull                         → { orders: [...] }  paid, not yet invoiced, oldest first
+//   pull                         → { orders: [...], quotes: [...] }  paid, not yet invoiced; and quotes Maria needs made
 //   ack  { id, invoice }         → { ok: true }       SI POS has raised the invoice (safe to repeat)
 //   quote_link  { quote }        → { url }            a quote the customer can pay online (safe to repeat, same link)
+//   maria_quote  { id, number, url, pdf }  → { ok: true }   Si POS made a quote Maria asked for (pdf: base64)
+//   maria_quote_failed { id, problem }     → { ok: true }
+//   maria_invoice { id, number, pdf }      → { maria }      the paid invoice; false when the quote wasn't hers
 //   quote_close { quote_uuid }   → { ok: true }       it was invoiced, replaced, voided or has run out;
 //                                                     paid_by_eft: true also takes its units off the stock shown here
 //
@@ -14,6 +17,7 @@
 import crypto from "node:crypto";
 import { ordersForPos, markCollected, fileQuote, closeQuote } from "./lib/db.js";
 import { cleanQuote, itemsText, payUrl } from "./lib/quotes.js";
+import { quotesForPos, quoteMade, quoteFailed, invoiceMade } from "./lib/maria-quotes.js";
 import { decrementStock, unitsInOrder } from "./lib/stock-kv.js";
 
 const UUID = /^[0-9a-f-]{36}$/i;
@@ -49,7 +53,12 @@ export async function handler(event) {
 
     if (body.action === "pull") {
       const limit = Math.min(Math.max(Number(body.limit) || 20, 1), 50);
-      return json(200, { orders: await ordersForPos(limit) });
+      // Maria's quotes ride along, and never hold a paid order up.
+      const [orders, quotes] = await Promise.all([
+        ordersForPos(limit),
+        quotesForPos().catch((err) => { console.error("quotes for POS:", err.message); return []; }),
+      ]);
+      return json(200, { orders, quotes: quotes || [] });
     }
 
     if (body.action === "ack") {
@@ -77,6 +86,19 @@ export async function handler(event) {
           console.error("Stock not updated for %s (EFT): fix it in /admin. %s", closed[0].number, err.message);
         }
       }
+      return json(200, { ok: true });
+    }
+
+    if (["maria_quote", "maria_quote_failed", "maria_invoice"].includes(body.action)) {
+      if (typeof body.id !== "string" || !UUID.test(body.id)) return json(400, { error: "INVALID", message: "Which quote?" });
+      if (body.action === "maria_quote_failed") {
+        await quoteFailed(body);
+        return json(200, { ok: true });
+      }
+      if (!body.number) return json(400, { error: "INVALID", message: "Which document?" });
+      if (body.action === "maria_invoice") return json(200, { maria: await invoiceMade(body) });
+      if (!String(body.url || "").startsWith(payUrl(""))) return json(400, { error: "INVALID", message: "That quote has no pay link." });
+      await quoteMade(body);
       return json(200, { ok: true });
     }
 

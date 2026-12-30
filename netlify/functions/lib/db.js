@@ -17,7 +17,14 @@ function config() {
   return { url: url.replace(/\/$/, ""), key };
 }
 
-async function rest(path, { method = "GET", body, prefer } = {}) {
+/** For the other functions here. Throws when it isn't set up. */
+export function supabase() {
+  const c = config();
+  if (!c) throw new Error("Supabase env vars not set");
+  return c;
+}
+
+export async function rest(path, { method = "GET", body, prefer } = {}) {
   const c = config();
   if (!c) throw new Error("Supabase env vars not set");
 

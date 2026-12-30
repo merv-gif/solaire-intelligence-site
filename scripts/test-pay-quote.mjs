@@ -9,8 +9,8 @@ Object.assign(process.env, { SUPABASE_URL: "https://db.test", SUPABASE_SERVICE_R
 delete process.env.RESEND_API_KEY;
 Object.assign(process.env, { UPSTASH_REDIS_REST_URL: "https://kv.test", UPSTASH_REDIS_REST_TOKEN: "t" });
 
-let db, yoco, saveCheckouts, stock;
-const reset = () => { stock = { "stock:SI Gateway": { stock: 10 } }; db = { web_quotes: [], web_checkouts: [] }; yoco = []; saveCheckouts = true; };
+let db, yoco, saveCheckouts, stock, files, told;
+const reset = () => { files = {}; told = []; stock = { "stock:SI Gateway": { stock: 10 } }; db = { web_quotes: [], web_checkouts: [], quote_requests: [] }; yoco = []; saveCheckouts = true; };
 /** Enough of PostgREST for lib/db.js: eq/neq filters, insert, patch. */
 globalThis.fetch = async (url, init = {}) => {
   const u = new URL(url);
@@ -25,6 +25,8 @@ globalThis.fetch = async (url, init = {}) => {
     return reply({ result: stock[key] ? JSON.stringify(stock[key]) : null });
   }
   assert.equal(u.host, "db.test", `unexpected call to ${url}`);
+  if (u.pathname.startsWith("/storage/")) { files[u.pathname.split("/quotes/")[1]] = init.body; return reply({}); }
+  if (u.pathname.startsWith("/functions/")) { told.push(JSON.parse(init.body)); return reply({}); }
   const table = u.pathname.split("/").pop();
   const match = (r) => [...u.searchParams].every(([k, v]) => {
     const m = /^(eq|neq)\.(.*)$/.exec(v);
@@ -161,4 +163,36 @@ test("closed, run out or unknown: nothing to pay", async () => {
   const row = { status: "open", valid_until: "2027-01-29" };
   assert.equal(quoteState(row, Date.parse("2027-01-29T21:59:00Z")), "open"); // 23:59 on the last day
   assert.equal(quoteState(row, Date.parse("2027-01-29T22:01:00Z")), "expired");
+});
+
+const { handler: price } = await import("../netlify/functions/quote-price.js");
+const priced = async (b) => { const r = await price({ httpMethod: "POST", body: JSON.stringify(b) }); return { status: r.statusCode, ...JSON.parse(r.body) }; };
+const addr = { address: "12 Loerie Street", suburb: "Lynnwood", city: "Pretoria", province: "Gauteng", postal_code: "0081" };
+
+test("a quote is priced from the price list, whatever price is sent along", async () => {
+  delete process.env.COURIER_GUY_KEY;
+  const a = await priced({ items: [{ product: "SI Gateway", variant: "Deye 8kW", qty: 1, unitCents: 1 }, { product: "RJ45 Splitter", qty: 1 }], ...addr });
+  assert.deepEqual([a.shipping_cents, a.amount_cents], [0, 210000]);
+  const w = await priced({ items: [{ product: "SI Water", qty: 1 }], ...addr });
+  assert.deepEqual([w.shipping_cents, w.amount_cents], [16000, 805900]);
+  assert.equal((await priced({ items: [{ product: "toString", qty: 1 }], ...addr })).status, 400);
+  assert.equal((await priced({ items: [{ product: "SI Gateway", qty: 1.5 }], ...addr })).status, 400);
+  assert.equal((await priced({ items: [{ product: "SI Gateway", qty: 1 }], ...addr, postal_code: "" })).status, 400);
+});
+
+test("Maria's quote: out to Si POS, back with its PDF, and the paid invoice after it", async () => {
+  reset();
+  const pdf = Buffer.from("%PDF-1.7 x").toString("base64");
+  db.quote_requests.push({ id: UUID, status: "waiting" }, { id: "0b5e1a3e-2222-4222-8333-000000000002", status: "draft" });
+  assert.deepEqual((await call("pull")).body.quotes.map((q) => q.id), [UUID]);
+  assert.equal((await call("maria_quote", { id: UUID, number: "QT1", url: "https://evil.test/pay/x", pdf })).status, 400);
+  await call("maria_quote", { id: UUID, number: "QT1", url: "https://solaire-intelligence.co.za/pay/abc", pdf });
+  await call("maria_quote", { id: UUID, number: "QT1", url: "https://solaire-intelligence.co.za/pay/abc", pdf });
+  assert.equal(db.quote_requests[0].status, "quoted");
+  assert.equal(db.quote_requests[0].pdf_path, `${UUID}/QT1.pdf`);
+  assert.deepEqual(told, [{ action: "quote_ready", id: UUID }]);
+  assert.deepEqual((await call("pull")).body.quotes, []);
+  assert.deepEqual((await call("maria_invoice", { id: UUID, number: "INV1", pdf })).body, { maria: true });
+  assert.equal(db.quote_requests[0].invoice_number, "INV1");
+  assert.deepEqual((await call("maria_invoice", { id: "0b5e1a3e-2222-4222-8333-000000000009", number: "INV2", pdf })).body, { maria: false });
 });
