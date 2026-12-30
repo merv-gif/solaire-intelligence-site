@@ -74,6 +74,7 @@
         <div class="nav-dropdown">
           <a href="ecm.html">How ECM works</a>
           <a href="learn.html">Guides</a>
+          <a href="/blog">Blog</a>
           <a href="/videos">Videos</a>
           <a href="docs.html">Documents and manuals</a>
         </div>
@@ -145,7 +146,7 @@
       <div class="trust-dot"></div>
       <div>
         <strong>Home Assistant native</strong>
-        <span>MQTT auto-discovery, zero YAML</span>
+        <span>Auto-discovered, zero YAML</span>
       </div>
     </div>
     <div class="trust-item">
@@ -192,7 +193,7 @@
   <div class="wrap">
     <p class="section-label">The Platform</p>
     <h2 style="font-size:clamp(24px,4vw,36px);font-weight:800;letter-spacing:-0.02em;margin-bottom:12px;">
-      Four systems. One coherent ecosystem.
+      Three systems. One coherent ecosystem.
     </h2>
     <p style="color:var(--muted);max-width:560px;margin-bottom:40px;font-size:15px;line-height:1.65;">
       Each SI product solves a specific, real problem independently — and becomes more
@@ -228,7 +229,7 @@
           <div class="product-tag">Water</div>
           <h3 style="color:var(--water)">SI Water</h3>
         </div>
-        <p>Intelligent tank and borehole monitoring. Real-time volume in litres, daily usage totals, leak detection and pump protection — all on your Home Assistant dashboard. No subscription.</p>
+        <p>Intelligent tank and borehole monitoring. Real-time volume in litres, daily usage totals, leak detection and pump protection — all in the SI app, and in Home Assistant if you use it. No subscription.</p>
         <span class="card-link">Monitor your tank →</span>
       </a>
 
@@ -305,7 +306,7 @@
       <div class="arch-branch" style="display:flex;align-items:center;gap:6px;flex-shrink:0;flex-wrap:wrap;">
         <div class="arch-node" style="min-width:110px;">
           <small>Inverter</small>
-          Sunsynk
+          Sunsynk, Deye + more
         </div>
         <div class="arch-arrow arch-label">RS485</div>
         <div class="arch-node" style="min-width:130px;border-color:var(--gateway);color:var(--gateway);">
@@ -400,7 +401,7 @@
           <div style="font-size:20px;flex-shrink:0;">🔭</div>
           <div>
             <strong style="font-size:14px;">Remote access when you want it</strong>
-            <p style="font-size:13px;color:var(--muted);margin-top:3px;">Encrypted tunnel — no port-forwarding. View your systems from anywhere. First year included.</p>
+            <p style="font-size:13px;color:var(--muted);margin-top:3px;">Encrypted tunnel — no port-forwarding. View your systems from anywhere. No subscription.</p>
           </div>
         </div>
       </div>
@@ -433,7 +434,7 @@
         <div style="display:flex;flex-direction:column;gap:8px;">
           <div style="display:flex;gap:10px;align-items:center;">
             <span style="color:var(--gateway);font-weight:700;font-size:14px;">✓</span>
-            <span style="font-size:14px;color:var(--muted);">Your data stays on your property.</span>
+            <span style="font-size:14px;color:var(--muted);">Decisions are made on your property, not in the cloud.</span>
           </div>
           <div style="display:flex;gap:10px;align-items:center;">
             <span style="color:var(--gateway);font-weight:700;font-size:14px;">✓</span>
@@ -441,7 +442,7 @@
           </div>
           <div style="display:flex;gap:10px;align-items:center;">
             <span style="color:var(--gateway);font-weight:700;font-size:14px;">✓</span>
-            <span style="font-size:14px;color:var(--muted);">And if you run Home Assistant — SI speaks MQTT natively.</span>
+            <span style="font-size:14px;color:var(--muted);">And if you run Home Assistant, it finds your SI devices automatically.</span>
           </div>
         </div>
       </div>
@@ -505,7 +506,7 @@
           That's exactly what Solaire Intelligence does. At the heart of the system is the <strong style="color:var(--text);">Energy Comfort Model</strong> — ECM.
         </p>
         <p style="color:var(--muted);font-size:15px;line-height:1.7;margin-bottom:14px;">
-          ECM gathers multiple data points from your energy system — solar production, battery state, charging activity, grid usage and more — and combines them into a single, easy-to-understand score that represents how comfortable your energy system is right now.
+          ECM reads four things from your energy system — solar production, battery level, grid usage and house load — and combines them into a single, easy-to-understand score that represents how comfortable your energy system is right now.
         </p>
         <p style="font-size:16px;font-weight:700;color:var(--text);margin-bottom:20px;font-style:italic;padding-left:14px;border-left:3px solid var(--gateway);">
           Instead of every appliance needing to understand solar panels, batteries and inverters — they simply look at the ECM score.
@@ -587,7 +588,7 @@
           </p>
 
           <p style="font-size:14px;color:var(--muted);line-height:1.7;margin-bottom:24px;padding:14px;background:var(--panel-2);border-radius:var(--radius-sm);border:1px solid var(--line);">
-            Today it's a pool. Tomorrow it could be your geyser, borehole pump, floor heating, air conditioning, or EV charger.<br><br>
+            Today it runs pools, borehole pumps, and geysers and other loads on Shelly switches. EV charging is next.<br><br>
             <strong style="color:var(--text);">One energy language. One score. Unlimited possibilities.</strong>
           </p>
 
@@ -857,7 +858,7 @@
       <div style="display:flex;flex-direction:column;gap:10px;">
         <div style="display:flex;gap:10px;align-items:center;padding:14px;background:var(--panel-2);border:1px solid var(--line);border-radius:var(--radius-sm);">
           <span style="color:var(--ok);font-size:16px;">✓</span>
-          <span style="font-size:14px;">Documented wiring diagrams in every box</span>
+          <span style="font-size:14px;">Printed quick start guide in every box</span>
         </div>
         <div style="display:flex;gap:10px;align-items:center;padding:14px;background:var(--panel-2);border:1px solid var(--line);border-radius:var(--radius-sm);">
           <span style="color:var(--ok);font-size:16px;">✓</span>
@@ -1069,6 +1070,7 @@
       <h4>Resources</h4>
       <ul>
         <li><a href="learn.html">Learning Centre</a></li>
+        <li><a href="/blog">Blog</a></li>
         <li><a href="/sunsynk-wifi-dongle-alternative">Sunsynk dongle alternative</a></li>
         <li><a href="/smart-pack">SI Smart Pack</a></li>
         <li><a href="/sunsynk-deye-home-assistant">Home Assistant guide</a></li>

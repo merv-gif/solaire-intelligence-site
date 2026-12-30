@@ -35,6 +35,7 @@ scripts = f"""
     gtag('event', 'whatsapp_click', {{'link_text': (a.textContent||'').trim().slice(0,60), 'page': '{slug}'}});
   }});
 </script>
+<script src="/maria-chat.js" defer></script>
 </body>
 </html>
 """

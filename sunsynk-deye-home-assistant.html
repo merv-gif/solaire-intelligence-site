@@ -15,7 +15,7 @@
   <meta property="og:url" content="https://solaire-intelligence.co.za/sunsynk-deye-home-assistant" />
   <meta property="og:image" content="https://solaire-intelligence.co.za/assets/products/si-gateway-device-v2.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can Home Assistant read a Sunsynk inverter without the cloud?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Reading the inverter over its RS485 port, either with a DIY ESP32 or Raspberry Pi reader or a ready-made gateway, keeps the data on your own network with no cloud account."}}, {"@type": "Question", "name": "Does the same method work for Deye inverters?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Sunsynk and Deye hybrid inverters use the same Modbus register maps, so the RS485 routes work on both. Single-phase and three-phase models need different configurations."}}, {"@type": "Question", "name": "How often does the data update?", "acceptedAnswer": {"@type": "Answer", "text": "The cloud route updates when the dongle uploads, typically every 1 to 5 minutes. A local RS485 reader updates every few seconds; the SI Gateway reads every 5 seconds."}}, {"@type": "Question", "name": "Do I need Home Assistant to use the SI Gateway?", "acceptedAnswer": {"@type": "Answer", "text": "No. The SI app and web portal work on their own, and the gateway's load control runs on the device. Home Assistant is optional."}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can Home Assistant read a Sunsynk inverter without the cloud?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Reading the inverter over its RS485 port, either with a DIY ESP32 or Raspberry Pi reader or a ready-made gateway, gets the data over your own network, without the manufacturer's cloud."}}, {"@type": "Question", "name": "Does the same method work for Deye inverters?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Sunsynk and Deye hybrid inverters use the same Modbus register maps, so the RS485 routes work on both. Single-phase and three-phase models need different configurations."}}, {"@type": "Question", "name": "How often does the data update?", "acceptedAnswer": {"@type": "Answer", "text": "The cloud route updates when the dongle uploads, typically every 1 to 5 minutes. A local RS485 reader updates every few seconds; the SI Gateway reads every 5 seconds."}}, {"@type": "Question", "name": "Do I need Home Assistant to use the SI Gateway?", "acceptedAnswer": {"@type": "Answer", "text": "No. The SI app and web portal work on their own, and the gateway's load control runs on the device. Home Assistant is optional."}}]}</script>
 <!-- SEO:END -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -64,6 +64,7 @@
         <div class="nav-dropdown">
           <a href="ecm.html">How ECM works</a>
           <a href="learn.html">Guides</a>
+          <a href="/blog">Blog</a>
           <a href="/videos">Videos</a>
           <a href="docs.html">Documents and manuals</a>
         </div>
@@ -198,7 +199,7 @@
   <div class="wrap" style="max-width:860px;">
     <p class="section-label">Questions</p>
     <h2 style="font-size:clamp(20px,3vw,28px);font-weight:800;letter-spacing:-0.02em;margin-bottom:20px;">Common questions</h2>
-    <div class="card" style="margin-bottom:12px;"><h3 style="font-size:16px;margin:0 0 6px;">Can Home Assistant read a Sunsynk inverter without the cloud?</h3><p style="color:var(--muted);margin:0;line-height:1.65;">Yes. Reading the inverter over its RS485 port, either with a DIY ESP32 or Raspberry Pi reader or a ready-made gateway, keeps the data on your own network with no cloud account.</p></div>
+    <div class="card" style="margin-bottom:12px;"><h3 style="font-size:16px;margin:0 0 6px;">Can Home Assistant read a Sunsynk inverter without the cloud?</h3><p style="color:var(--muted);margin:0;line-height:1.65;">Yes. Reading the inverter over its RS485 port, either with a DIY ESP32 or Raspberry Pi reader or a ready-made gateway, gets the data over your own network, without the manufacturer's cloud.</p></div>
     <div class="card" style="margin-bottom:12px;"><h3 style="font-size:16px;margin:0 0 6px;">Does the same method work for Deye inverters?</h3><p style="color:var(--muted);margin:0;line-height:1.65;">Yes. Sunsynk and Deye hybrid inverters use the same Modbus register maps, so the RS485 routes work on both. Single-phase and three-phase models need different configurations.</p></div>
     <div class="card" style="margin-bottom:12px;"><h3 style="font-size:16px;margin:0 0 6px;">How often does the data update?</h3><p style="color:var(--muted);margin:0;line-height:1.65;">The cloud route updates when the dongle uploads, typically every 1 to 5 minutes. A local RS485 reader updates every few seconds; the SI Gateway reads every 5 seconds.</p></div>
     <div class="card"><h3 style="font-size:16px;margin:0 0 6px;">Do I need Home Assistant to use the SI Gateway?</h3><p style="color:var(--muted);margin:0;line-height:1.65;">No. The SI app and web portal work on their own, and the gateway's load control runs on the device. Home Assistant is optional.</p></div>
@@ -244,6 +245,7 @@
       <h4>Resources</h4>
       <ul>
         <li><a href="learn.html">Learning Centre</a></li>
+        <li><a href="/blog">Blog</a></li>
         <li><a href="/sunsynk-wifi-dongle-alternative">Sunsynk dongle alternative</a></li>
         <li><a href="/smart-pack">SI Smart Pack</a></li>
         <li><a href="/sunsynk-deye-home-assistant">Home Assistant guide</a></li>

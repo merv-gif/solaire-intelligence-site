@@ -1,0 +1,98 @@
+<!-- ── Article ────────────────────────────────────────────────────────────── -->
+<style>
+  .post { padding: 48px 0 72px; }
+  .post h1 { font-size: clamp(28px, 5vw, 42px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; margin: 0 0 14px; }
+  .post .byline { color: var(--muted); font-size: 14px; margin: 0 0 28px; }
+  .post h2 { font-size: clamp(21px, 3vw, 28px); font-weight: 800; letter-spacing: -0.01em; line-height: 1.25; margin: 44px 0 14px; }
+  .post h3 { font-size: 18px; font-weight: 700; margin: 28px 0 10px; }
+  .post p, .post li { font-size: 17px; line-height: 1.7; }
+  .post p { margin: 0 0 16px; }
+  .post ol { margin: 0 0 18px 22px; }
+  .post li { margin-bottom: 10px; }
+  .post a:not(.btn) { color: var(--gateway); text-decoration: underline; text-underline-offset: 3px; }
+  .post .table-scroll { overflow-x: auto; margin: 0 0 20px; }
+  .post table { width: 100%; min-width: 600px; border-collapse: collapse; }
+  .post th, .post td { text-align: left; vertical-align: top; padding: 12px 10px; font-size: 15px; line-height: 1.5; border-bottom: 1px solid var(--line); }
+  .post th { color: var(--muted); font-size: 13px; }
+  .post figure { margin: 32px 0; text-align: center; }
+  .post figure video { width: 280px; max-width: 100%; aspect-ratio: 9/16; border-radius: 20px; border: 1px solid var(--line); background: #0b1220; }
+  .post figcaption { color: var(--muted); font-size: 14px; margin-top: 10px; }
+  .post .card { margin-bottom: 12px; }
+  .post .card h3 { margin: 0 0 6px; font-size: 17px; }
+  .post .card p { margin: 0; font-size: 16px; }
+  @media (prefers-color-scheme: light) { .post a:not(.btn) { color: #8a5a00; } }
+</style>
+<article class="post">
+  <div class="wrap-narrow">
+    <p class="section-label"><a href="/blog" style="color:inherit;text-decoration:none;">← Blog</a></p>
+    <h1>Battery full by midday? How to run your geyser and pool pump on excess solar</h1>
+    <p class="byline">By <a href="/about">Merv Trollip</a>, electrician and founder of Solaire Intelligence · <time datetime="2026-12-30">30 December 2026</time></p>
+
+    <p>If your battery is full before lunch, your panels could be making more power than you are using. The fix is to give that power somewhere useful to go, and in most South African homes that means the geyser first and the pool pump second.</p>
+
+    <h2>Why your solar drops when the battery is full</h2>
+    <p>You look at the app at noon. Clear sky, battery at 100%, and the panels are making 900 W. At ten o'clock they were making 5 kW. Nothing is broken.</p>
+    <p>A hybrid inverter only makes what it can place. It feeds the house, then the battery. Once the battery is full, and unless your system is set up to export, the house is all that is left. If the house needs 900 W, the inverter holds the panels back to 900 W.</p>
+    <p>This is also why the spare power is so easy to miss. Your app shows what the panels are making, not what they could be making. There is no line on the graph for solar you never used.</p>
+    <p>You can see it for yourself. On a clear day with a full battery, switch on the kettle and watch the solar figure. If it jumps to cover the kettle, you had power to spare.</p>
+
+    <h2>Start with the geyser, then the pool pump</h2>
+    <p>The best loads to move are the ones where nobody minds what time they run.</p>
+    <p><strong>The geyser</strong> is the big one. Heating 150 litres from 20°C to 60°C takes about 7 kWh. With a 3 kW element that is roughly two hours and twenty minutes. A 200 litre geyser needs a little over 9 kWh. The tank then holds that heat into the evening, so a hot geyser works like a second battery that you already own. Multiply those units by your own tariff to see what a day of grid heating is worth to you.</p>
+    <p><strong>The pool pump</strong> is the steady one. It draws less but runs for hours, and the pool does not care whether those hours start at 8am or 11am.</p>
+    <p><strong>Underfloor heating, a pool heat pump, a borehole pump and car charging</strong> all suit the same treatment.</p>
+
+    <h3>Check where the geyser is wired</h3>
+    <p>Many installers leave the geyser on the non-essential side, so it does not run from the battery in a power cut. On a Sunsynk or Deye, your solar can still reach it there, but only if the CT coil is fitted correctly on the incoming supply and the inverter is set to use it. If your geyser always seems to run from the grid in full sun, have your installer check the CT first. No timer or app will fix a CT that is in the wrong place or facing the wrong way.</p>
+
+    <h2>Three ways to run a geyser on excess solar</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Method</th><th>How it decides</th><th>Works well when</th><th>Where it falls short</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Timer</strong></td><td>By the clock</td><td>Your days are sunny and predictable</td><td>It switches on in the rain too, from the battery or the grid</td></tr>
+          <tr><td><strong>Inverter Aux (smart load) port</strong></td><td>Battery level and solar power, on a Sunsynk or Deye</td><td>You have one main load to control</td><td>Loads must be wired to that port, and everything on it switches together</td></tr>
+          <tr><td><strong>Live control</strong></td><td>Solar, battery, grid and house load together</td><td>You have several loads and changing weather</td><td>It needs a device that reads the inverter</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>A timer is a good first step. Set the geyser for late morning, once the battery has had a head start, and you will already use more of your own power.</p>
+    <p>The Aux port is smarter because it looks at the battery. Set the switch-off level too low, though, and the geyser will happily drain the battery you were saving for tonight.</p>
+    <p>Both are fixed rules, and the weather is not. Neither one can weigh up a cloudy morning, an oven that has just gone on and a battery that is only half full.</p>
+
+    <h2>How we solved it: one score for the whole house</h2>
+    <p>I built Solaire Intelligence because my own solar plant was not giving me the returns I was promised. The missing piece was simple to describe and hard to build: the house needed to know when it had power to spare.</p>
+    <p>Our answer is the <a href="/ecm">Energy Comfort Model, or ECM</a>. The <a href="/si-gateway">SI Gateway</a> reads your inverter every few seconds and looks at four things: solar, battery, grid and house load. It turns them into one score from 0 to 20. A low score means hold back. A high score means there is power to use.</p>
+    <p>You give each appliance its own level. The pool pump might start at a moderate score, and the geyser only when things are comfortable. Each switch reads the score and makes its own decision.</p>
+    <figure>
+      <video src="/assets/videos/good-solar.mp4" poster="/assets/videos/good-solar.jpg" controls playsinline preload="none"></video>
+      <figcaption>A morning in 35 seconds: the battery fills, the score climbs, and the loads come on one by one.</figcaption>
+    </figure>
+    <p>Remember that a full battery hides what the panels can really do. ECM deals with that by trying. It lets a load come on and watches what happens. If the panels pick it up, the load keeps running. If a cloud comes over, the score drops, the load goes off, and it tries again later. Built-in delays stop anything from flicking on and off.</p>
+    <p>All of this happens inside your home, so it carries on when the internet is down. In my own house, seeing the plant clearly and letting it manage the loads cut our reliance on the grid by a further 30%.</p>
+
+    <h2>What you need to set it up</h2>
+    <ol>
+      <li><strong>An SI Gateway</strong> connected to your inverter. Your existing Sunsynk or Deye dongle stays where it is.</li>
+      <li><strong>A Shelly switch</strong> for each load. Plus, Pro, Gen3 and Gen4 models all work, so you can use the ones you already have. <a href="/shelly">See how SI works with Shelly</a>.</li>
+      <li><strong>An electrician</strong> to wire the geyser and pump switches and issue the CoC. Larger loads should switch through a contactor.</li>
+      <li><strong>A level for each load</strong> in the SI app. You can use a timer, a solar level or both.</li>
+    </ol>
+    <p>Starting from scratch? The <a href="/smart-pack">SI Smart Pack</a> puts the gateway and the Shelly switches together.</p>
+
+    <h2>Common questions</h2>
+    <div class="card"><h3>Will the geyser drain my battery?</h3><p>Not if the level is set sensibly. When the battery drops or the sun goes in, the score falls and the geyser switches off. The reserve you set on your inverter stays in place underneath.</p></div>
+    <div class="card"><h3>What happens after three days of rain?</h3><p>Keep a short timer slot as a backup so there is always hot water. Leave the thermostat at 60°C, which also keeps the water in the tank hygienic.</p></div>
+    <div class="card"><h3>Which inverters does this work with?</h3><p>Sunsynk, Deye and LuxPower SNA. Axpert types and Growatt SPF are new, and on those the solar runs the loads wired to the inverter's own output, so the geyser has to be on that side.</p></div>
+    <div class="card"><h3>Do I need a bigger battery instead?</h3><p>See what you can use during the day first. If the battery is still full by noon with the geyser and pool pump running on solar, you will have real numbers to decide with.</p></div>
+    <div class="card"><h3>Do I need Home Assistant?</h3><p>No. Everything runs from the SI app. If you already use it, our <a href="/sunsynk-deye-home-assistant">Home Assistant guide</a> shows how the two connect.</p></div>
+
+    <h2>See what your panels could be doing</h2>
+    <p>Open the live demo and watch a plant at work, no login needed. When you are ready, order your SI Gateway or send us a photo of your inverter's label on WhatsApp, and we will tell you what you need.</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:20px;">
+      <a class="btn btn-primary" style="background:linear-gradient(135deg,var(--gateway),#ffcc44);color:#0b1220;border:none;" href="/shop#si-gateway">Get the SI Gateway →</a>
+      <a class="btn btn-ghost" href="https://portal.solaire-intelligence.co.za/login?demo=1">Try the live demo</a>
+      <a class="btn btn-ghost" href="https://wa.me/27664179672?text=Hi%2C%20I%27d%20like%20to%20run%20my%20geyser%20and%20pool%20pump%20on%20excess%20solar.%20Here%27s%20my%20inverter%27s%20label%3A">WhatsApp 066 417 9672</a>
+    </div>
+  </div>
+</article>

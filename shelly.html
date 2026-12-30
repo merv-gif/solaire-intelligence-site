@@ -4,18 +4,18 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Shelly Switches on Solar: Works with Solaire Intelligence</title>
-  <meta name="description" content="Add the Shelly Plus, Pro, Gen3 and Gen4 switches you already own to Solaire Intelligence. The SI Gateway switches them on when your Sunsynk or Deye solar has power to spare. Set up from the SI app in about a minute." />
+  <meta name="description" content="Add the Shelly Plus, Pro, Gen3 and Gen4 switches you already own to Solaire Intelligence. The SI Gateway switches them on when your solar has power to spare. Set up from the SI app in about a minute." />
   <!-- SEO:BEGIN (scripts/seo-tags.py) -->
   <link rel="canonical" href="https://solaire-intelligence.co.za/shelly" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Solaire Intelligence" />
   <meta property="og:locale" content="en_ZA" />
   <meta property="og:title" content="Shelly Switches on Solar: Works with Solaire Intelligence" />
-  <meta property="og:description" content="Add the Shelly Plus, Pro, Gen3 and Gen4 switches you already own to Solaire Intelligence. The SI Gateway switches them on when your Sunsynk or Deye solar has power to spare. Set up from the SI app in about a minute." />
+  <meta property="og:description" content="Add the Shelly Plus, Pro, Gen3 and Gen4 switches you already own to Solaire Intelligence. The SI Gateway switches them on when your solar has power to spare. Set up from the SI app in about a minute." />
   <meta property="og:url" content="https://solaire-intelligence.co.za/shelly" />
   <meta property="og:image" content="https://solaire-intelligence.co.za/assets/videos/si-shelly-poster.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Runs on spare solar", "acceptedAnswer": {"@type": "Answer", "text": "Set the ECM level each load needs. When the score passes it, the load comes on. When the sun goes, it goes off."}}, {"@type": "Question", "name": "Timers and boost", "acceptedAnswer": {"@type": "Answer", "text": "Time windows, a one-press boost and manual on/off, all from the SI app."}}, {"@type": "Question", "name": "Decided at home", "acceptedAnswer": {"@type": "Answer", "text": "The control logic runs on the Shelly itself. It reads the solar score straight from your SI Gateway over your home network, with the SI server as a backup."}}, {"@type": "Question", "name": "One app for the plant", "acceptedAnswer": {"@type": "Answer", "text": "Your inverter, battery and every switch on one screen, with no subscription."}}, {"@type": "Question", "name": "Do I need to buy new switches?", "acceptedAnswer": {"@type": "Answer", "text": "No. If your Shellys are Plus, Pro, Gen3 or Gen4, SI adds the ones you already have. You only need an SI Gateway on your inverter."}}, {"@type": "Question", "name": "Will my Shelly app still work?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Your Shelly app keeps working as before. SI adds its own script and a secure connection to the SI server alongside it."}}, {"@type": "Question", "name": "How does the Shelly know when there's spare solar?", "acceptedAnswer": {"@type": "Answer", "text": "The SI Gateway reads your Sunsynk or Deye inverter every few seconds and works out an ECM score from 0 to 20. The Shelly reads that score from the gateway over your home WiFi and switches when it passes the level you set."}}, {"@type": "Question", "name": "Do I need Home Assistant?", "acceptedAnswer": {"@type": "Answer", "text": "No. Everything is set up and run from the SI app. Home Assistant is optional."}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Runs on spare solar", "acceptedAnswer": {"@type": "Answer", "text": "Set the ECM level each load needs. When the score passes it, the load comes on. When the sun goes, it goes off."}}, {"@type": "Question", "name": "Timers and boost", "acceptedAnswer": {"@type": "Answer", "text": "Time windows, a one-press boost and manual on/off, all from the SI app."}}, {"@type": "Question", "name": "Decided at home", "acceptedAnswer": {"@type": "Answer", "text": "The control logic runs on the Shelly itself. It reads the solar score straight from your SI Gateway over your home network, with the SI server as a backup."}}, {"@type": "Question", "name": "One app for the plant", "acceptedAnswer": {"@type": "Answer", "text": "Your inverter, battery and every switch on one screen, with no subscription."}}, {"@type": "Question", "name": "Do I need to buy new switches?", "acceptedAnswer": {"@type": "Answer", "text": "No. If your Shellys are Plus, Pro, Gen3 or Gen4, SI adds the ones you already have. You only need an SI Gateway on your inverter."}}, {"@type": "Question", "name": "Will my Shelly app still work?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Your Shelly app keeps working as before. SI adds its own script and a secure connection to the SI server alongside it."}}, {"@type": "Question", "name": "How does the Shelly know when there's spare solar?", "acceptedAnswer": {"@type": "Answer", "text": "The SI Gateway reads your inverter every few seconds and works out an ECM score from 0 to 20. The Shelly reads that score from the gateway over your home WiFi and switches when it passes the level you set."}}, {"@type": "Question", "name": "Do I need Home Assistant?", "acceptedAnswer": {"@type": "Answer", "text": "No. Everything is set up and run from the SI app. Home Assistant is optional."}}]}</script>
 <!-- SEO:END -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -73,6 +73,7 @@
         <div class="nav-dropdown">
           <a href="ecm.html">How ECM works</a>
           <a href="learn.html">Guides</a>
+          <a href="/blog">Blog</a>
           <a href="/videos">Videos</a>
           <a href="docs.html">Documents and manuals</a>
         </div>
@@ -181,8 +182,9 @@
       range (Shelly 1, 2.5 and others without "Plus" or a generation in the name) can't run the SI script.
     </p>
     <p style="color:var(--muted);font-size:15px;line-height:1.7;">
-      You'll also need an <a href="/si-gateway" style="color:var(--gateway);">SI Gateway</a> on a Sunsynk or Deye inverter.
+      You'll also need an <a href="/si-gateway" style="color:var(--gateway);">SI Gateway</a> on a Sunsynk, Deye or LuxPower SNA inverter. Axpert types and Growatt SPF are new, and on those solar runs the loads wired to the inverter&rsquo;s own output.
       Switching a geyser or pump? Have an electrician wire it; bigger loads should go through a contactor.
+      <a href="/excess-solar-geyser-pool-pump" style="color:var(--gateway);">How to run your geyser and pool pump on excess solar →</a>
     </p>
   </div>
 </section>
@@ -194,7 +196,7 @@
     <h2 style="font-size:clamp(20px,3vw,28px);font-weight:800;letter-spacing:-0.02em;margin-bottom:20px;">Common questions</h2>
     <div class="card" style="margin-bottom:12px;"><h3 style="font-size:16px;margin:0 0 6px;">Do I need to buy new switches?</h3><p style="color:var(--muted);margin:0;line-height:1.65;">No. If your Shellys are Plus, Pro, Gen3 or Gen4, SI adds the ones you already have. You only need an SI Gateway on your inverter.</p></div>
     <div class="card" style="margin-bottom:12px;"><h3 style="font-size:16px;margin:0 0 6px;">Will my Shelly app still work?</h3><p style="color:var(--muted);margin:0;line-height:1.65;">Yes. Your Shelly app keeps working as before. SI adds its own script and a secure connection to the SI server alongside it.</p></div>
-    <div class="card" style="margin-bottom:12px;"><h3 style="font-size:16px;margin:0 0 6px;">How does the Shelly know when there's spare solar?</h3><p style="color:var(--muted);margin:0;line-height:1.65;">The SI Gateway reads your Sunsynk or Deye inverter every few seconds and works out an ECM score from 0 to 20. The Shelly reads that score from the gateway over your home WiFi and switches when it passes the level you set.</p></div>
+    <div class="card" style="margin-bottom:12px;"><h3 style="font-size:16px;margin:0 0 6px;">How does the Shelly know when there's spare solar?</h3><p style="color:var(--muted);margin:0;line-height:1.65;">The SI Gateway reads your inverter every few seconds and works out an ECM score from 0 to 20. The Shelly reads that score from the gateway over your home WiFi and switches when it passes the level you set.</p></div>
     <div class="card"><h3 style="font-size:16px;margin:0 0 6px;">Do I need Home Assistant?</h3><p style="color:var(--muted);margin:0;line-height:1.65;">No. Everything is set up and run from the SI app. Home Assistant is optional.</p></div>
   </div>
 </section>
@@ -238,6 +240,7 @@
       <h4>Resources</h4>
       <ul>
         <li><a href="learn.html">Learning Centre</a></li>
+        <li><a href="/blog">Blog</a></li>
         <li><a href="/sunsynk-wifi-dongle-alternative">Sunsynk dongle alternative</a></li>
         <li><a href="/smart-pack">SI Smart Pack</a></li>
         <li><a href="/sunsynk-deye-home-assistant">Home Assistant guide</a></li>

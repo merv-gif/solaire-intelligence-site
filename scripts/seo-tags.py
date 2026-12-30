@@ -5,7 +5,7 @@ Idempotent: everything this script adds sits between the SEO:BEGIN / SEO:END
 markers in each page's <head>, and re-running replaces that block. Run from the
 repo root:  python3 scripts/seo-tags.py
 """
-import json, re, pathlib
+import html as html_mod, json, re, pathlib
 
 SITE = "https://solaire-intelligence.co.za"
 OG_DEFAULT = SITE + "/assets/products/si-gateway-device-v2.png"
@@ -33,10 +33,16 @@ PAGES = {
     "sunsynk-deye-home-assistant": {"path": "/sunsynk-deye-home-assistant",
                                     "image": SITE + "/assets/products/si-gateway-device-v2.png",
                                     "faq_from_page": True},
+    "blog": {"path": "/blog", "image": OG_DEFAULT},
+    # Blog articles: "article" carries the dates, and the page's <h1> is the headline.
+    "excess-solar-geyser-pool-pump": {"path": "/excess-solar-geyser-pool-pump",
+                                      "image": SITE + "/assets/videos/good-solar.jpg",
+                                      "article": {"published": "2026-12-30", "modified": "2026-12-30"},
+                                      "faq_from_page": True},
     "videos": {"path": "/videos", "image": SITE + "/assets/videos/gateway-explainer.jpg"},
     "smart-pack": {"path": "/smart-pack", "image": SITE + "/assets/products/shelly/shelly-1pm-gen4.png",
                    "product": {"name": "SI Smart Pack", "price": "2399",
-                               "description": "SI Gateway plus one to four Shelly 1PM Gen4 smart switches. ECM turns the geyser, pool pump and other loads on when the Sunsynk or Deye inverter has solar to spare. No subscription.",
+                               "description": "SI Gateway plus one to four Shelly 1PM Gen4 smart switches. ECM turns the geyser, pool pump and other loads on when the inverter has solar to spare. No subscription.",
                                "free_delivery": True}},
     "shelly": {"path": "/shelly", "image": SITE + "/assets/videos/si-shelly-poster.jpg", "faq_from_page": True},
     "sunsynk-wifi-dongle-alternative": {"path": "/sunsynk-wifi-dongle-alternative",
@@ -45,7 +51,7 @@ PAGES = {
 }
 
 def attr(s):
-    return s.replace("&", "&amp;").replace('"', "&quot;")
+    return html_mod.unescape(s).replace("&", "&amp;").replace('"', "&quot;")
 
 def text(s):
     return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", s)).strip()
@@ -60,7 +66,7 @@ def build_block(slug, cfg, html):
 
     lines = ['<!-- SEO:BEGIN (scripts/seo-tags.py) -->',
              f'  <link rel="canonical" href="{url}" />']
-    og = {"og:type": "product" if "product" in cfg else "website",
+    og = {"og:type": "product" if "product" in cfg else "article" if "article" in cfg else "website",
           "og:site_name": "Solaire Intelligence", "og:locale": "en_ZA",
           "og:title": title, "og:description": desc, "og:url": url, "og:image": cfg["image"]}
     for k, v in og.items():
@@ -88,6 +94,16 @@ def build_block(slug, cfg, html):
         ld.append({"@context": "https://schema.org", "@type": "Product", "name": p["name"],
                    "description": p["description"], "image": cfg["image"],
                    "brand": {"@type": "Brand", "name": "Solaire Intelligence"}, "offers": offer})
+    art = cfg.get("article")
+    if art:
+        h1 = re.search(r"<h1[^>]*>(.*?)</h1>", html, re.S)
+        ld.append({"@context": "https://schema.org", "@type": "Article",
+                   "headline": html_mod.unescape(text(h1.group(1))) if h1 else title,
+                   "description": html_mod.unescape(desc), "image": cfg["image"], "mainEntityOfPage": url,
+                   "datePublished": art["published"], "dateModified": art["modified"],
+                   "author": {"@type": "Person", "name": "Mervyn Trollip", "url": SITE + "/about"},
+                   "publisher": {"@type": "Organization", "name": "Solaire Intelligence",
+                                 "logo": {"@type": "ImageObject", "url": SITE + "/assets/si-logo.png"}}})
     if cfg.get("faq_from_page"):
         qa = re.findall(r'<div class="card"[^>]*><h3[^>]*>(.*?)</h3><p[^>]*>(.*?)</p></div>', html, re.S)
         if qa:

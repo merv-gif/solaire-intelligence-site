@@ -10,12 +10,12 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Solaire Intelligence" />
   <meta property="og:locale" content="en_ZA" />
-  <meta property="og:title" content="Sunsynk &amp;amp; Deye WiFi Dongle Alternative — Local, Real-Time, Home Assistant Ready · SI Gateway" />
+  <meta property="og:title" content="Sunsynk &amp; Deye WiFi Dongle Alternative — Local, Real-Time, Home Assistant Ready · SI Gateway" />
   <meta property="og:description" content="Looking for a Sunsynk or Deye WiFi dongle alternative? The SI Gateway reads your inverter over RS485 every 5 seconds, works without the cloud, plugs straight into Home Assistant and has no subscription. R1,850 incl VAT, free delivery in South Africa." />
   <meta property="og:url" content="https://solaire-intelligence.co.za/sunsynk-wifi-dongle-alternative" />
   <meta property="og:image" content="https://solaire-intelligence.co.za/assets/products/si-gateway-device-v2.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do I have to remove my Sunsynk or Deye dongle?", "acceptedAnswer": {"@type": "Answer", "text": "No. The SI Gateway talks to the inverter over Modbus on its RS485 port, so your existing dongle stays where it is. Keep it for the manufacturer's firmware updates and as a backup."}}, {"@type": "Question", "name": "Do I need Home Assistant?", "acceptedAnswer": {"@type": "Answer", "text": "No. The SI app and web portal work on their own. Home Assistant is optional, and the gateway shows up in it automatically if you run it."}}, {"@type": "Question", "name": "Is there a subscription?", "acceptedAnswer": {"@type": "Answer", "text": "No. It's a once-off R1,850 including VAT, with app access included."}}, {"@type": "Question", "name": "Can I see my system when I'm away from home?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The app connects over an encrypted link with no router setup, port-forwarding or third-party tunnel."}}, {"@type": "Question", "name": "How often does the data update?", "acceptedAnswer": {"@type": "Answer", "text": "The gateway reads your inverter every 5 seconds."}}, {"@type": "Question", "name": "Which inverters does it work with?", "acceptedAnswer": {"@type": "Answer", "text": "Sunsynk and Deye hybrid inverters: 5.5, 8, 10, 12 and 16 kW single phase, 12 kW three phase and 50 kW high-voltage three phase. Ask us about other models."}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do I have to remove my Sunsynk or Deye dongle?", "acceptedAnswer": {"@type": "Answer", "text": "No. The SI Gateway talks to the inverter over Modbus on its RS485 port, so your existing dongle stays where it is. Keep it for the manufacturer's firmware updates and as a backup."}}, {"@type": "Question", "name": "Do I need Home Assistant?", "acceptedAnswer": {"@type": "Answer", "text": "No. The SI app and web portal work on their own. Home Assistant is optional, and the gateway shows up in it automatically if you run it."}}, {"@type": "Question", "name": "Is there a subscription?", "acceptedAnswer": {"@type": "Answer", "text": "No. It's a once-off R1,850 including VAT, with app access included."}}, {"@type": "Question", "name": "Can I see my system when I'm away from home?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The app connects over an encrypted link with no router setup, port-forwarding or third-party tunnel."}}, {"@type": "Question", "name": "How often does the data update?", "acceptedAnswer": {"@type": "Answer", "text": "The gateway reads your inverter every 5 seconds."}}, {"@type": "Question", "name": "Which inverters does it work with?", "acceptedAnswer": {"@type": "Answer", "text": "Sunsynk and Deye hybrid inverters: 5.5, 8, 10, 12 and 16 kW single phase, 12 kW three phase and 50 kW high-voltage three phase. LuxPower SNA is supported too, and Axpert types and Growatt SPF are new."}}]}</script>
 <!-- SEO:END -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -64,6 +64,7 @@
         <div class="nav-dropdown">
           <a href="ecm.html">How ECM works</a>
           <a href="learn.html">Guides</a>
+          <a href="/blog">Blog</a>
           <a href="/videos">Videos</a>
           <a href="docs.html">Documents and manuals</a>
         </div>
@@ -109,7 +110,7 @@
     <div class="card" style="overflow-x:auto;">
       <table class="spec-table" style="min-width:560px;">
         <tr><td style="font-weight:700;">&nbsp;</td><td style="font-weight:700;">Standard WiFi dongle</td><td style="font-weight:700;color:var(--gateway);">SI Gateway</td></tr>
-        <tr><td>Where your data goes</td><td>Up to the manufacturer's cloud, then back to your app</td><td>Stays on your own network. Remote viewing over an encrypted connection, no port-forwarding</td></tr>
+        <tr><td>How your data travels</td><td>Up to the manufacturer's cloud, then back to your app</td><td>Straight from the inverter to your own network. The SI app gets it over an encrypted connection, no port-forwarding</td></tr>
         <tr><td>How fresh the numbers are</td><td>Uploads typically every 1 to 5 minutes</td><td>Reads the inverter every 5 seconds</td></tr>
         <tr><td>Internet or cloud goes down</td><td>App stops updating until the connection returns</td><td>Local dashboard, Home Assistant and SI automations keep running</td></tr>
         <tr><td>Home Assistant</td><td>The official integration reads from the Sunsynk cloud and needs your Sunsynk Connect login</td><td>Native ESPHome device, auto-discovered on your network. No add-on, API key or cloud account</td></tr>
@@ -133,7 +134,7 @@
       <div class="feature-card">
         <div class="feature-icon">🔒</div>
         <h3>Runs locally</h3>
-        <p>The SI Gateway talks to your inverter over RS485 Modbus and keeps everything on your own network. A cloud outage on someone else's server doesn't blank your system.</p>
+        <p>The SI Gateway talks to your inverter over RS485 Modbus and runs everything on your own network. A cloud outage on someone else's server doesn't blank your system.</p>
       </div>
       <div class="feature-card">
         <div class="feature-icon">🏠</div>
@@ -173,8 +174,8 @@
       <li>Ask your installer to confirm the dongle's upload interval.</li>
     </ul>
     <p style="color:var(--muted);font-size:15px;line-height:1.7;">
-      If you're done depending on a cloud you don't control, the SI Gateway reads the inverter directly and keeps your data on
-      your own network.
+      If you're done depending on a cloud you don't control, the SI Gateway reads the inverter directly and keeps
+      working on your own network.
     </p>
   </div>
 </section>
@@ -223,7 +224,7 @@
     <div class="card" style="margin-bottom:12px;"><h3 style="font-size:16px;margin:0 0 6px;">Is there a subscription?</h3><p style="color:var(--muted);margin:0;line-height:1.65;">No. It's a once-off R1,850 including VAT, with app access included.</p></div>
     <div class="card" style="margin-bottom:12px;"><h3 style="font-size:16px;margin:0 0 6px;">Can I see my system when I'm away from home?</h3><p style="color:var(--muted);margin:0;line-height:1.65;">Yes. The app connects over an encrypted link with no router setup, port-forwarding or third-party tunnel.</p></div>
     <div class="card" style="margin-bottom:12px;"><h3 style="font-size:16px;margin:0 0 6px;">How often does the data update?</h3><p style="color:var(--muted);margin:0;line-height:1.65;">The gateway reads your inverter every 5 seconds.</p></div>
-    <div class="card"><h3 style="font-size:16px;margin:0 0 6px;">Which inverters does it work with?</h3><p style="color:var(--muted);margin:0;line-height:1.65;">Sunsynk and Deye hybrid inverters: 5.5, 8, 10, 12 and 16 kW single phase, 12 kW three phase and 50 kW high-voltage three phase. Ask us about other models.</p></div>
+    <div class="card"><h3 style="font-size:16px;margin:0 0 6px;">Which inverters does it work with?</h3><p style="color:var(--muted);margin:0;line-height:1.65;">Sunsynk and Deye hybrid inverters: 5.5, 8, 10, 12 and 16 kW single phase, 12 kW three phase and 50 kW high-voltage three phase. LuxPower SNA is supported too, and Axpert types and Growatt SPF are new.</p></div>
   </div>
 </section>
 
@@ -266,6 +267,7 @@
       <h4>Resources</h4>
       <ul>
         <li><a href="learn.html">Learning Centre</a></li>
+        <li><a href="/blog">Blog</a></li>
         <li><a href="/sunsynk-wifi-dongle-alternative">Sunsynk dongle alternative</a></li>
         <li><a href="/smart-pack">SI Smart Pack</a></li>
         <li><a href="/sunsynk-deye-home-assistant">Home Assistant guide</a></li>
