@@ -7,10 +7,10 @@ const KEY = "k".repeat(40);
 const SECRET = Buffer.from("webhook-test-secret").toString("base64");
 Object.assign(process.env, { SUPABASE_URL: "https://db.test", SUPABASE_SERVICE_ROLE_KEY: "s", POS_ORDERS_KEY: KEY, YOCO_SECRET_KEY: "y", YOCO_WEBHOOK_SECRET: `whsec_${SECRET}` });
 delete process.env.RESEND_API_KEY;
-delete process.env.UPSTASH_REDIS_REST_URL;
+Object.assign(process.env, { UPSTASH_REDIS_REST_URL: "https://kv.test", UPSTASH_REDIS_REST_TOKEN: "t" });
 
-let db, yoco, saveCheckouts;
-const reset = () => { db = { web_quotes: [], web_checkouts: [] }; yoco = []; saveCheckouts = true; };
+let db, yoco, saveCheckouts, stock;
+const reset = () => { stock = { "stock:SI Gateway": { stock: 10 } }; db = { web_quotes: [], web_checkouts: [] }; yoco = []; saveCheckouts = true; };
 /** Enough of PostgREST for lib/db.js: eq/neq filters, insert, patch. */
 globalThis.fetch = async (url, init = {}) => {
   const u = new URL(url);
@@ -18,6 +18,11 @@ globalThis.fetch = async (url, init = {}) => {
   if (u.host === "payments.yoco.com") {
     yoco.push(JSON.parse(init.body));
     return reply({ id: `ch_${yoco.length}`, redirectUrl: `https://c.yoco.com/checkout/ch_${yoco.length}` });
+  }
+  if (u.host === "kv.test") {
+    const [, op, key] = u.pathname.split("/").map(decodeURIComponent);
+    if (op === "set") stock[key] = JSON.parse(init.body);
+    return reply({ result: stock[key] ? JSON.stringify(stock[key]) : null });
   }
   assert.equal(u.host, "db.test", `unexpected call to ${url}`);
   const table = u.pathname.split("/").pop();
@@ -109,6 +114,19 @@ test("paying: the quote's own total, back to Si POS with the quote named, and on
   assert.equal((await call("quote_link", { quote: quote() })).status, 409);
   await call("quote_close", { quote_uuid: UUID });
   assert.equal(db.web_quotes[0].status, "paid");
+});
+
+test("paid by EFT: the link closes and its units come off the stock shown, once", async () => {
+  reset();
+  const { url } = (await call("quote_link", { quote: quote({ lines: [{ product: "SI Gateway", qty: 2 }] }) })).body;
+  await call("quote_close", { quote_uuid: UUID, paid_by_eft: true });
+  await call("quote_close", { quote_uuid: UUID, paid_by_eft: true });
+  assert.equal(stock["stock:SI Gateway"].stock, 8);
+  assert.match((await open(url, "POST")).body, /This quote is closed/);
+  reset();
+  await call("quote_link", { quote: quote() });
+  await call("quote_close", { quote_uuid: UUID });
+  assert.equal(stock["stock:SI Gateway"].stock, 10);
 });
 
 test("a payment whose checkout row never saved still names the quote", async () => {

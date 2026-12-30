@@ -126,9 +126,10 @@ export async function fileQuote(quote, token) {
   const made = await rest(QUOTES, { method: "POST", body: { ...row, token }, prefer: "return=representation" });
   return made[0];
 }
+/** Returns the rows this call closed: none when it was closed or paid before. */
 export async function closeQuote(uuid) {
   return rest(`${QUOTES}?quote_uuid=eq.${encodeURIComponent(uuid)}&status=eq.open`, {
-    method: "PATCH", body: { status: "closed", updated_at: new Date().toISOString() }, prefer: "return=minimal" });
+    method: "PATCH", body: { status: "closed", updated_at: new Date().toISOString() }, prefer: "return=representation" });
 }
 export async function quoteByToken(token) {
   const rows = await rest(`${QUOTES}?token=eq.${encodeURIComponent(token)}&select=*&limit=1`);

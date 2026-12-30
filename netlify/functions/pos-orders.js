@@ -6,13 +6,15 @@
 //   pull                         → { orders: [...] }  paid, not yet invoiced, oldest first
 //   ack  { id, invoice }         → { ok: true }       SI POS has raised the invoice (safe to repeat)
 //   quote_link  { quote }        → { url }            a quote the customer can pay online (safe to repeat, same link)
-//   quote_close { quote_uuid }   → { ok: true }       it was invoiced, replaced, voided or has run out
+//   quote_close { quote_uuid }   → { ok: true }       it was invoiced, replaced, voided or has run out;
+//                                                     paid_by_eft: true also takes its units off the stock shown here
 //
 // Env: POS_ORDERS_KEY (at least 32 characters), SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY
 
 import crypto from "node:crypto";
 import { ordersForPos, markCollected, fileQuote, closeQuote } from "./lib/db.js";
-import { cleanQuote, payUrl } from "./lib/quotes.js";
+import { cleanQuote, itemsText, payUrl } from "./lib/quotes.js";
+import { decrementStock, unitsInOrder } from "./lib/stock-kv.js";
 
 const UUID = /^[0-9a-f-]{36}$/i;
 const json = (statusCode, body) => ({ statusCode, headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
@@ -66,7 +68,15 @@ export async function handler(event) {
 
     if (body.action === "quote_close") {
       if (typeof body.quote_uuid !== "string" || !UUID.test(body.quote_uuid)) return json(400, { error: "INVALID", message: "Which quote?" });
-      await closeQuote(body.quote_uuid);
+      const closed = await closeQuote(body.quote_uuid);
+      // Only the call that closed it, so a repeat never takes stock twice.
+      if (body.paid_by_eft === true && closed && closed.length) {
+        try {
+          await decrementStock(unitsInOrder({ items: itemsText(closed[0].lines) }));
+        } catch (err) {
+          console.error("Stock not updated for %s (EFT): fix it in /admin. %s", closed[0].number, err.message);
+        }
+      }
       return json(200, { ok: true });
     }
 
