@@ -1,5 +1,7 @@
 // Quotes from Si POS that a customer can pay online (30 Dec 2026). Shared by pos-orders.js and pay-quote.js.
 
+import { PRICES } from "./prices.js";
+
 export const SITE = "https://solaire-intelligence.co.za";
 export const payUrl = (token) => `${SITE}/pay/${token}`;
 
@@ -32,6 +34,27 @@ export function cleanQuote(q) {
     province: text(q.province, 40),
     postal_code: text(q.postal_code, 10),
   };
+}
+
+// ── where it goes (30 Dec 2026): a quote can be made without an address, and the pay page asks for it ───────
+export const PROVINCES = ["Eastern Cape", "Free State", "Gauteng", "KwaZulu-Natal", "Limpopo", "Mpumalanga", "North West", "Northern Cape", "Western Cape"];
+export const hasAddress = (q) => !!(q?.address && q.city && PROVINCES.includes(q.province) && /^\d{4}$/.test(q.postal_code || ""));
+/** Something goes in a box: a product from the shop. An installation or a call-out doesn't. */
+const shipped = (q) => q.lines.some((l) => Object.hasOwn(PRICES, l.product));
+/** Delivery on its own line was priced for the address on the quote, so that address can't change on the page. */
+const deliveryCharged = (q) => q.lines.some((l) => /^delivery$/i.test(l.product));
+export const mustAskAddress = (q) => shipped(q) && !hasAddress(q);
+export const canChangeAddress = (q) => shipped(q) && (!hasAddress(q) || !deliveryCharged(q));
+
+/** The address form → { address, city, province, postal_code, street, suburb }, or { problem, field }. */
+export function readAddress(b) {
+  const a = { street: text(b.street, 140), suburb: text(b.suburb, 58), city: text(b.city, 80), province: text(b.province, 40), postal_code: text(b.postal_code, 10) };
+  const no = (field, problem) => ({ field, problem });
+  if (a.street.length < 4) return no("street", "Fill in the street address, with its number.");
+  if (!a.city) return no("city", "Fill in the city or town.");
+  if (!PROVINCES.includes(a.province)) return no("province", "Choose the province.");
+  if (!/^\d{4}$/.test(a.postal_code)) return no("postal_code", "The postal code is 4 digits.");
+  return { ...a, address: [a.street, a.suburb].filter(Boolean).join(", ") };
 }
 
 /** open, paid, closed or expired. South Africa is UTC+2 all year; a quote can be paid through its last day. */

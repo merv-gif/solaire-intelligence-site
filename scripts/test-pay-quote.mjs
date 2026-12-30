@@ -29,6 +29,8 @@ globalThis.fetch = async (url, init = {}) => {
   if (u.pathname.startsWith("/functions/")) { told.push(JSON.parse(init.body)); return reply({}); }
   const table = u.pathname.split("/").pop();
   const match = (r) => [...u.searchParams].every(([k, v]) => {
+    const some = /^in\.\((.*)\)$/.exec(v);
+    if (some) return some[1].split(",").includes(String(r[k]));
     const m = /^(eq|neq)\.(.*)$/.exec(v);
     return !m || (m[1] === "eq") === (String(r[k]) === m[2]);
   });
@@ -60,7 +62,7 @@ const quote = (o = {}) => ({
   customer_name: "Anna O'Brien", email: "anna@example.co.za", phone: "0825551234", address: "12 Loerie Street", city: "Pretoria", province: "Gauteng", postal_code: "0181",
   eft: { bank: "Example Bank\nAccount 000", reference: "ANNA001" }, ...o,
 });
-const open = (url, httpMethod = "GET") => pay({ httpMethod, path: "/.netlify/functions/pay-quote", queryStringParameters: { t: url.split("/pay/")[1] } });
+const open = (url, httpMethod = "GET", form = null) => pay({ httpMethod, ...(form ? { body: Buffer.from(new URLSearchParams(form).toString()).toString("base64"), isBase64Encoded: true } : {}), path: "/.netlify/functions/pay-quote", queryStringParameters: { t: url.split("/pay/")[1] } });
 const yocoSays = (metadata, amount, mode = "live") => {
   const body = JSON.stringify({ id: "evt", type: "payment.succeeded", payload: { id: "p_1", amount, currency: "ZAR", mode, metadata } });
   const ts = String(Math.floor(Date.now() / 1000));
@@ -177,7 +179,11 @@ test("a quote is priced from the price list, whatever price is sent along", asyn
   assert.deepEqual([w.shipping_cents, w.amount_cents], [16000, 805900]);
   assert.equal((await priced({ items: [{ product: "toString", qty: 1 }], ...addr })).status, 400);
   assert.equal((await priced({ items: [{ product: "SI Gateway", qty: 1.5 }], ...addr })).status, 400);
-  assert.equal((await priced({ items: [{ product: "SI Gateway", qty: 1 }], ...addr, postal_code: "" })).status, 400);
+  // No address yet: fine while delivery is free anywhere, not when its price depends on where it goes.
+  assert.equal((await priced({ items: [{ product: "SI Gateway", qty: 1 }, { product: "RJ45 Splitter", qty: 1 }] })).amount_cents, 210000);
+  const far = await priced({ items: [{ product: "SI Water", qty: 1 }] });
+  assert.deepEqual([far.status, far.needs_address], [400, true]);
+  assert.equal((await priced({ items: [{ product: "RJ45 Splitter", qty: 1 }], ...addr, postal_code: "" })).needs_address, true);
 });
 
 test("Maria's quote: out to Si POS, back with its PDF, and the paid invoice after it", async () => {
@@ -195,4 +201,72 @@ test("Maria's quote: out to Si POS, back with its PDF, and the paid invoice afte
   assert.deepEqual((await call("maria_invoice", { id: UUID, number: "INV1", pdf })).body, { maria: true });
   assert.equal(db.quote_requests[0].invoice_number, "INV1");
   assert.deepEqual((await call("maria_invoice", { id: "0b5e1a3e-2222-4222-8333-000000000009", number: "INV2", pdf })).body, { maria: false });
+});
+
+const nowhere = { address: "", city: "", province: "", postal_code: "" };
+const form = { street: "12 Protea Road", suburb: "Fairland", city: "Johannesburg", province: "Gauteng", postal_code: "2195" };
+
+test("no address on the quote: the page asks, and nothing is paid until it has one", async () => {
+  reset();
+  db.quote_requests.push({ id: UUID, status: "sent", address: "" });
+  const { url } = (await call("quote_link", { quote: quote(nowhere) })).body;
+  const shown = (await open(url)).body;
+  assert.ok(shown.includes("Where should we deliver?") && shown.includes("Paying by EFT? Save the address"));
+  assert.equal((await open(url, "POST", { do: "pay" })).statusCode, 422);
+  const bad = await open(url, "POST", { ...form, do: "pay", street: '12 "Protea" <Road>', postal_code: "21" });
+  assert.ok(bad.statusCode === 422 && bad.body.includes("4 digits") && bad.body.includes("12 &quot;Protea&quot; &lt;Road&gt;"), "keeps what was typed");
+  assert.equal(yoco.length, 0);
+  assert.equal((await open(url, "POST", { ...form, do: "pay" })).statusCode, 303);
+  assert.deepEqual([yoco[0].metadata.address, yoco[0].metadata.postal_code, yoco[0].amount], ["12 Protea Road, Fairland", "2195", 230000]);
+  assert.equal(db.web_checkouts[0].city, "Johannesburg");
+  assert.deepEqual([db.quote_requests[0].address, db.quote_requests[0].suburb], ["12 Protea Road", "Fairland"], "Maria knows it too");
+});
+
+test("EFT: the address is saved without paying, Si POS can fetch it, and filing the quote again keeps it", async () => {
+  reset();
+  const { url } = (await call("quote_link", { quote: quote(nowhere) })).body;
+  assert.deepEqual((await call("pull", { need_address: [UUID] })).body.addresses, []);
+  const r = await open(url, "POST", { ...form, do: "save" });
+  assert.ok(r.statusCode === 200 && r.body.includes("we have your address") && !r.body.includes("Where should we deliver?"));
+  assert.equal(yoco.length, 0);
+  await call("quote_link", { quote: quote(nowhere) });
+  await call("quote_close", { quote_uuid: UUID, paid_by_eft: true });
+  assert.deepEqual((await call("pull", { need_address: [UUID, "x", 5] })).body.addresses, [{ ...db.web_quotes[0] }].filter((a) => a.address === "12 Protea Road, Fairland"));
+  assert.equal((await call("pull", { need_address: [UUID] })).body.addresses.length, 1);
+  assert.deepEqual((await call("pull")).body.addresses, []);
+});
+
+test("an address can be changed while delivery is free, not once delivery was priced for it; a service needs none", async () => {
+  reset();
+  const { url } = (await call("quote_link", { quote: quote() })).body;
+  assert.ok((await open(url)).body.includes("Change the address"));
+  await open(url, "POST", { ...form, do: "save" });
+  assert.equal(db.web_quotes[0].city, "Johannesburg");
+  reset();
+  const paid = (await call("quote_link", { quote: quote({ lines: [{ product: "SI Water", qty: 1 }, { product: "Delivery", qty: 1 }] }) })).body.url;
+  assert.ok((await open(paid)).body.includes("Not right? WhatsApp us"));
+  await open(paid, "POST", { ...form, do: "save" });
+  assert.equal(db.web_quotes[0].city, "Pretoria");
+  reset();
+  const job = (await call("quote_link", { quote: quote({ ...nowhere, lines: [{ product: "Installation", qty: 1 }] }) })).body.url;
+  assert.ok(!(await open(job)).body.includes("Where should we deliver?"));
+  assert.equal((await open(job, "POST")).statusCode, 303);
+});
+
+test("an address given in the chat while the quote was being made reaches the pay page", async () => {
+  reset();
+  await call("quote_link", { quote: quote(nowhere) });
+  db.quote_requests.push({ id: UUID, status: "waiting", address: "5 Loerie St", suburb: "Linden", city: "Johannesburg", province: "Gauteng", postal_code: "2195" });
+  await call("maria_quote", { id: UUID, number: "QT1", url: "https://solaire-intelligence.co.za/pay/abc" });
+  assert.equal(db.web_quotes[0].address, "5 Loerie St, Linden");
+});
+
+test("bought before: Maria's copy gets the address Si POS had; the number they write from goes along", async () => {
+  reset();
+  await call("quote_link", { quote: quote() });
+  db.quote_requests.push({ id: UUID, status: "waiting", address: "", leads: { wa_id: "27821112222" } });
+  const [q] = (await call("pull")).body.quotes;
+  assert.deepEqual([q.wa, "leads" in q], ["27821112222", false]);
+  await call("maria_quote", { id: UUID, number: "QT1", url: "https://solaire-intelligence.co.za/pay/abc" });
+  assert.equal(db.quote_requests[0].address, "12 Loerie Street");
 });

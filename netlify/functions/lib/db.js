@@ -125,13 +125,31 @@ const QUOTES = "web_quotes";
 export async function fileQuote(quote, token) {
   const id = encodeURIComponent(quote.quote_uuid);
   const row = { ...quote, status: "open", updated_at: new Date().toISOString() };
-  // A quote filed before keeps its link, unless it was paid.
-  const again = await rest(`${QUOTES}?quote_uuid=eq.${id}&status=neq.paid`, { method: "PATCH", body: row, prefer: "return=representation" });
+  // A quote filed before keeps its link, unless it was paid. It keeps the customer's address too: Si POS may not have one.
+  const { address, city, province, postal_code, ...rest_ } = row;
+  const again = await rest(`${QUOTES}?quote_uuid=eq.${id}&status=neq.paid`, { method: "PATCH", body: address ? row : rest_, prefer: "return=representation" });
   if (again && again.length) return again[0];
   const known = await rest(`${QUOTES}?quote_uuid=eq.${id}&select=status`);
   if (known && known.length) return null;
   const made = await rest(QUOTES, { method: "POST", body: { ...row, token }, prefer: "return=representation" });
   return made[0];
+}
+/** The customer's address, from the pay page. Returns the row, or null when the quote isn't open any more. */
+export async function saveQuoteAddress(uuid, a) {
+  const id = encodeURIComponent(uuid), at = new Date().toISOString();
+  const rows = await rest(`${QUOTES}?quote_uuid=eq.${id}&status=eq.open`, {
+    method: "PATCH", body: { address: a.address, city: a.city, province: a.province, postal_code: a.postal_code, updated_at: at }, prefer: "return=representation" });
+  if (!rows?.length) return null;
+  // Maria's copy, so she doesn't ask for it again. A quote that isn't hers changes nothing here.
+  await rest(`quote_requests?id=eq.${id}`, { method: "PATCH", prefer: "return=minimal",
+    body: { address: a.street, suburb: a.suburb || null, city: a.city, province: a.province, postal_code: a.postal_code, updated_at: at } })
+    .catch((err) => console.error("address not on Maria's copy:", err.message));
+  return rows[0];
+}
+/** The addresses customers gave for these quotes (Si POS asks for paid ones it has none for). */
+export async function quoteAddresses(uuids) {
+  if (!uuids.length) return [];
+  return (await rest(`${QUOTES}?quote_uuid=in.(${uuids.map(encodeURIComponent).join(",")})&select=quote_uuid,address,city,province,postal_code`)) || [];
 }
 /** Returns the rows this call closed: none when it was closed or paid before. */
 export async function closeQuote(uuid) {

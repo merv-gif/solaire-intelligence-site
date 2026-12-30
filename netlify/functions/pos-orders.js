@@ -4,6 +4,7 @@
 // One shared key, sent as x-pos-key. POST { action, ... }:
 //   ping                         → { ok: true }
 //   pull                         → { orders: [...], quotes: [...] }  paid, not yet invoiced; and quotes Maria needs made
+//          { need_address: [quote_uuid] } → also { addresses: [...] }  paid quotes with no address yet; those we have
 //   ack  { id, invoice }         → { ok: true }       SI POS has raised the invoice (safe to repeat)
 //   quote_link  { quote }        → { url }            a quote the customer can pay online (safe to repeat, same link)
 //   maria_quote  { id, number, url, pdf }  → { ok: true }   Si POS made a quote Maria asked for (pdf: base64)
@@ -15,8 +16,8 @@
 // Env: POS_ORDERS_KEY (at least 32 characters), SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY
 
 import crypto from "node:crypto";
-import { ordersForPos, markCollected, fileQuote, closeQuote } from "./lib/db.js";
-import { cleanQuote, itemsText, payUrl } from "./lib/quotes.js";
+import { ordersForPos, markCollected, fileQuote, closeQuote, quoteAddresses } from "./lib/db.js";
+import { cleanQuote, hasAddress, itemsText, payUrl } from "./lib/quotes.js";
 import { quotesForPos, quoteMade, quoteFailed, invoiceMade } from "./lib/maria-quotes.js";
 import { decrementStock, unitsInOrder } from "./lib/stock-kv.js";
 
@@ -54,11 +55,13 @@ export async function handler(event) {
     if (body.action === "pull") {
       const limit = Math.min(Math.max(Number(body.limit) || 20, 1), 50);
       // Maria's quotes ride along, and never hold a paid order up.
-      const [orders, quotes] = await Promise.all([
+      const need = (Array.isArray(body.need_address) ? body.need_address : []).filter((u) => typeof u === "string" && UUID.test(u)).slice(0, 50);
+      const [orders, quotes, addresses] = await Promise.all([
         ordersForPos(limit),
         quotesForPos().catch((err) => { console.error("quotes for POS:", err.message); return []; }),
+        quoteAddresses(need).catch((err) => { console.error("addresses for POS:", err.message); return []; }),
       ]);
-      return json(200, { orders, quotes: quotes || [] });
+      return json(200, { orders, quotes: quotes || [], addresses: addresses.filter(hasAddress) });
     }
 
     if (body.action === "ack") {
