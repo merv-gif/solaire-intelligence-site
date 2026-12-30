@@ -70,8 +70,8 @@ export const RIDES_FREE = new Set(['Shelly Temp Add-on', 'Shelly 1PM Gen4', 'She
 export const SMALL_PARCEL = new Set([...RIDES_FREE]);
 
 // ── Calculated delivery (The Courier Guy), 21 Dec 2026 ─────────────────────
-// Used by lib/delivery.js. It switches on by itself once COURIER_GUY_KEY is set in Netlify
-// AND every size below is filled in. Until then the flat rules above are charged.
+// Used by lib/delivery.js. It switches on by itself once COURIER_GUY_KEY is set in Netlify.
+// An order with something not measured yet pays the flat rules above (Merv, 30 Dec 2026).
 
 // "Free delivery" on the gateway and Smart Packs is a special (Merv, 21 Dec 2026). This is its
 // last day, South African time. From the next day those orders pay for delivery like the rest.
@@ -79,7 +79,7 @@ export const FREE_DELIVERY_ENDS = '2027-01-31';
 
 // Each product packed and ready to go: outside of the box in cm, weight in kg. null = not measured yet.
 export const BOXES = {
-  'SI Gateway':                null,
+  'SI Gateway':                { l: 15, w: 10, h: 10, kg: 0.3 },   // Merv, 30 Dec 2026
   'SI Water':                  null,
   'SI Pool':                   null,
   'SI Smart Pack (1 Shelly)':  null,

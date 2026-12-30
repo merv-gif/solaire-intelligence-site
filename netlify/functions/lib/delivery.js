@@ -1,6 +1,7 @@
 // What delivery costs on an order (21 Dec 2026). One place decides it, for the cart and for checkout.
 //
-//  - Off (no COURIER_GUY_KEY, or a box not measured yet): the flat rules in prices.js, as before.
+//  - Off (no COURIER_GUY_KEY, or nothing measured yet): the flat rules in prices.js, as before.
+//  - An order holding something that isn't measured yet: the flat rules too.
 //  - On: The Courier Guy prices the parcel to the customer's address. No answer within a few seconds
 //    means the flat rule is charged, so a courier problem never costs a sale.
 //  - The free delivery special (gateway, Smart Packs) runs until FREE_DELIVERY_ENDS.
@@ -33,7 +34,7 @@ export function flatFor(products, province) {
 
 // ── is it on, and is the special running ────────────────────────────────────
 export function deliveryState({ env = process.env, now = Date.now(), boxes = list.BOXES, ends = list.FREE_DELIVERY_ENDS } = {}) {
-  const on = !!env.COURIER_GUY_KEY && Object.keys(list.PRICES).every((p) => boxes[p]);
+  const on = !!env.COURIER_GUY_KEY && Object.keys(list.PRICES).some((p) => boxes[p]);
   const today = new Date(now + 2 * 3600_000).toISOString().slice(0, 10); // South Africa is UTC+2 all year
   // While it's off nothing changes, the special included.
   return { on, free: !on || today <= ends, until: ends };
@@ -109,6 +110,7 @@ export async function workOutDelivery(items, to, { env = process.env, now = Date
   const flat = flatFor(products, to.province);
   const special = state.free && flat === 0;
   if (!state.on) return { charge: flat, cost: null, free: flat === 0, source: "flat" };
+  if (products.some((p) => !boxes[p])) return { charge: special ? 0 : flat || DEFAULT_SHIPPING, cost: null, free: special, source: "flat" };
   const paid = state.free ? items.filter((i) => flatOne(i.product, to.province) !== 0) : items;
   const mixed = !special && paid.length !== items.length && paid.some((i) => !RIDES_FREE.has(i.product));
   try {

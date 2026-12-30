@@ -28,9 +28,9 @@ function courier() {
 const down = async () => { throw new TypeError("fetch failed"); };
 const opts = (o = {}) => ({ env, boxes, now: during, fetchImpl: courier().f, ...o });
 
-test("off without a key, or with a box not measured: today's flat charges, special included, even in February", async () => {
+test("off without a key, or with nothing measured: today's flat charges, special included, even in February", async () => {
   assert.equal(deliveryState({ env: {}, boxes, now: after }).on, false);
-  assert.equal(deliveryState({ env, boxes: { ...boxes, "SI Pool": null }, now: after }).on, false);
+  assert.equal(deliveryState({ env, boxes: {}, now: after }).on, false);
   assert.equal(deliveryState({ env: {}, boxes, now: after }).free, true);
   const o = { env: {}, now: after, fetchImpl: down };
   assert.deepEqual(await deliveryAtCheckout(cart("SI Gateway"), body, o), { charge: 0, cost: null });
@@ -44,6 +44,19 @@ test("the special ends at midnight, South African time", async () => {
   const d = await workOutDelivery(cart("SI Gateway"), to, opts());
   assert.deepEqual(d, { charge: 0, cost: 6600, free: true, source: "courier" }); // R65.25 → R66
   assert.deepEqual(await workOutDelivery(cart("SI Gateway"), to, opts({ now: after })), { charge: 6600, cost: 6600, free: false, source: "courier" });
+});
+
+test("a product not measured yet pays the flat charge, and never holds up the others", async () => {
+  const some = { ...boxes, "SI Pool": null, "Shelly 1PM Gen4": null };
+  const c = courier();
+  const o = opts({ boxes: some, now: after, fetchImpl: c.f });
+  assert.equal(deliveryState({ env, boxes: some, now: after }).on, true);
+  assert.equal((await workOutDelivery(cart("SI Pool"), to, o)).charge, 16000);
+  assert.equal((await workOutDelivery(cart("SI Pool", "SI Gateway"), to, o)).charge, 16000);
+  assert.equal((await workOutDelivery(cart("Shelly 1PM Gen4"), to, o)).charge, 10000);
+  assert.ok((await workOutDelivery(cart("SI Gateway", "Shelly 1PM Gen4"), to, o)).charge > 0); // never free by accident
+  assert.equal(c.calls.length, 0);
+  assert.equal((await workOutDelivery(cart("SI Gateway"), to, o)).charge, 6600);
 });
 
 test("a box is never priced as a flyer or same-day", async () => {
