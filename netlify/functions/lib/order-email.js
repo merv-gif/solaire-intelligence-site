@@ -1,6 +1,8 @@
 // Customer-facing order emails, in the site's brand.
 // Sent through Resend from noreply@solaire-intelligence.co.za, same as the contact form.
 
+import { deliveryState } from "./delivery.js";
+
 // Same line as the shop tiles (shop.html, GATEWAY_WAIT). Set to "" once the new boards are here.
 const GATEWAY_WAIT = "ships in January";
 // Items arrive as product keys ("SI Gateway ..."); customers read "Si". See scripts/brand.py.
@@ -96,7 +98,7 @@ export function pendingPaymentEmail({ name, items, total, resumeUrl = `${SITE}/c
   // Subject uses a short product label: "SI Gateway (Sunsynk/Deye 16kW) \u00d71" -> "SI Gateway"
   const short = brandText(items || "order").split(/\s*[(\u00d7,]/)[0].trim() || "order";
   // Free delivery: SI Gateway launch promo and the SI Smart Pack — Switch, Water and Pool pay R160.
-  const freeDelivery = /SI (Gateway|Smart Pack)/i.test(items || "") && !/SI (Switch|Water|Pool)/i.test(items || "");
+  const freeDelivery = deliveryState().free && /SI (Gateway|Smart Pack)/i.test(items || "") && !/SI (Switch|Water|Pool)/i.test(items || "");
 
   const body = [
     p(`Hi ${esc(first)},`),

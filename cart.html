@@ -149,6 +149,7 @@
       <h3 style="font-size:16px;font-weight:800;margin-bottom:16px;">Order summary</h3>
       <div id="summaryLines"></div>
       <div class="summary-row"><span>Shipping</span><span id="summaryShipping" style="font-family:var(--mono);font-weight:600;">—</span></div>
+      <p id="deliveryNote" hidden style="font-size:12.5px;color:var(--muted);margin:2px 0 8px;" role="status"></p>
       <div class="summary-total">
         <span>Total</span>
         <span id="summaryTotal">R0</span>
@@ -179,6 +180,10 @@
           <div class="form-field">
             <label>Street address *</label>
             <input name="address" autocomplete="street-address" required />
+          </div>
+          <div class="form-field" id="suburbField" hidden>
+            <label>Suburb</label>
+            <input name="suburb" autocomplete="address-level3" maxlength="80" />
           </div>
           <div class="form-row">
             <div class="form-field">
@@ -224,7 +229,7 @@
 
 <!-- Netlify hidden forms for each product -->
 <form name="si-cart-order" netlify netlify-honeypot="bot-field" hidden>
-  <input name="bot-field" /><input name="status" /><input name="items" /><input name="total" />
+  <input name="bot-field" /><input name="status" /><input name="items" /><input name="total" /><input name="delivery_cost" />
   <input name="name" /><input name="email" /><input name="phone" />
   <input name="address" /><input name="city" /><input name="province" /><input name="postal_code" />
   <!-- items field carries variant info inline e.g. "SI Gateway (Deye/Sunsynk 8kW) ×1" -->
@@ -278,6 +283,7 @@
 </footer>
 
 <script src="/assets/trade.js"></script>
+<script src="/assets/delivery.js"></script>
 <script>
   const PRODUCTS = {
     'SI Gateway': { price: 185000, label: 'Si Gateway Kit',  color: 'var(--gateway)' },
@@ -340,6 +346,7 @@
     else if (cart[key]) { cart[key].qty = qty; }
     saveCart(cart);
     renderCart();
+    if (delivery.on) askSoon();
   }
 
   function renderCart() {
@@ -418,14 +425,17 @@
     // Shellys-only cart, province not chosen yet: say what it will be.
     const smallOnly = counted.every(p => SMALL_PARCEL.has(p));
     const shipEl = document.getElementById('summaryShipping');
-    if (shipEl) {
+    const calc = deliveryView(SHIPPING);   // null while delivery isn't calculated
+    if (calc) {
+      shipEl.innerHTML = calc.html;
+    } else if (shipEl) {
       shipEl.innerHTML = SHIPPING === 0
         ? '<span style="color:#4ade80;">FREE</span>'
         : (smallOnly && !province) ? '<span style="font-size:12px;">R100 Gauteng · R150 elsewhere</span>'
         : money(SHIPPING);
     }
     const t = trade();
-    const grand = total + SHIPPING;
+    const grand = total + (calc ? calc.charge : SHIPPING);
     const vatRow = document.getElementById('summaryVat');
     if (vatRow) vatRow.remove();
     const tradeNote = document.getElementById('tradeNote');
@@ -443,8 +453,81 @@
       if (t) tradeNote.innerHTML = 'Trade prices for <strong>' + (t.installer.company || t.installer.name || t.installer.email).replace(/[&<>"]/g, '') + '</strong>, shown excl. VAT. <a href="/shop" style="color:var(--accent);">Sign out in the shop</a>';
     }
   }
+  // ── Calculated delivery (21 Dec 2026) ──────────────────────────────────────
+  // Off until the courier is switched on (netlify/functions/lib/delivery.js); then the price comes from the
+  // customer's address, with a token that checkout charges from. Off, the flat rules above apply.
+  let delivery = { on: false, free: true, until: '' };
+  let quote = null;        // { key, busy } while asking, { key, charge, cost, free, token } once known, { key, error }
+  let quoteTimer = null;
+  const orderForm = () => document.getElementById('orderForm');
+  function cartItems() {
+    return Object.entries(getCart()).map(([key, item]) => ({
+      product: key.includes('::') ? key.split('::')[0] : key, variant: item.variant || null, qty: item.qty,
+    }));
+  }
+  function deliveryAddress() {
+    const f = orderForm().elements;
+    const a = {};
+    ['address', 'suburb', 'city', 'province', 'postal_code'].forEach((k) => { a[k] = f[k].value.trim(); });
+    return a.address && a.city && a.province && /^\d{4}$/.test(a.postal_code) ? a : null;
+  }
+  const quoteKey = (a) => JSON.stringify([cartItems().map((i) => [i.product, i.qty]), a]);
+  const quoteNow = () => { const a = deliveryAddress(); return a && quote && quote.key === quoteKey(a) ? quote : null; };
+
+  /** What the Shipping line shows. flat is today's flat charge: 0 means the cart is on the free delivery special. */
+  function deliveryView(flat) {
+    const note = document.getElementById('deliveryNote');
+    if (!delivery.on) return null;
+    const q = quoteNow();
+    const special = delivery.free && flat === 0;
+    const say = (t, warn) => { note.textContent = t; note.hidden = !t; note.style.color = warn ? '#fbbf24' : ''; };
+    if (special) {
+      say('Free delivery special, until ' + delivery.until + '.');
+      const was = q && q.cost ? '<s style="color:var(--muted);font-weight:400;">' + money(q.cost) + '</s> ' : '';
+      return { charge: 0, html: was + '<span style="color:#4ade80;">FREE</span>' };
+    }
+    if (q && q.token) {
+      say(q.note || '', !!q.note);
+      return { charge: q.charge, html: q.charge ? money(q.charge) : '<span style="color:#4ade80;">FREE</span>' };
+    }
+    if (q && q.error) {
+      say(q.error, true);
+      return { charge: 0, html: '—' };
+    }
+    say(q ? '' : 'Fill in your delivery address and we’ll work it out. It’s added to the total before you pay.');
+    return { charge: 0, html: q ? 'Working it out…' : '<span style="font-size:12px;">From your address</span>' };
+  }
+
+  async function askDelivery() {
+    const a = deliveryAddress();
+    if (!delivery.on || !a || !cartItems().length) return null;
+    const key = quoteKey(a);
+    if (quote && quote.key === key && !quote.error) return quote.busy || quote;
+    const busy = (async () => {
+      let got;
+      try {
+        const res = await fetch('/.netlify/functions/delivery', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ items: cartItems().map(({ product, qty }) => ({ product, qty })), ...a }),
+        });
+        const d = await res.json();
+        got = res.ok ? { key, ...d } : { key, error: d.error || 'We couldn’t work out delivery.' };
+      } catch { got = { key, error: 'We couldn’t work out delivery. Check your connection and try again.' }; }
+      if (quote && quote.key === key) { quote = got; renderCart(); }   // the cart or address may have moved on
+      return got;
+    })();
+    quote = { key, busy };
+    renderCart();
+    return busy;
+  }
+  function askSoon() { clearTimeout(quoteTimer); quoteTimer = setTimeout(askDelivery, 700); }
+
   // Delivery depends on the province for small parcels — redraw when it changes.
   document.addEventListener('change', (e) => { if (e.target && e.target.name === 'province') renderCart(); });
+
+  document.addEventListener('input', (e) => {
+    if (delivery.on && e.target && ['address', 'suburb', 'city', 'province', 'postal_code'].includes(e.target.name)) { renderCart(); askSoon(); }
+  });
 
   function showCheckout() {
     const form = document.getElementById('checkoutForm');
@@ -456,7 +539,7 @@
   // "Remember my details" (18 Dec 2026): the delivery details are kept in this browser only,
   // never on our server, and filled in next time. Unticking it and paying forgets them.
   const REMEMBER_KEY = 'si-customer';
-  const REMEMBER_FIELDS = ['name', 'email', 'phone', 'address', 'city', 'province', 'postal_code'];
+  const REMEMBER_FIELDS = ['name', 'email', 'phone', 'address', 'suburb', 'city', 'province', 'postal_code'];
   (function fillRemembered() {
     let saved = null;
     try { saved = JSON.parse(localStorage.getItem(REMEMBER_KEY) || 'null'); } catch { saved = null; }
@@ -496,13 +579,29 @@
     btn.textContent = 'Processing…';
     btn.disabled = true;
 
-    const cart = getCart();
     const fd = new FormData(this);
-    const items = Object.entries(cart).map(([key, item]) => ({
-      product: key.includes('::') ? key.split('::')[0] : key,
-      variant: item.variant || null,
-      qty: item.qty,
-    }));
+    const items = cartItems();
+
+    // Delivery is part of the total: they see it before they're sent to pay.
+    let priced = null;
+    if (delivery.on) {
+      clearTimeout(quoteTimer);
+      const shown = quoteNow();
+      priced = await askDelivery();
+      const again = (note) => {
+        btn.textContent = 'Continue to payment →'; btn.disabled = false;
+        if (note && quote) { quote.note = note; }
+        renderCart();
+        document.getElementById('deliveryNote').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      };
+      if (!priced) {
+        again();
+        alert('Check your delivery address. We need the street, city, province and a 4-digit postal code to work out delivery.');
+        return;
+      }
+      if (priced.error) return again();
+      if (priced.charge && !(shown && shown.token)) return again('This is your delivery. Press Continue to payment to carry on.');
+    }
 
     const payload = {
       items,
@@ -513,6 +612,7 @@
       city:        fd.get('city'),
       province:    fd.get('province'),
       postal_code: fd.get('postal_code'),
+      ...(priced ? { suburb: fd.get('suburb'), delivery_shown: priced.charge, delivery_token: priced.token } : {}),
       marketing_consent: document.getElementById('newsOptIn').checked,
     };
     if (window.SITrade && SITrade.current()) {
@@ -536,6 +636,13 @@
       if (data.redirectUrl) {
         localStorage.removeItem('si-cart'); // clear cart after redirect
         window.location.href = data.redirectUrl;
+      } else if (data.delivery && deliveryAddress()) {
+        // The price changed since it was shown (left open for hours): show the new one, charge nothing yet.
+        quote = { key: quoteKey(deliveryAddress()), ...data.delivery, note: data.error };
+        btn.textContent = 'Continue to payment →';
+        btn.disabled = false;
+        renderCart();
+        document.getElementById('deliveryNote').scrollIntoView({ behavior: 'smooth', block: 'center' });
       } else {
         throw new Error(data.error || 'No redirect URL');
       }
@@ -593,6 +700,13 @@
 
   renderCart();
   loadStock();
+  if (window.SIDelivery) SIDelivery.then((d) => {
+    delivery = d;
+    if (!d.on) return;
+    document.getElementById('suburbField').hidden = false;
+    renderCart();
+    askDelivery();
+  });
 </script>
 <script src="/maria-chat.js" defer></script>
 </body>

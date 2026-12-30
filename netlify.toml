@@ -1,5 +1,5 @@
 [build]
-  command = "npm install"
+  command = "npm install && (node scripts/delivery-wording.mjs || true)"
   publish = "."
   functions = "netlify/functions"
 

@@ -1,5 +1,6 @@
 import { recordCheckout, resumeUrlFor } from "./lib/db.js";
-import { PRICES, SHIPPING_BY_PRODUCT, DEFAULT_SHIPPING, RIDES_FREE, SMALL_PARCEL, tradePriceOf } from "./lib/prices.js";
+import { PRICES, tradePriceOf } from "./lib/prices.js";
+import { deliveryAtCheckout } from "./lib/delivery.js";
 import { installerFromToken } from "./lib/trade.js";
 
 export async function handler(event) {
@@ -24,20 +25,12 @@ export async function handler(event) {
     return { statusCode: 400, body: JSON.stringify({ error: 'Invalid JSON' }) };
   }
 
-  // Prices and delivery rules live in lib/prices.js (shared with prices.js).
-  // The temperature add-on rides free with anything else in the box; on its own it pays R160.
-  // Shellys too: free with a gateway or pack, R160 when they are the whole order.
-  // Small parcels (Shellys and the add-on) ship by courier at R100 in Gauteng, R150 elsewhere (15 Dec 2026).
-  const shipOne = (p, province) => SMALL_PARCEL.has(p)
-    ? (province === 'Gauteng' ? 10000 : 15000)
-    : (SHIPPING_BY_PRODUCT[p] ?? DEFAULT_SHIPPING);
-  const shippingFor = (products, province) => {
-    const others = products.filter((p) => !RIDES_FREE.has(p));
-    const counted = others.length ? others : products;
-    return counted.reduce((m, p) => Math.max(m, shipOne(p, province)), 0);
-  };
-
-  const { name, email, phone, address, city, province, postal_code } = body;
+  // Prices and delivery rules live in lib/prices.js (shared with prices.js); lib/delivery.js works delivery out.
+  const { name, email, phone, city, province, postal_code } = body;
+  // The suburb goes after the street: that's where SI POS looks for it when the courier is booked.
+  const suburb = typeof body.suburb === 'string' ? body.suburb.trim() : '';
+  const street = typeof body.address === 'string' ? body.address.trim() : body.address;
+  const address = suburb && !String(street).toLowerCase().endsWith(suburb.toLowerCase()) ? `${street}, ${suburb}` : body.address;
   // Retail opt-in (18 Dec 2026): only a real tick counts; the time is kept as the record.
   const consent = body.marketing_consent === true
     ? { marketing_consent: true, marketing_consent_at: new Date().toISOString() }
@@ -66,7 +59,9 @@ export async function handler(event) {
       }
     }
     const priceOf = (p) => (trade ? tradePriceOf(p) : PRICES[p]);
-    const SHIPPING = shippingFor(items.map((i) => i.product), province);
+    const delivery = await deliveryAtCheckout(items, body);
+    if (delivery.refuse) return { statusCode: 409, body: JSON.stringify(delivery.refuse) };
+    const SHIPPING = delivery.charge;
     const amount = items.reduce((s, i) => s + priceOf(i.product) * i.qty, 0) + SHIPPING;
     // The cart as SI POS needs it to raise the invoice (18 Dec 2026): one line per product, price incl VAT.
     const lines = items.map((i) => ({ product: i.product, variant: i.variant || '', qty: i.qty, unitCents: priceOf(i.product) }));
@@ -90,6 +85,7 @@ export async function handler(event) {
           status: 'CHECKOUT STARTED — payment NOT confirmed. A paid order arrives separately from the Yoco webhook.',
           items: orderLabel,
           total: `R${(amount / 100).toFixed(2)}`,
+          ...(delivery.cost != null ? { delivery_cost: `Charged R${(SHIPPING / 100).toFixed(0)}, The Courier Guy quoted R${(delivery.cost / 100).toFixed(0)}` } : {}),
           name, email, phone, address, city, province, postal_code,
         }).toString(),
       });
@@ -147,7 +143,9 @@ export async function handler(event) {
   if (!productPrice) {
     return { statusCode: 400, body: JSON.stringify({ error: 'Unknown product' }) };
   }
-  const shipping = shipOne(product, province);
+  const delivery = await deliveryAtCheckout([{ product, qty: 1 }], body);
+  if (delivery.refuse) return { statusCode: 409, body: JSON.stringify(delivery.refuse) };
+  const shipping = delivery.charge;
   const amount = productPrice + shipping;
   const lines = [{ product, variant: variant || '', qty: 1, unitCents: productPrice }];
 

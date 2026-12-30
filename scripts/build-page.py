@@ -36,6 +36,7 @@ scripts = f"""
   }});
 </script>
 <script src="/maria-chat.js" defer></script>
+<script src="/assets/delivery.js" defer></script>
 </body>
 </html>
 """
