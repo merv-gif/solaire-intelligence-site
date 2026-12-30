@@ -35,6 +35,10 @@ PAGES = {
                                     "faq_from_page": True},
     "blog": {"path": "/blog", "image": OG_DEFAULT},
     # Blog articles: "article" carries the dates, and the page's <h1> is the headline.
+    "automate-solar-system-south-africa": {"path": "/automate-solar-system-south-africa",
+                                           "image": SITE + "/assets/maria/si-gateway-house-switches.jpg",
+                                           "article": {"published": "2026-12-30", "modified": "2026-12-30"},
+                                           "faq_from_page": True},
     "excess-solar-geyser-pool-pump": {"path": "/excess-solar-geyser-pool-pump",
                                       "image": SITE + "/assets/videos/good-solar.jpg",
                                       "article": {"published": "2026-12-30", "modified": "2026-12-30"},

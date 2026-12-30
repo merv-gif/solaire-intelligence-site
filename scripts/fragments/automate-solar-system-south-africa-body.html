@@ -1,0 +1,121 @@
+<!-- ── Article ────────────────────────────────────────────────────────────── -->
+<style>
+  .post { padding: 48px 0 72px; }
+  .post h1 { font-size: clamp(28px, 5vw, 42px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; margin: 0 0 14px; }
+  .post .byline { color: var(--muted); font-size: 14px; margin: 0 0 28px; }
+  .post h2 { font-size: clamp(21px, 3vw, 28px); font-weight: 800; letter-spacing: -0.01em; line-height: 1.25; margin: 44px 0 14px; }
+  .post h3 { font-size: 18px; font-weight: 700; margin: 28px 0 10px; }
+  .post p, .post li { font-size: 17px; line-height: 1.7; }
+  .post p { margin: 0 0 16px; }
+  .post ol { margin: 0 0 18px 22px; }
+  .post li { margin-bottom: 10px; }
+  .post a:not(.btn) { color: var(--gateway); text-decoration: underline; text-underline-offset: 3px; }
+  .post .table-scroll { overflow-x: auto; margin: 0 0 20px; }
+  .post table { width: 100%; min-width: 600px; border-collapse: collapse; }
+  .post th, .post td { text-align: left; vertical-align: top; padding: 12px 10px; font-size: 15px; line-height: 1.5; border-bottom: 1px solid var(--line); }
+  .post th { color: var(--muted); font-size: 13px; }
+  .post figure { margin: 32px 0; text-align: center; }
+  .post figure video { width: 280px; max-width: 100%; aspect-ratio: 9/16; border-radius: 20px; border: 1px solid var(--line); background: #0b1220; }
+  .post figcaption { color: var(--muted); font-size: 14px; margin-top: 10px; }
+  .post .card { margin-bottom: 12px; }
+  .post .card h3 { margin: 0 0 6px; font-size: 17px; }
+  .post .card p { margin: 0; font-size: 16px; }
+  @media (prefers-color-scheme: light) { .post a:not(.btn) { color: #8a5a00; } }
+</style>
+<article class="post">
+  <div class="wrap-narrow">
+    <p class="section-label"><a href="/blog" style="color:inherit;text-decoration:none;">← Blog</a></p>
+    <h1>What is the best way to automate a solar system in South Africa?</h1>
+    <p class="byline">By <a href="/about">Merv Trollip</a>, electrician and founder of Solaire Intelligence · <time datetime="2026-12-30">30 December 2026</time></p>
+
+    <p><strong>The best way to automate a home solar system in South Africa is with a local device that reads your inverter and switches your big loads on when there is solar to spare.</strong> You can build that yourself with SolarAssistant, Home Assistant and smart relays, or buy it ready-made as the <a href="/si-gateway">Si Gateway</a> with Shelly switches. If you only have one load to move, a timer or your inverter's own Aux port may be all you need.</p>
+    <p>I make the Si Gateway, so you know where I stand. I also ran my own home on Home Assistant before I built it, and for some people that is still the right answer. Here is how the options compare.</p>
+
+    <h2>The four options, side by side</h2>
+    <p>The prices are for controlling two loads, a geyser and a pool pump, before your electrician's time.</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Option</th><th>How it decides</th><th>Works without internet</th><th>What you set up</th><th>Hardware</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Timers</strong></td><td>By the clock</td><td>Yes</td><td>Two timers</td><td>Two timers</td></tr>
+          <tr><td><strong>Inverter Aux port</strong></td><td>Battery level and solar power</td><td>Yes</td><td>Wiring to the port, and a few inverter settings</td><td>Already on most Sunsynk and Deye hybrids</td></tr>
+          <tr><td><strong>SolarAssistant + Home Assistant</strong></td><td>By rules you write yourself</td><td>Yes, with local relays</td><td>Two systems, the link between them, and your rules</td><td>From about R7,100</td></tr>
+          <tr><td><strong>Si Gateway + Shelly</strong></td><td>One live score from solar, battery, grid and house load</td><td>Yes</td><td>One level for each load, in the app</td><td>R2,899, delivered</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:15px;color:var(--muted);">Prices checked on 30 December 2026, incl VAT. SolarAssistant pre-loaded on a Raspberry Pi from R1,595 (inverter cable not included), Home Assistant Green from about R4,350, two Shelly 1PM Gen4 at R1,149. Home Assistant's software is free, so the total comes down if you already have a computer to run it on. The Si price is the <a href="/smart-pack">Smart Pack</a> with two Shellys.</p>
+
+    <h2>What good solar automation has to do</h2>
+    <p>Whichever way you go, check it against these five points.</p>
+    <ol>
+      <li><strong>Read the inverter directly.</strong> A WiFi dongle sends your data to the manufacturer's cloud every few minutes. That is fine for looking at a graph. It is too slow for deciding whether a 3 kW geyser should be on.</li>
+      <li><strong>Keep working when the internet is down.</strong> The decision should be made inside your home.</li>
+      <li><strong>Look at more than the battery.</strong> A full battery at 10am and a full battery at 6pm are two very different things.</li>
+      <li><strong>Treat each load separately.</strong> The pool pump can start early. The geyser should wait until there is plenty.</li>
+      <li><strong>Fail safely.</strong> If one box stops, you still want hot water and a clean pool.</li>
+    </ol>
+
+    <h2>Option 1: timers</h2>
+    <p>Set the geyser for late morning and the pool pump for the middle of the day. You will use more of your own power from the first day. The weakness is that a timer cannot see the weather, so on a rainy day it runs from your battery or from Eskom.</p>
+
+    <h2>Option 2: your inverter's Aux port</h2>
+    <p>Most Sunsynk and Deye hybrids have an Aux port, also called the smart load port. It switches on at a battery level and solar power you choose. For one geyser it works well. Everything wired to the port switches together, so it suits one main load better than several.</p>
+
+    <h2>Option 3: SolarAssistant with Home Assistant</h2>
+    <p>These two are often mentioned together, and they do different jobs. SolarAssistant reads the inverter and records what it does. It supports a very wide range of inverters, and its own automations can change inverter settings or send you a notification. To run a geyser or a pump, you add Home Assistant: it takes those readings and switches relays by the rules you write.</p>
+    <p>It is a powerful pair, and the South African community around it is excellent. Choose it if you enjoy building things, if you want lights, gates, cameras and solar in one place, or if your inverter is not on the Si list yet. Be honest with yourself about who will look after it in two years' time.</p>
+    <p>If this is your route, our guide on <a href="/sunsynk-deye-home-assistant">connecting a Sunsynk or Deye to Home Assistant</a> covers the ways in.</p>
+
+    <h2>Option 4: a ready-made solar controller</h2>
+    <p>This is what we build. The Si Gateway plugs into the inverter's RS485 port and reads it every 5 seconds. It turns solar, battery, grid and house load into one score from 0 to 20, called <a href="/ecm">ECM</a>. You give each load a level, and it runs when the score gets there.</p>
+    <p>There are no rules to write. Each load makes its own decision from the score, on your own network, so there is no central computer to look after. If a cloud comes over, the score drops, the load goes off, and it tries again later.</p>
+    <figure>
+      <img src="/assets/maria/si-gateway-house-switches.jpg" alt="Si Gateway next to a home inverter, with the geyser and pool pump running on spare solar and the Si app on a phone" loading="lazy" style="width:560px;max-width:100%;height:auto;border-radius:16px;border:1px solid var(--line);" />
+      <figcaption>One box at the inverter, and a switch for each load.</figcaption>
+    </figure>
+    <p>It works with Sunsynk, Deye and LuxPower SNA inverters. Victron with a GX device is in early access, and Axpert types and Growatt SPF are new.</p>
+
+    <h2>SolarAssistant or Si: what is the difference?</h2>
+    <p>SolarAssistant has been around longer and it is very good at what it does. The two products start from different questions. SolarAssistant asks, "What is my system doing?" Si asks, "Is there power to spare, and what should run on it?"</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th></th><th>SolarAssistant</th><th>Si Gateway</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Reads the inverter at home</strong></td><td>Yes</td><td>Yes, every 5 seconds</td></tr>
+          <tr><td><strong>Inverters</strong></td><td>A very wide range</td><td>Sunsynk, Deye and LuxPower SNA, with more on the way</td></tr>
+          <tr><td><strong>Works out when there is solar to spare</strong></td><td>You write that rule in Home Assistant</td><td>Built in, as the ECM score</td></tr>
+          <tr><td><strong>Runs the geyser and pool pump</strong></td><td>With Home Assistant and relays added</td><td>With a Shelly on each load, set up in the Si app</td></tr>
+          <tr><td><strong>Where the decision is made</strong></td><td>In Home Assistant, for every load</td><td>From the gateway's score, load by load</td></tr>
+          <tr><td><strong>Home Assistant</strong></td><td>Needed for running loads</td><td>Optional</td></tr>
+          <tr><td><strong>Subscription</strong></td><td>None</td><td>None</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>If you mostly want detailed graphs, or you already run Home Assistant and enjoy it, SolarAssistant will serve you well. If you want the house to use its own solar without you thinking about it, that is the job Si was built for.</p>
+
+    <h2>Which one should you choose?</h2>
+    <ol>
+      <li><strong>One load and a predictable day:</strong> start with a timer or the Aux port.</li>
+      <li><strong>You like building, or you want the whole house in one system:</strong> SolarAssistant with Home Assistant.</li>
+      <li><strong>You want the geyser, pool pump and borehole on spare solar without writing rules:</strong> Si Gateway with a Shelly for each load.</li>
+    </ol>
+    <p>Not sure how much spare solar you have? <a href="/excess-solar-geyser-pool-pump">Start with why your panels slow down when the battery is full</a>.</p>
+
+    <h2>Common questions</h2>
+    <div class="card"><h3>Can I automate my solar system without Home Assistant?</h3><p>Yes. A timer, the inverter's Aux port and the Si Gateway all work without it. The Si app does the setup, and Home Assistant is optional.</p></div>
+    <div class="card"><h3>What is the best automation for a Sunsynk or Deye inverter?</h3><p>For one load, use the Aux port. For several loads, use a device that reads the inverter over RS485 and controls each load separately, such as the Si Gateway, or SolarAssistant with Home Assistant.</p></div>
+    <div class="card"><h3>Is there an alternative to SolarAssistant that runs my geyser and pool pump?</h3><p>Yes. The Si Gateway reads the inverter and works out when there is solar to spare, and Shelly switches run the geyser and pool pump from that score. Home Assistant is not needed.</p></div>
+    <div class="card"><h3>Does solar automation work when the internet is down?</h3><p>It does if the decisions are made at home. The Si Gateway and Shelly switches talk over your own WiFi. Anything that depends on a manufacturer's cloud stops when the connection does.</p></div>
+    <div class="card"><h3>Which appliances should I automate first?</h3><p>The geyser, then the pool pump. Heating a 150 litre geyser from 20°C to 60°C takes about 7 kWh, and nobody minds what time it happens. Borehole pumps, pool heat pumps and underfloor heating come next.</p></div>
+    <div class="card"><h3>Do I need an electrician?</h3><p>Yes, for the switches on the geyser and pump circuits and for opening the inverter's wiring cover. Ask for a CoC for the work.</p></div>
+
+    <h2>See it working before you decide</h2>
+    <p>Open the live demo and watch the score move, no login needed. Or send us a photo of your inverter's label on WhatsApp, and we will tell you what you need.</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:20px;">
+      <a class="btn btn-primary" style="background:linear-gradient(135deg,var(--gateway),#ffcc44);color:#0b1220;border:none;" href="/smart-pack">See the Si Smart Pack →</a>
+      <a class="btn btn-ghost" href="https://portal.solaire-intelligence.co.za/login?demo=1">Try the live demo</a>
+      <a class="btn btn-ghost" href="https://wa.me/27664179672?text=Hi%2C%20I%27d%20like%20to%20automate%20my%20solar%20system.%20Here%27s%20my%20inverter%27s%20label%3A">WhatsApp 066 417 9672</a>
+    </div>
+  </div>
+</article>
