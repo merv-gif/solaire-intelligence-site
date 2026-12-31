@@ -3,24 +3,26 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>How to Connect a Sunsynk or Deye Inverter to Home Assistant (South Africa) · Solaire Intelligence</title>
-  <meta name="description" content="Three ways to get a Sunsynk or Deye hybrid inverter into Home Assistant: the cloud integration, a DIY RS485 reader with ESPHome, or a ready-made local gateway. What each costs in effort and data freshness, and which suits real-time automations." />
+  <title>Sunsynk &amp; Deye Home Assistant Integration: 5 Ways</title>
+  <meta name="description" content="Connect a Sunsynk or Deye inverter to Home Assistant: the new official integration, Solarman, RS485 add-on, ESP32 or a ready-made gateway, compared step by step." />
   <!-- SEO:BEGIN (scripts/seo-tags.py) -->
   <link rel="canonical" href="https://solaire-intelligence.co.za/sunsynk-deye-home-assistant" />
-  <meta property="og:type" content="website" />
+  <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Solaire Intelligence" />
   <meta property="og:locale" content="en_ZA" />
-  <meta property="og:title" content="How to Connect a Sunsynk or Deye Inverter to Home Assistant (South Africa) · Solaire Intelligence" />
-  <meta property="og:description" content="Three ways to get a Sunsynk or Deye hybrid inverter into Home Assistant: the cloud integration, a DIY RS485 reader with ESPHome, or a ready-made local gateway. What each costs in effort and data freshness, and which suits real-time automations." />
+  <meta property="og:title" content="Sunsynk &amp; Deye Home Assistant Integration: 5 Ways" />
+  <meta property="og:description" content="Connect a Sunsynk or Deye inverter to Home Assistant: the new official integration, Solarman, RS485 add-on, ESP32 or a ready-made gateway, compared step by step." />
   <meta property="og:url" content="https://solaire-intelligence.co.za/sunsynk-deye-home-assistant" />
   <meta property="og:image" content="https://solaire-intelligence.co.za/assets/products/si-gateway-device-v2.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can Home Assistant read a Sunsynk inverter without the cloud?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Reading the inverter over its RS485 port, either with a DIY ESP32 or Raspberry Pi reader or a ready-made gateway, gets the data over your own network, without the manufacturer's cloud."}}, {"@type": "Question", "name": "Does the same method work for Deye inverters?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Sunsynk and Deye hybrid inverters use the same Modbus register maps, so the RS485 routes work on both. Single-phase and three-phase models need different configurations."}}, {"@type": "Question", "name": "How often does the data update?", "acceptedAnswer": {"@type": "Answer", "text": "The cloud route updates when the dongle uploads, typically every 1 to 5 minutes. A local RS485 reader updates every few seconds; the Si Gateway reads every 5 seconds."}}, {"@type": "Question", "name": "Do I need Home Assistant to use the Si Gateway?", "acceptedAnswer": {"@type": "Answer", "text": "No. The Si app and web portal work on their own, and the gateway's load control runs on the device. Home Assistant is optional."}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to connect a Sunsynk or Deye inverter to Home Assistant", "description": "Connect a Sunsynk or Deye inverter to Home Assistant: the new official integration, Solarman, RS485 add-on, ESP32 or a ready-made gateway, compared step by step.", "image": "https://solaire-intelligence.co.za/assets/products/si-gateway-device-v2.png", "mainEntityOfPage": "https://solaire-intelligence.co.za/sunsynk-deye-home-assistant", "datePublished": "2026-11-24", "dateModified": "2026-12-31", "author": {"@type": "Person", "name": "Mervyn Trollip", "url": "https://solaire-intelligence.co.za/about"}, "publisher": {"@type": "Organization", "name": "Solaire Intelligence", "logo": {"@type": "ImageObject", "url": "https://solaire-intelligence.co.za/assets/si-logo.png"}}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is there an official Sunsynk integration for Home Assistant?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, since Home Assistant 2026.10. It uses your Sunsynk Connect login, updates every 5 minutes and is read-only."}}, {"@type": "Question", "name": "Can Home Assistant read a Sunsynk or Deye inverter without the cloud?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Read it over the RS485 port with an add-on, an ESP32 or a ready-made gateway. The data stays on your own network and keeps coming when the internet is down."}}, {"@type": "Question", "name": "Can I change Sunsynk settings from Home Assistant?", "acceptedAnswer": {"@type": "Answer", "text": "Not with the official integration, which only reads. Over RS485 you can change the work mode, charge currents and time of use slots."}}, {"@type": "Question", "name": "Does the same method work for Deye and Sunsynk?", "acceptedAnswer": {"@type": "Answer", "text": "Over RS485, yes. They use the same Modbus registers, with one version for single phase and another for three phase. The official integration is for Sunsynk only."}}, {"@type": "Question", "name": "Can I keep my WiFi dongle?", "acceptedAnswer": {"@type": "Answer", "text": "With RS485, yes. The dongle stays in its own port and the manufacturer's app keeps working."}}, {"@type": "Question", "name": "Do I need Home Assistant to use the Si Gateway?", "acceptedAnswer": {"@type": "Answer", "text": "No. The Si app does everything on its own, and Home Assistant is optional."}}]}</script>
 <!-- SEO:END -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="/assets/scenes/scenes.css" />
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=AW-17542095019"></script>
 <script>
@@ -38,6 +40,14 @@
   gtag("js", new Date());
   gtag("config", "G-TZGPQ1FGH1");
 </script>
+<style>
+  .rev-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;align-items:start;}
+  .rev-card{margin:0;padding:20px 22px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);}
+  .rev-stars{color:#fbbc04;letter-spacing:2px;font-size:14px;margin-bottom:10px;}
+  .rev-card blockquote{margin:0 0 14px;font-size:15px;line-height:1.65;color:var(--text);}
+  .rev-card figcaption{font-size:13px;font-weight:700;color:var(--text);}
+  .rev-card figcaption span{font-weight:400;color:var(--muted);}
+</style>
 </head>
 <body>
 
@@ -82,145 +92,146 @@
   </div>
 </nav>
 
-<!-- ── Hero ───────────────────────────────────────────────────────────────── -->
-<section class="hero hero-gateway">
-  <div class="wrap">
+<!-- ── Article ────────────────────────────────────────────────────────────── -->
+<style>
+  .post { padding: 48px 0 72px; }
+  .post h1 { font-size: clamp(28px, 5vw, 42px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; margin: 0 0 14px; }
+  .post .byline { color: var(--muted); font-size: 14px; margin: 0 0 28px; }
+  .post h2 { scroll-margin-top: 84px; font-size: clamp(21px, 3vw, 28px); font-weight: 800; letter-spacing: -0.01em; line-height: 1.25; margin: 44px 0 14px; }
+  .post h3 { font-size: 18px; font-weight: 700; margin: 28px 0 10px; }
+  .post p, .post li { font-size: 17px; line-height: 1.7; }
+  .post p { margin: 0 0 16px; }
+  .post ol, .post ul { margin: 0 0 18px 22px; }
+  .post li { margin-bottom: 10px; }
+  .post a:not(.btn) { color: var(--gateway); text-decoration: underline; text-underline-offset: 3px; }
+  .post .table-scroll { overflow-x: auto; margin: 0 0 20px; }
+  .post table { width: 100%; min-width: 700px; border-collapse: collapse; }
+  .post th, .post td { text-align: left; vertical-align: top; padding: 12px 10px; font-size: 15px; line-height: 1.5; border-bottom: 1px solid var(--line); }
+  .post th { color: var(--muted); font-size: 13px; }
+  .post figure { margin: 32px 0; text-align: center; }
+  .post figure video { width: 280px; max-width: 100%; aspect-ratio: 9/16; border-radius: 20px; border: 1px solid var(--line); background: #0b1220; }
+  .post figcaption { color: var(--muted); font-size: 14px; margin-top: 10px; }
+  .post .card { margin-bottom: 12px; }
+  .post .card h3 { margin: 0 0 6px; font-size: 17px; }
+  .post .card p { margin: 0; font-size: 16px; }
+  @media (prefers-color-scheme: light) { .post a:not(.btn) { color: #8a5a00; } }
+</style>
+<article class="post">
+  <div class="wrap-narrow">
     <p class="section-label">Guide · Home Assistant</p>
-    <h1>How to connect a Sunsynk or Deye inverter<br><em style="color:var(--gateway)">to Home Assistant.</em></h1>
-    <p style="color:var(--muted);font-size:17px;line-height:1.65;max-width:740px;margin:18px 0 0;">
-      There are three ways to get a Sunsynk or Deye hybrid inverter into Home Assistant: through the manufacturer's cloud,
-      by building your own RS485 reader, or with a ready-made local gateway. This guide explains how each one works, what it
-      costs you in time and freshness of data, and which one suits the automations you want to run.
-    </p>
-  </div>
-</section>
+    <h1>How to connect a Sunsynk or Deye inverter to Home Assistant</h1>
+    <p class="byline">By <a href="/about">Merv Trollip</a>, electrician and founder of Solaire Intelligence · Updated <time datetime="2026-12-31">31 December 2026</time></p>
 
-<!-- ── The three routes ───────────────────────────────────────────────────── -->
-<section style="background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
-  <div class="wrap">
-    <p class="section-label">The options</p>
-    <h2 style="font-size:clamp(22px,3.5vw,32px);font-weight:800;letter-spacing:-0.02em;margin-bottom:24px;">Three routes, compared</h2>
-    <div class="card" style="overflow-x:auto;">
-      <table class="spec-table" style="min-width:620px;">
-        <tr><td style="font-weight:700;">&nbsp;</td><td style="font-weight:700;">Cloud integration</td><td style="font-weight:700;">DIY RS485 reader</td><td style="font-weight:700;color:var(--gateway);">Ready-made local gateway</td></tr>
-        <tr><td>How it connects</td><td>Your WiFi dongle uploads to the manufacturer's cloud; Home Assistant reads it back</td><td>An ESP32 or Raspberry Pi wired to the inverter's RS485 port</td><td>A finished device plugged into the RS485 port</td></tr>
-        <tr><td>Data freshness</td><td>As fresh as the dongle's upload, typically 1 to 5 minutes</td><td>Seconds</td><td>Seconds</td></tr>
-        <tr><td>Works without internet</td><td>No</td><td>Yes</td><td>Yes</td></tr>
-        <tr><td>Effort</td><td>Low: log in with your app account</td><td>High: source parts, wire, flash and maintain firmware</td><td>Low: mount, connect one cable, pair</td></tr>
-        <tr><td>Good for</td><td>Watching your system</td><td>Tinkerers who enjoy building it</td><td>Real-time automations without the build</td></tr>
+    <p><strong>For a quick look at your figures, use Home Assistant's official Sunsynk integration. It signs in to your Sunsynk Connect account, updates every 5 minutes and is read-only. For live data, or to change inverter settings from Home Assistant, read the inverter over its RS485 port instead.</strong> You can build that reader yourself, or plug in a ready-made gateway.</p>
+    <p>I ran my own house on Home Assistant before I built the Si Gateway, which is route 5 below. All five work. Pick the one that suits what you want to do with it.</p>
+
+    <h2>The five ways, side by side</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Route</th><th>Works with</th><th>How fresh</th><th>Without internet</th><th>Change settings</th><th>Effort</th></tr></thead>
+        <tbody>
+          <tr><td><strong><a href="#official">1. Official integration</a></strong></td><td>Sunsynk</td><td>Every 5 minutes</td><td>No</td><td>No</td><td>Low</td></tr>
+          <tr><td><strong><a href="#solarman">2. Solarman logger, locally</a></strong></td><td>Deye and Sunsynk with a supported logger</td><td>Faster than the cloud</td><td>Yes</td><td>Depends on the logger</td><td>Medium</td></tr>
+          <tr><td><strong><a href="#addon">3. Sunsynk/Deye add-on</a></strong></td><td>Sunsynk and Deye</td><td>Seconds</td><td>Yes</td><td>Yes</td><td>Medium to high</td></tr>
+          <tr><td><strong><a href="#esphome">4. ESP32 with ESPHome</a></strong></td><td>Sunsynk and Deye</td><td>Seconds</td><td>Yes</td><td>Yes</td><td>High</td></tr>
+          <tr><td><strong><a href="#gateway">5. Si Gateway</a></strong></td><td>Sunsynk and Deye</td><td>Every 5 seconds</td><td>Yes</td><td>Yes</td><td>Low</td></tr>
+        </tbody>
       </table>
     </div>
-  </div>
-</section>
 
-<!-- ── Route 1 ─────────────────────────────────────────────────────────────── -->
-<section>
-  <div class="wrap" style="max-width:860px;">
-    <p class="section-label">Route 1</p>
-    <h2 style="font-size:clamp(20px,3vw,28px);font-weight:800;letter-spacing:-0.02em;margin-bottom:14px;line-height:1.2;">The cloud integration</h2>
-    <p style="color:var(--muted);font-size:15px;line-height:1.7;margin-bottom:14px;">
-      Home Assistant has an official Sunsynk integration. It signs in with your Sunsynk Connect account and reads the same data
-      you see in the Sunsynk app, which the inverter's WiFi or Ethernet data logger uploads to the Sunsynk cloud. Deye owners on
-      the Solarman or Deye Cloud apps have similar community integrations.
-    </p>
-    <p style="color:var(--muted);font-size:15px;line-height:1.7;">
-      It's the quickest way to see your figures in Home Assistant. The catch is the delay: the numbers are only as fresh as the
-      dongle's last upload, and they stop when your internet or the manufacturer's servers do. That's fine for a dashboard, and
-      a poor fit for anything that switches a pump or geyser on solar surplus.
-    </p>
-  </div>
-</section>
-
-<!-- ── Route 2 ─────────────────────────────────────────────────────────────── -->
-<section style="background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
-  <div class="wrap" style="max-width:860px;">
-    <p class="section-label">Route 2</p>
-    <h2 style="font-size:clamp(20px,3vw,28px);font-weight:800;letter-spacing:-0.02em;margin-bottom:14px;line-height:1.2;">Build your own RS485 reader</h2>
-    <p style="color:var(--muted);font-size:15px;line-height:1.7;margin-bottom:14px;">
-      Sunsynk and Deye hybrids speak Modbus RTU over RS485, and the South African community has done excellent work here. The
-      two best-known projects are slipx06's ESPHome configurations (an ESP32 with an RS485 module) and kellerza's Sunsynk
-      add-on for Home Assistant OS (a USB RS485 adapter on the Home Assistant machine, publishing over MQTT).
-    </p>
-    <p style="color:var(--muted);font-size:15px;line-height:1.7;margin-bottom:10px;">Practical notes if you go this way:</p>
-    <ul style="color:var(--muted);font-size:15px;line-height:1.8;margin:0 0 14px 18px;">
-      <li>If your lithium battery talks to the inverter over the BMS485 port, connect your reader to the inverter's separate RS485/Modbus port.</li>
-      <li>Single-phase and three-phase inverters use different register maps. Use the configuration that matches your model.</li>
-      <li>Keep the electronics away from the inverter's metal housing and run a short Ethernet cable out to avoid interference.</li>
-      <li>Opening the inverter's wiring cover is a job for a registered electrician or accredited solar installer.</li>
-    </ul>
-    <p style="color:var(--muted);font-size:15px;line-height:1.7;">
-      You get real-time data with no cloud in the way. In exchange, you source the parts, build the enclosure and power supply,
-      and keep the firmware up to date yourself.
-    </p>
-  </div>
-</section>
-
-<!-- ── Route 3 ─────────────────────────────────────────────────────────────── -->
-<section>
-  <div class="wrap" style="max-width:860px;">
-    <p class="section-label">Route 3</p>
-    <h2 style="font-size:clamp(20px,3vw,28px);font-weight:800;letter-spacing:-0.02em;margin-bottom:14px;line-height:1.2;">A ready-made local gateway</h2>
-    <p style="color:var(--muted);font-size:15px;line-height:1.7;margin-bottom:14px;">
-      If you want the local, real-time result without the build, a finished gateway does the RS485 side for you. Our own is the
-      <a href="/si-gateway" style="color:var(--gateway);">Si Gateway</a>: it reads the inverter every 5 seconds, runs ESPHome
-      underneath, and Home Assistant discovers it on your network as a native ESPHome device. No add-on, no API key and no
-      cloud account.
-    </p>
-    <p style="color:var(--muted);font-size:15px;line-height:1.7;">Getting it into Home Assistant:</p>
-    <ol style="color:var(--muted);font-size:15px;line-height:1.8;margin:8px 0 14px 18px;">
-      <li>Mount the gateway next to the inverter and connect it to the RS485 port with the supplied Ethernet cable.</li>
-      <li>Power it up and join it to your WiFi from the Si app.</li>
-      <li>In Home Assistant, open <strong>Settings → Devices &amp; services</strong>. The gateway appears under ESPHome. Select <strong>Add</strong>.</li>
-      <li>Load a free ready-made dashboard from <a href="https://github.com/solaire-intelligence/solaire-home-assistant" style="color:var(--gateway);">our GitHub</a>, or build your own from the sensors.</li>
+    <h2 id="official">1. The official Sunsynk integration</h2>
+    <p>This is new. Home Assistant added it in version 2026.10, so many older guides don't mention it.</p>
+    <ol>
+      <li>Update Home Assistant to 2026.10 or later.</li>
+      <li>Open <strong>Settings → Devices &amp; services → Add integration</strong> and pick <strong>Sunsynk</strong>.</li>
+      <li>Sign in with the same email and password you use for the Sunsynk Connect app.</li>
     </ol>
-    <p style="color:var(--muted);font-size:15px;line-height:1.7;">
-      The automation logic lives on the gateway itself. It calculates a live <a href="/ecm" style="color:var(--gateway);">ECM comfort score</a>
-      that Si Pool and Si Water read directly, so your loads keep running correctly even if Home Assistant is restarting
-      or offline. Home Assistant is a window onto the system, not a single point of failure.
-    </p>
-  </div>
-</section>
+    <p>You get every inverter on your account. Two things to know: it reads the Sunsynk cloud, so it stops when your internet does, and Sunsynk limits how often an account may be read, so don't point several tools at the same login. The <a href="https://www.home-assistant.io/integrations/sunsynk/" rel="noopener">Home Assistant page</a> has the full list of sensors.</p>
+    <p>It's fine for a dashboard. It's too slow to switch a geyser on spare solar.</p>
 
-<!-- ── Which ───────────────────────────────────────────────────────────────── -->
-<section style="background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
-  <div class="wrap" style="max-width:860px;">
-    <p class="section-label">Which should you choose?</p>
-    <h2 style="font-size:clamp(20px,3vw,28px);font-weight:800;letter-spacing:-0.02em;margin-bottom:14px;line-height:1.2;">Match the route to the job</h2>
-    <ul style="color:var(--muted);font-size:15px;line-height:1.8;margin:0 0 0 18px;">
-      <li><strong>Just want to see your figures in Home Assistant?</strong> The cloud integration is enough.</li>
-      <li><strong>Enjoy building things and want full control?</strong> Go DIY with ESPHome or the Sunsynk add-on.</li>
-      <li><strong>Want real-time automations that work without the internet, without the build?</strong> Use a ready-made local gateway.</li>
+    <h2 id="solarman">2. Deye through its Solarman logger</h2>
+    <p>Many Deye inverters come with a Solarman WiFi stick. The community <a href="https://github.com/davidrapan/ha-solarman" rel="noopener">ha-solarman integration</a> can read some of these over your own network, without the cloud.</p>
+    <ol>
+      <li>Install it through HACS and restart Home Assistant.</li>
+      <li>Add the <strong>Solarman</strong> integration. It usually finds the logger by itself.</li>
+      <li>Give the logger a fixed IP address on your router, so it doesn't get lost later.</li>
+    </ol>
+    <p>Check your logger first. Some newer sticks no longer answer on the local network, and then this route won't work. Home Assistant also has an official integration called Solarman, which is for Solarman's own meters and plugs, not for inverters.</p>
+
+    <h2 id="addon">3. The Sunsynk/Deye add-on over RS485</h2>
+    <p><a href="https://kellerza.github.io/sunsynk/" rel="noopener">Kellerza's add-on</a> has been the South African favourite for years. It reads single-phase and three-phase inverters, handles more than one, and can change settings.</p>
+    <p>You need Home Assistant OS, a USB to RS485 adapter wired to the inverter, and an MQTT broker, which is also an add-on. Your Home Assistant machine must be close enough to run the cable, or you need a network adapter in between.</p>
+
+    <h2 id="esphome">4. An ESP32 with ESPHome</h2>
+    <p>This is the classic DIY build: an ESP32 board, an RS485 module, a power supply and a box to put it in. <a href="https://github.com/slipx06/Sunsynk-Home-Assistant-Dash" rel="noopener">Slipx06's project</a> has ready-made configurations, one for single phase and one for three phase.</p>
+    <p>Before you start:</p>
+    <ul>
+      <li><strong>Use the right port.</strong> If your battery talks to the inverter through a shared BMS port, connect your reader to the separate RS485 port.</li>
+      <li><strong>Use the right file.</strong> Single-phase and three-phase inverters keep their data in different places.</li>
+      <li><strong>Mount it outside the inverter.</strong> The metal case blocks WiFi. Run a short Ethernet cable out to the board.</li>
+      <li><strong>One reader per port.</strong> Two devices asking the same inverter questions get in each other's way.</li>
+      <li><strong>Get an electrician to open the wiring cover.</strong> There is dangerous voltage behind it, even with the grid off.</li>
     </ul>
-  </div>
-</section>
+    <p>It works very well. You look after the parts and the firmware yourself.</p>
 
-<!-- ── FAQ ─────────────────────────────────────────────────────────────────── -->
-<section>
-  <div class="wrap" style="max-width:860px;">
-    <p class="section-label">Questions</p>
-    <h2 style="font-size:clamp(20px,3vw,28px);font-weight:800;letter-spacing:-0.02em;margin-bottom:20px;">Common questions</h2>
-    <div class="card" style="margin-bottom:12px;"><h3 style="font-size:16px;margin:0 0 6px;">Can Home Assistant read a Sunsynk inverter without the cloud?</h3><p style="color:var(--muted);margin:0;line-height:1.65;">Yes. Reading the inverter over its RS485 port, either with a DIY ESP32 or Raspberry Pi reader or a ready-made gateway, gets the data over your own network, without the manufacturer's cloud.</p></div>
-    <div class="card" style="margin-bottom:12px;"><h3 style="font-size:16px;margin:0 0 6px;">Does the same method work for Deye inverters?</h3><p style="color:var(--muted);margin:0;line-height:1.65;">Yes. Sunsynk and Deye hybrid inverters use the same Modbus register maps, so the RS485 routes work on both. Single-phase and three-phase models need different configurations.</p></div>
-    <div class="card" style="margin-bottom:12px;"><h3 style="font-size:16px;margin:0 0 6px;">How often does the data update?</h3><p style="color:var(--muted);margin:0;line-height:1.65;">The cloud route updates when the dongle uploads, typically every 1 to 5 minutes. A local RS485 reader updates every few seconds; the Si Gateway reads every 5 seconds.</p></div>
-    <div class="card"><h3 style="font-size:16px;margin:0 0 6px;">Do I need Home Assistant to use the Si Gateway?</h3><p style="color:var(--muted);margin:0;line-height:1.65;">No. The Si app and web portal work on their own, and the gateway's load control runs on the device. Home Assistant is optional.</p></div>
-  </div>
-</section>
+    <h2 id="gateway">5. A ready-made gateway</h2>
+    <p>The <a href="/si-gateway">Si Gateway</a> is route 4 without the build. It reads the inverter every 5 seconds, runs ESPHome underneath, and Home Assistant finds it on your network by itself. No add-on, no MQTT and no cloud account.</p>
+    <ol>
+      <li>Mount the gateway next to the inverter and connect it to the RS485 port with the cable in the box.</li>
+      <li>Power it up and join it to your WiFi from the Si app.</li>
+      <li>In Home Assistant, open <strong>Settings → Devices &amp; services</strong>. The gateway is already there under ESPHome. Select <strong>Add</strong>.</li>
+      <li>Paste in one of our <a href="https://github.com/solaire-intelligence/solaire-home-assistant" rel="noopener">free dashboards</a>, or build your own.</li>
+    </ol>
+    <figure>
+      <img src="/assets/guides/home-assistant-live-dashboard.webp" width="1400" height="1182" alt="Home Assistant dashboard showing live solar, load, grid and battery from a Sunsynk inverter through the Si Gateway" loading="lazy" style="width:100%;height:auto;border-radius:16px;border:1px solid var(--line);" />
+      <figcaption>Live solar, load, grid and battery in Home Assistant, from the Si Gateway.</figcaption>
+    </figure>
+    <p>It also works the other way. You can change the work mode, charge currents and all six time of use slots from Home Assistant, and the change goes straight to the inverter.</p>
+    <figure>
+      <img src="/assets/guides/home-assistant-inverter-settings.webp" width="1400" height="763" alt="Sunsynk work mode, charge current and time of use settings being changed from a Home Assistant dashboard" loading="lazy" style="width:100%;height:auto;border-radius:16px;border:1px solid var(--line);" />
+      <figcaption>Work mode, charge limits and time of use, set from Home Assistant.</figcaption>
+    </figure>
+    <p>The part you won't get from the other routes is <a href="/ecm">one live score from 0 to 20</a> that tells you how much power you have to spare. Use it in your own automations, or let Si run the loads itself, so they carry on while Home Assistant restarts.</p>
 
-<!-- ── CTA ─────────────────────────────────────────────────────────────────── -->
-<section style="background:var(--panel);border-top:1px solid var(--line);">
-  <div class="wrap">
-    <h2 style="font-size:clamp(20px,3vw,28px);font-weight:800;letter-spacing:-0.02em;margin-bottom:12px;">Skip the build.</h2>
-    <p style="color:var(--muted);font-size:15px;margin-bottom:24px;line-height:1.65;max-width:720px;">
-      The Si Gateway is R1,850 incl. VAT with <span data-free="delivery anywhere in South Africa">free delivery in South Africa</span>, a 12-month warranty and no subscription. Not sure it
-      fits your inverter? <a href="https://wa.me/27664179672" style="color:var(--gateway);">WhatsApp 066 417 9672</a>
-      or email <a href="mailto:sales@solairesa.co.za" style="color:var(--gateway);">sales@solairesa.co.za</a>.
-    </p>
-    <div style="display:flex;gap:12px;flex-wrap:wrap;">
-      <a class="btn btn-primary" style="background:linear-gradient(135deg,var(--gateway),#ffcc44);color:#0b1220;border:none;" href="/shop#si-gateway">Buy the Si Gateway — R1,850 →</a>
-      <a class="btn btn-ghost" href="/sunsynk-wifi-dongle-alternative">Si Gateway vs the WiFi dongle →</a>
+    <h2>What about SolarAssistant?</h2>
+    <p>SolarAssistant reads the inverter from a Raspberry Pi and passes it to Home Assistant over MQTT. It's a good choice if your inverter isn't supported by anything else. We compared the two in <a href="/solarassistant-alternative-south-africa">SolarAssistant or Si</a>.</p>
+
+    <h2>Getting the Sunsynk power flow picture</h2>
+    <p>That animated picture of panels, battery, grid and house is the <a href="https://github.com/slipx06/sunsynk-power-flow-card" rel="noopener">Sunsynk Power Flow Card</a>. It isn't tied to one route. Install it from HACS, then point it at the solar, battery, grid and load sensors that your route gives you. It works for Deye too.</p>
+
+    <h2>Setting up the Energy dashboard</h2>
+    <p>Open <strong>Settings → Dashboards → Energy</strong> and add your totals in kWh, not the live figures in watts:</p>
+    <ul>
+      <li>grid energy bought, and sold if you export</li>
+      <li>solar energy produced</li>
+      <li>battery energy in, and battery energy out</li>
+    </ul>
+    <p>If a sensor doesn't show up in the list, it's almost always because it measures watts. On the Si Gateway, the <a href="https://github.com/solaire-intelligence/solaire-home-assistant/blob/main/docs/energy-dashboard.md" rel="noopener">exact sensor names are listed here</a>.</p>
+
+    <h2>Which one should you choose?</h2>
+    <ul>
+      <li><strong>You only want to see your figures:</strong> the official integration for Sunsynk, or the Solarman route for Deye.</li>
+      <li><strong>You enjoy building things:</strong> the add-on or an ESP32.</li>
+      <li><strong>You want live data and control without the build:</strong> the Si Gateway.</li>
+    </ul>
+
+    <h2>Common questions</h2>
+    <div class="card"><h3>Is there an official Sunsynk integration for Home Assistant?</h3><p>Yes, since Home Assistant 2026.10. It uses your Sunsynk Connect login, updates every 5 minutes and is read-only.</p></div>
+    <div class="card"><h3>Can Home Assistant read a Sunsynk or Deye inverter without the cloud?</h3><p>Yes. Read it over the RS485 port with an add-on, an ESP32 or a ready-made gateway. The data stays on your own network and keeps coming when the internet is down.</p></div>
+    <div class="card"><h3>Can I change Sunsynk settings from Home Assistant?</h3><p>Not with the official integration, which only reads. Over RS485 you can change the work mode, charge currents and time of use slots.</p></div>
+    <div class="card"><h3>Does the same method work for Deye and Sunsynk?</h3><p>Over RS485, yes. They use the same Modbus registers, with one version for single phase and another for three phase. The official integration is for Sunsynk only.</p></div>
+    <div class="card"><h3>Can I keep my WiFi dongle?</h3><p>With RS485, yes. The dongle stays in its own port and the manufacturer's app keeps working.</p></div>
+    <div class="card"><h3>Do I need Home Assistant to use the Si Gateway?</h3><p>No. The Si app does everything on its own, and Home Assistant is optional.</p></div>
+
+    <h2>Skip the build</h2>
+    <p>The Si Gateway is R1,850 incl VAT with <span data-free="delivery anywhere in South Africa">free delivery in South Africa</span>, a 12-month warranty and no subscription. Not sure it fits? Send us a photo of your inverter's label.</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:20px;">
+      <a class="btn btn-primary" style="background:linear-gradient(135deg,var(--gateway),#ffcc44);color:#0b1220;border:none;" href="/shop#si-gateway">Buy the Si Gateway →</a>
+      <a class="btn btn-ghost" href="/sunsynk-wifi-dongle-alternative">Si Gateway vs the WiFi dongle</a>
+      <a class="btn btn-ghost" href="https://wa.me/27664179672?text=Hi%2C%20I%27d%20like%20to%20connect%20my%20inverter%20to%20Home%20Assistant.%20Here%27s%20the%20label%3A">WhatsApp 066 417 9672</a>
     </div>
   </div>
-</section>
+</article>
 
 <footer>
   <div class="footer-inner">

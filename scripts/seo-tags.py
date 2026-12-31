@@ -32,6 +32,7 @@ PAGES = {
     "privacy": {"path": "/privacy", "image": OG_DEFAULT},
     "sunsynk-deye-home-assistant": {"path": "/sunsynk-deye-home-assistant",
                                     "image": SITE + "/assets/products/si-gateway-device-v2.png",
+                                    "article": {"published": "2026-11-24", "modified": "2026-12-31"},
                                     "faq_from_page": True},
     "blog": {"path": "/blog", "image": OG_DEFAULT},
     # Blog articles: "article" carries the dates, and the page's <h1> is the headline.
