@@ -16,7 +16,7 @@
   <meta property="og:image" content="https://solaire-intelligence.co.za/assets/products/si-gateway-device-v2.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to connect a Sunsynk or Deye inverter to Home Assistant", "description": "Connect a Sunsynk or Deye inverter to Home Assistant: the new official integration, Solarman, RS485 add-on, ESP32 or a ready-made gateway, compared step by step.", "image": "https://solaire-intelligence.co.za/assets/products/si-gateway-device-v2.png", "mainEntityOfPage": "https://solaire-intelligence.co.za/sunsynk-deye-home-assistant", "datePublished": "2026-11-24", "dateModified": "2026-12-31", "author": {"@type": "Person", "name": "Mervyn Trollip", "url": "https://solaire-intelligence.co.za/about"}, "publisher": {"@type": "Organization", "name": "Solaire Intelligence", "logo": {"@type": "ImageObject", "url": "https://solaire-intelligence.co.za/assets/si-logo.png"}}}</script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is there an official Sunsynk integration for Home Assistant?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, since Home Assistant 2026.10. It uses your Sunsynk Connect login, updates every 5 minutes and is read-only."}}, {"@type": "Question", "name": "Can Home Assistant read a Sunsynk or Deye inverter without the cloud?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Read it over the RS485 port with an add-on, an ESP32 or a ready-made gateway. The data stays on your own network and keeps coming when the internet is down."}}, {"@type": "Question", "name": "Can I change Sunsynk settings from Home Assistant?", "acceptedAnswer": {"@type": "Answer", "text": "Not with the official integration, which only reads. Over RS485 you can change the work mode, charge currents and time of use slots."}}, {"@type": "Question", "name": "Does the same method work for Deye and Sunsynk?", "acceptedAnswer": {"@type": "Answer", "text": "Over RS485, yes. They use the same Modbus registers, with one version for single phase and another for three phase. The official integration is for Sunsynk only."}}, {"@type": "Question", "name": "Can I keep my WiFi dongle?", "acceptedAnswer": {"@type": "Answer", "text": "With RS485, yes. The dongle stays in its own port and the manufacturer's app keeps working."}}, {"@type": "Question", "name": "Do I need Home Assistant to use the Si Gateway?", "acceptedAnswer": {"@type": "Answer", "text": "No. The Si app does everything on its own, and Home Assistant is optional."}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is there an official Sunsynk integration for Home Assistant?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, since Home Assistant 2026.10. It uses your Sunsynk Connect login, updates every 5 minutes and is read-only."}}, {"@type": "Question", "name": "Can Home Assistant read a Sunsynk or Deye inverter without the cloud?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Read it over the RS485 port with an add-on, an ESP32 or a ready-made gateway. The data stays on your own network and keeps coming when the internet is down."}}, {"@type": "Question", "name": "Can I change Sunsynk settings from Home Assistant?", "acceptedAnswer": {"@type": "Answer", "text": "Not with the official integration, which only reads. Over RS485 you can change the work mode, charge currents and time of use slots."}}, {"@type": "Question", "name": "Does the same method work for Deye and Sunsynk?", "acceptedAnswer": {"@type": "Answer", "text": "Over RS485, yes. They use the same Modbus registers, with one version for single phase and another for three phase. The official integration is for Sunsynk only."}}, {"@type": "Question", "name": "Can I keep my WiFi dongle?", "acceptedAnswer": {"@type": "Answer", "text": "With RS485, yes. The dongle stays in its own port and the manufacturer's app keeps working."}}, {"@type": "Question", "name": "Which inverters does the Si Gateway work with?", "acceptedAnswer": {"@type": "Answer", "text": "Sunsynk, Deye, LuxPower SNA, Axpert types and Growatt SPF, and Victron with a GX device in early access. GoodWe is coming next."}}, {"@type": "Question", "name": "Do I need Home Assistant to use the Si Gateway?", "acceptedAnswer": {"@type": "Answer", "text": "No. The Si app does everything on its own, and Home Assistant is optional."}}]}</script>
 <!-- SEO:END -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -134,7 +134,7 @@
           <tr><td><strong><a href="#solarman">2. Solarman logger, locally</a></strong></td><td>Deye and Sunsynk with a supported logger</td><td>Faster than the cloud</td><td>Yes</td><td>Depends on the logger</td><td>Medium</td></tr>
           <tr><td><strong><a href="#addon">3. Sunsynk/Deye add-on</a></strong></td><td>Sunsynk and Deye</td><td>Seconds</td><td>Yes</td><td>Yes</td><td>Medium to high</td></tr>
           <tr><td><strong><a href="#esphome">4. ESP32 with ESPHome</a></strong></td><td>Sunsynk and Deye</td><td>Seconds</td><td>Yes</td><td>Yes</td><td>High</td></tr>
-          <tr><td><strong><a href="#gateway">5. Si Gateway</a></strong></td><td>Sunsynk and Deye</td><td>Every 5 seconds</td><td>Yes</td><td>Yes</td><td>Low</td></tr>
+          <tr><td><strong><a href="#gateway">5. Si Gateway</a></strong></td><td>Sunsynk, Deye, Victron, LuxPower, Axpert and Growatt</td><td>Every 5 seconds</td><td>Yes</td><td>Yes</td><td>Low</td></tr>
         </tbody>
       </table>
     </div>
@@ -186,12 +186,24 @@
       <img src="/assets/guides/home-assistant-live-dashboard.webp" width="1400" height="1182" alt="Home Assistant dashboard showing live solar, load, grid and battery from a Sunsynk inverter through the Si Gateway" loading="lazy" style="width:100%;height:auto;border-radius:16px;border:1px solid var(--line);" />
       <figcaption>Live solar, load, grid and battery in Home Assistant, from the Si Gateway.</figcaption>
     </figure>
-    <p>It also works the other way. You can change the work mode, charge currents and all six time of use slots from Home Assistant, and the change goes straight to the inverter.</p>
+    <p>It also works the other way. On a Sunsynk or Deye, you can change the work mode, charge currents and all six time of use slots from Home Assistant, and the change goes straight to the inverter.</p>
     <figure>
       <img src="/assets/guides/home-assistant-inverter-settings.webp" width="1400" height="763" alt="Sunsynk work mode, charge current and time of use settings being changed from a Home Assistant dashboard" loading="lazy" style="width:100%;height:auto;border-radius:16px;border:1px solid var(--line);" />
       <figcaption>Work mode, charge limits and time of use, set from Home Assistant.</figcaption>
     </figure>
     <p>The part you won't get from the other routes is <a href="/ecm">one live score from 0 to 20</a> that tells you how much power you have to spare. Use it in your own automations, or let Si run the loads itself, so they carry on while Home Assistant restarts.</p>
+
+    <h2 id="other-inverters">Not a Sunsynk or Deye?</h2>
+    <p>The Si Gateway isn't only for those two. This is where each brand stands today:</p>
+    <ul>
+      <li><strong>Sunsynk and Deye:</strong> single phase and three phase.</li>
+      <li><strong>LuxPower:</strong> the SNA range.</li>
+      <li><strong>Victron:</strong> systems with a Cerbo GX or other GX device, in early access.</li>
+      <li><strong>Axpert:</strong> Axpert types, including Kodak and Mecer. New.</li>
+      <li><strong>Growatt:</strong> the SPF range. New.</li>
+      <li><strong>GoodWe:</strong> coming next.</li>
+    </ul>
+    <p>Send us a photo of the label and we'll confirm your model before you order.</p>
 
     <h2>What about SolarAssistant?</h2>
     <p>SolarAssistant reads the inverter from a Raspberry Pi and passes it to Home Assistant over MQTT. It's a good choice if your inverter isn't supported by anything else. We compared the two in <a href="/solarassistant-alternative-south-africa">SolarAssistant or Si</a>.</p>
@@ -221,6 +233,7 @@
     <div class="card"><h3>Can I change Sunsynk settings from Home Assistant?</h3><p>Not with the official integration, which only reads. Over RS485 you can change the work mode, charge currents and time of use slots.</p></div>
     <div class="card"><h3>Does the same method work for Deye and Sunsynk?</h3><p>Over RS485, yes. They use the same Modbus registers, with one version for single phase and another for three phase. The official integration is for Sunsynk only.</p></div>
     <div class="card"><h3>Can I keep my WiFi dongle?</h3><p>With RS485, yes. The dongle stays in its own port and the manufacturer's app keeps working.</p></div>
+    <div class="card"><h3>Which inverters does the Si Gateway work with?</h3><p>Sunsynk, Deye, LuxPower SNA, Axpert types and Growatt SPF, and Victron with a GX device in early access. GoodWe is coming next.</p></div>
     <div class="card"><h3>Do I need Home Assistant to use the Si Gateway?</h3><p>No. The Si app does everything on its own, and Home Assistant is optional.</p></div>
 
     <h2>Skip the build</h2>
