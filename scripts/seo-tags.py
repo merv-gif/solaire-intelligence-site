@@ -35,6 +35,10 @@ PAGES = {
                                     "faq_from_page": True},
     "blog": {"path": "/blog", "image": OG_DEFAULT},
     # Blog articles: "article" carries the dates, and the page's <h1> is the headline.
+    "solarassistant-alternative-south-africa": {"path": "/solarassistant-alternative-south-africa",
+                                                "image": OG_DEFAULT,
+                                                "article": {"published": "2026-12-31", "modified": "2026-12-31"},
+                                                "faq_from_page": True},
     "automate-solar-system-south-africa": {"path": "/automate-solar-system-south-africa",
                                            "image": SITE + "/assets/maria/si-gateway-house-switches.jpg",
                                            "article": {"published": "2026-12-30", "modified": "2026-12-30"},

@@ -1,0 +1,106 @@
+<!-- ── Article ────────────────────────────────────────────────────────────── -->
+<style>
+  .post { padding: 48px 0 72px; }
+  .post h1 { font-size: clamp(28px, 5vw, 42px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; margin: 0 0 14px; }
+  .post .byline { color: var(--muted); font-size: 14px; margin: 0 0 28px; }
+  .post h2 { font-size: clamp(21px, 3vw, 28px); font-weight: 800; letter-spacing: -0.01em; line-height: 1.25; margin: 44px 0 14px; }
+  .post h3 { font-size: 18px; font-weight: 700; margin: 28px 0 10px; }
+  .post p, .post li { font-size: 17px; line-height: 1.7; }
+  .post p { margin: 0 0 16px; }
+  .post ol, .post ul { margin: 0 0 18px 22px; }
+  .post li { margin-bottom: 10px; }
+  .post a:not(.btn) { color: var(--gateway); text-decoration: underline; text-underline-offset: 3px; }
+  .post .table-scroll { overflow-x: auto; margin: 0 0 20px; }
+  .post table { width: 100%; min-width: 600px; border-collapse: collapse; }
+  .post th, .post td { text-align: left; vertical-align: top; padding: 12px 10px; font-size: 15px; line-height: 1.5; border-bottom: 1px solid var(--line); }
+  .post th { color: var(--muted); font-size: 13px; }
+  .post figure { margin: 32px 0; text-align: center; }
+  .post figure video { width: 280px; max-width: 100%; aspect-ratio: 9/16; border-radius: 20px; border: 1px solid var(--line); background: #0b1220; }
+  .post figcaption { color: var(--muted); font-size: 14px; margin-top: 10px; }
+  .post .card { margin-bottom: 12px; }
+  .post .card h3 { margin: 0 0 6px; font-size: 17px; }
+  .post .card p { margin: 0; font-size: 16px; }
+  @media (prefers-color-scheme: light) { .post a:not(.btn) { color: #8a5a00; } }
+</style>
+<article class="post">
+  <div class="wrap-narrow">
+    <p class="section-label"><a href="/blog" style="color:inherit;text-decoration:none;">← Blog</a></p>
+    <h1>Looking for a SolarAssistant alternative in South Africa?</h1>
+    <p class="byline">By <a href="/about">Merv Trollip</a>, electrician and founder of Solaire Intelligence · <time datetime="2026-12-31">31 December 2026</time></p>
+
+    <p><strong>If you have a Sunsynk, Deye, LuxPower SNA, Axpert or Growatt SPF inverter, the <a href="/si-gateway">Si Gateway</a> is a South African alternative to SolarAssistant.</strong> It reads your inverter live, keeps your history, works with Home Assistant, and has no monthly fee. The big difference is that it works out when you have solar to spare, and it runs on a board made for that one job.</p>
+    <p>I'm Merv. I'm an electrician, and I make the Si Gateway, so I have a horse in this race. SolarAssistant is good software with years behind it. Here is where each one fits.</p>
+
+    <h2>SolarAssistant and Si, side by side</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th></th><th>SolarAssistant</th><th>Si Gateway</th></tr></thead>
+        <tbody>
+          <tr><td><strong>What it runs on</strong></td><td>A Raspberry Pi with an SD card, or an Orange Pi</td><td>Our own board, no SD card</td></tr>
+          <tr><td><strong>Inverters</strong></td><td>A very long list of brands</td><td>Sunsynk, Deye and LuxPower SNA. Axpert and Growatt SPF are new. Victron GX in early access</td></tr>
+          <tr><td><strong>Connects by</strong></td><td>USB or serial cable, bought to suit your inverter</td><td>The inverter's own data port, cable in the box</td></tr>
+          <tr><td><strong>Works without internet</strong></td><td>Yes</td><td>Yes</td></tr>
+          <tr><td><strong>Home Assistant</strong></td><td>Yes</td><td>Yes, found automatically</td></tr>
+          <tr><td><strong>Tells you when there is solar to spare</strong></td><td>You build the rules</td><td>Built in, as one score from 0 to 20</td></tr>
+          <tr><td><strong>Runs a geyser or pool pump</strong></td><td>Through Home Assistant</td><td>Directly, with a Shelly switch</td></tr>
+          <tr><td><strong>Monthly fee</strong></td><td>None</td><td>None</td></tr>
+          <tr><td><strong>Price incl VAT</strong></td><td>From <a href="https://www.geewiz.co.za/thin-clients/216512-solar-assistant-pre-loaded-raspberry-pi-package-no-monthly-fees-excludes-battery-and-inverter-cable.html" rel="noopener nofollow">R1,595 pre-loaded on a Pi</a>, inverter cable not included</td><td><span data-free="R1,850, with power supply and cable">R1,850 delivered, with power supply and cable</span></td></tr>
+          <tr><td><strong>Support</strong></td><td>Online guides and a large community</td><td>WhatsApp the people who built it</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:15px;color:var(--muted);">Prices checked on 31 December 2026.</p>
+
+    <h2>Why I stopped trusting a Pi with this job</h2>
+    <p>My own Home Assistant used to run on a Raspberry Pi with an SD card. I had other Pi units running solar software before that. Three of them just stopped.</p>
+    <p>A Pi is a small computer. It has an operating system, and that system usually lives on a memory card that is written to all day. Raspberry Pi's own engineers <a href="https://pip-assets.raspberrypi.com/categories/685-app-notes-guides-whitepapers/documents/RP-003610-WP-2-Making%20a%20more%20resilient%20file%20system.pdf" rel="noopener nofollow">warn that power dropouts can corrupt the storage</a>. In South Africa, we know a thing or two about power dropouts.</p>
+    <p>I moved to solid-state storage, and that worked. But I kept asking why reading an inverter needed a whole computer. That question became the Si Gateway: one board, no memory card, about 1 watt, and nothing to maintain.</p>
+
+    <h2>What the Si Gateway does on its own</h2>
+    <p>You don't need a single smart switch to get value from it. Plug it into your inverter and you can see:</p>
+    <ul>
+      <li>where your power is coming from right now, and where it is going</li>
+      <li>how your battery is really being used, day and night</li>
+      <li>what you pull from the grid, and when</li>
+      <li>whether your inverter settings suit the way you live</li>
+    </ul>
+    <p>I've worked on a lot of solar systems. The same problems keep turning up: settings nobody changed after installation day, and current sensors (CTs) fitted incorrectly. The owner usually has no idea, because nothing they can see tells them. Once the whole house can see the system, those problems have nowhere to hide.</p>
+
+    <h2>One number instead of a page of rules</h2>
+    <p>Most monitors show you solar, battery, grid and load, then leave you to work out what it means. Si puts all four together into <a href="/ecm">one score from 0 to 20</a>. A low score means hold back. A high score means you have power to spare.</p>
+    <p>You can simply look at it before you switch on the oven. If you later want the geyser or pool pump to follow it, add <a href="/shelly">a Shelly switch</a> and set the score it should run at. The decision is made in your home, so it carries on when the internet is down.</p>
+    <p>You can do this with SolarAssistant too. You add Home Assistant, then write and look after the rules yourself. If you enjoy that, it's a great hobby.</p>
+
+    <h2>When SolarAssistant is the better choice</h2>
+    <ul>
+      <li><strong>Your inverter isn't on our list.</strong> SolarAssistant supports far more brands than we do today.</li>
+      <li><strong>You like to build.</strong> If you already have a Pi and enjoy writing your own rules, you'll feel at home.</li>
+      <li><strong>It's already running well.</strong> If it does what you need, keep it.</li>
+    </ul>
+
+    <h2>When Si is the better choice</h2>
+    <ul>
+      <li>You have a Sunsynk, Deye, LuxPower SNA, Axpert or Growatt SPF inverter.</li>
+      <li>You want to plug it in and get on with your day.</li>
+      <li>You want everyone at home to understand the system, not only the person who set it up.</li>
+      <li>You want to add a geyser, pool pump or borehole later without starting again.</li>
+      <li>You want to speak to someone in South Africa who knows solar.</li>
+    </ul>
+
+    <h2>Common questions</h2>
+    <div class="card"><h3>Is there a South African alternative to SolarAssistant?</h3><p>Yes. The Si Gateway is designed and supported in South Africa. It works with Sunsynk, Deye, LuxPower SNA, Axpert and Growatt SPF inverters.</p></div>
+    <div class="card"><h3>Does Si work with Axpert and Growatt inverters?</h3><p>Yes, both are new to Si: Axpert types such as the Axpert King, and the Growatt SPF range. You see your solar, battery, grid and load, and you can change key inverter settings from the app. These inverters can only send solar to what is wired to their output. If your geyser is on the grid side, solar can't run it until an electrician moves it across. We confirm your model and delivery date with you before it ships.</p></div>
+    <div class="card"><h3>Do I need a Raspberry Pi?</h3><p>No. The Si Gateway is a complete unit with its own power supply and cable.</p></div>
+    <div class="card"><h3>Do I have to remove my Sunsynk or Deye dongle?</h3><p>No. Leave it where it is. The gateway uses the RS485 port and works alongside it.</p></div>
+    <div class="card"><h3>Does it work with Home Assistant?</h3><p>Yes. Home Assistant finds it on your network, and we have ready-made dashboards. You don't need Home Assistant to use it.</p></div>
+    <div class="card"><h3>Can I run SolarAssistant and Si together?</h3><p>Pick one. Two devices asking the same inverter questions can get in each other's way.</p></div>
+
+    <h2>Not sure if yours will work?</h2>
+    <p>Send us a photo of your inverter's label on WhatsApp and we'll tell you. Or read <a href="/automate-solar-system-south-africa">the best way to automate a solar system in South Africa</a>.</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:20px;">
+      <a class="btn btn-primary" style="background:linear-gradient(135deg,var(--gateway),#ffcc44);color:#0b1220;border:none;" href="/si-gateway">See the Si Gateway →</a>
+      <a class="btn btn-ghost" href="https://portal.solaire-intelligence.co.za/login?demo=1">Try the live demo</a>
+      <a class="btn btn-ghost" href="https://wa.me/27664179672?text=Hi%2C%20I%27m%20looking%20at%20Si%20instead%20of%20SolarAssistant.%20Here%27s%20my%20inverter%27s%20label%3A">WhatsApp 066 417 9672</a>
+    </div>
+  </div>
+</article>
