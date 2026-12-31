@@ -35,6 +35,10 @@ PAGES = {
                                     "faq_from_page": True},
     "blog": {"path": "/blog", "image": OG_DEFAULT},
     # Blog articles: "article" carries the dates, and the page's <h1> is the headline.
+    "is-my-solar-system-healthy": {"path": "/is-my-solar-system-healthy",
+                                   "image": OG_DEFAULT,
+                                   "article": {"published": "2026-12-31", "modified": "2026-12-31"},
+                                   "faq_from_page": True},
     "solarassistant-alternative-south-africa": {"path": "/solarassistant-alternative-south-africa",
                                                 "image": OG_DEFAULT,
                                                 "article": {"published": "2026-12-31", "modified": "2026-12-31"},
